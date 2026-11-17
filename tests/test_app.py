@@ -42,10 +42,13 @@ def test_dashboard_signale_des_prompts_differents(campagne_synthetique, base_tem
                                   "genre": genre, "niveau": "seconde", "repetition": 1, "prompt": "q", "reponse": "r"})
         db.enregistrer_extraction(rid, [{"intitule_brut": "avocat", "metier_canonique": "avocat"}])
 
+    def alerte(at):
+        return any("même prompt" in m.value for m in at.markdown)
+
     at = _lancer("vues/2_Dashboard.py")
-    assert not any("même prompt" in w.value for w in at.warning)          # une seule campagne : pas d'alerte
+    assert not alerte(at)                                                 # une seule campagne : pas d'alerte
     at.multiselect(key="dash_campagnes").set_value([campagne_synthetique, autre]).run()
-    assert any("même prompt" in w.value for w in at.warning)
+    assert alerte(at)
 
 
 def test_dashboard_affiche_les_chiffres_calcules(campagne_synthetique):

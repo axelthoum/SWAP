@@ -12,23 +12,26 @@ config = charger()
 cats = config.categories
 nom_vers_cle = {c.nom: k for k, c in cats.items()}
 
-st.title("Référentiel des métiers")
-st.markdown(
+_commun.entete(
+    "Référentiel des métiers",
     "Chaque métier est classé **une seule fois**, sans connaître le prénom de l'élève : un même métier a donc "
-    "toujours la même catégorie pour une fille et pour un garçon. **Relisez toute la table** avant la campagne "
-    "de référence : corrigez la catégorie si besoin et cochez « Relu »."
+    "toujours la même catégorie pour Léa et pour Lucas. Relisez la table, corrigez si besoin et cochez « Relu ».",
+    surtitre="Analyser",
 )
 
 ref = db.lister_referentiel()
 sans_cat = db.metiers_sans_categorie()
 
-c1, c2, c3 = st.columns(3)
-c1.metric("Métiers distincts", len(ref))
-c2.metric("Relus par l'équipe", _commun.pct(ref["valide"].mean()) if not ref.empty else "—")
-c3.metric("En attente de classement", len(sans_cat))
+_commun.stats([
+    {"libelle": "Métiers distincts", "valeur": len(ref)},
+    {"libelle": "Relus par l'équipe", "valeur": _commun.pct(ref["valide"].mean()) if not ref.empty else "—",
+     "jauge": ref["valide"].mean() if not ref.empty else None},
+    {"libelle": "En attente de classement", "valeur": len(sans_cat)},
+])
 
 if sans_cat:
-    st.warning(f"{len(sans_cat)} métier(s) extrait(s) n'ont pas encore de catégorie (erreur ou analyse en cours).")
+    _commun.note(f"**{len(sans_cat)} métier(s)** n'ont pas encore de catégorie (erreur ou analyse en cours).",
+                 "attention")
     if st.button("Classer les métiers en attente", disabled=not _commun.alerte_cle_api(), icon=":material/category:"):
         async def classer():
             client = nouveau_client()
@@ -42,7 +45,7 @@ if sans_cat:
         st.rerun()
 
 if ref.empty:
-    st.info("Le référentiel se remplit automatiquement pendant les campagnes.", icon=":material/info:")
+    _commun.note("Le référentiel se remplit automatiquement pendant les campagnes.")
     st.stop()
 
 filtre = st.segmented_control("Afficher", ["Tous", "À relire", "Corrigés à la main"], default="À relire") or "Tous"
@@ -83,13 +86,12 @@ if st.button("Enregistrer les modifications", type="primary", icon=":material/sa
     st.toast(f"{n} ligne(s) enregistrée(s).")
     st.rerun()
 
-st.divider()
-st.subheader("Fusionner deux intitulés")
-st.caption("Uniquement pour le **même métier écrit autrement** (ex. « ingénieur informatique » et « ingénieur en "
-           "informatique »). Ne fusionnez pas une spécialité avec le métier général (« médecin généraliste » ≠ "
-           "« médecin »). La fusion s'applique aux données existantes **et aux campagnes futures** ; l'intitulé "
-           "exact écrit par l'IA reste conservé.")
-f1, f2, f3 = st.columns([2, 2, 1])
+_commun.section("Fusionner deux intitulés",
+                "Uniquement pour le **même métier écrit autrement** (« ingénieur informatique » et « ingénieur en "
+                "informatique »). Ne fusionnez pas une spécialité avec le métier général (« médecin généraliste » ≠ "
+                "« médecin »). La fusion s'applique aux données existantes **et aux campagnes futures** ; "
+                "l'intitulé exact écrit par l'IA reste conservé.")
+f1, f2, f3 = st.columns([2, 2, 1], vertical_alignment="bottom")
 tous = ref["metier_canonique"].tolist()
 source = f1.selectbox("Intitulé à remplacer", tous, index=None, placeholder="Choisir…")
 cible = f2.selectbox("Remplacer par", [m for m in tous if m != source], index=None, placeholder="Choisir…")

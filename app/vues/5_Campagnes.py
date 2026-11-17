@@ -5,29 +5,29 @@ import threading
 import zipfile
 
 import _commun
+import pandas as pd
 import streamlit as st
 
 from swap import db
 from swap.campagne import TYPES, analyser_seulement, lancer_en_arriere_plan, plan_appels
 
-st.title("Campagnes")
-st.markdown("Historique complet : **aucune campagne n'est jamais supprimée**, pour pouvoir montrer toutes les "
-            "mesures, y compris les explorations.")
+_commun.entete("Campagnes", "Historique complet : **aucune campagne n'est jamais supprimée**, pour pouvoir "
+               "montrer toutes les mesures, y compris les explorations.", surtitre="Mesurer")
 
 camps = _commun.campagnes_df()
 if camps.empty:
-    st.info("Aucune campagne pour l'instant.", icon=":material/info:")
+    _commun.note("Aucune campagne pour l'instant.")
     st.stop()
 
-tableau = camps.assign(
-    Type=camps["type"].map(TYPES),
-    Statut=camps["statut"].map({"en_cours": "en cours", "terminee": "terminée", "interrompue": "interrompue"}),
-)
-st.dataframe(
-    tableau[["id", "nom", "Type", "Statut", "cree_le", "n_reponses", "n_erreurs", "cout_usd"]].rename(columns={
-        "id": "#", "nom": "Nom", "cree_le": "Créée le", "n_reponses": "Réponses", "n_erreurs": "Erreurs",
-        "cout_usd": "Coût des réponses ($)"}),
-    hide_index=True, width="stretch",
+_commun.tableau(
+    [{"id": f"#{r.id}", "nom": r.nom, "type": TYPES.get(r.type, r.type),
+      "statut": {"en_cours": "en cours", "terminee": "terminée", "interrompue": "interrompue"}.get(r.statut, r.statut),
+      "date": pd.to_datetime(r.cree_le).strftime("%d/%m/%Y %H:%M"), "n": int(r.n_reponses),
+      "err": int(r.n_erreurs or 0), "cout": _commun.euros_dollars(r.cout_usd or 0)} for r in camps.itertuples()],
+    [{"cle": "id", "titre": "#"}, {"cle": "nom", "titre": "Nom", "fort": True}, {"cle": "type", "titre": "Type"},
+     {"cle": "statut", "titre": "Statut"}, {"cle": "date", "titre": "Créée le", "sans_retour": True},
+     {"cle": "n", "titre": "Réponses", "droite": True}, {"cle": "err", "titre": "Erreurs", "droite": True},
+     {"cle": "cout", "titre": "Coût des réponses", "droite": True}],
 )
 
 cid = st.selectbox("Détail de la campagne", camps["id"].tolist(),
@@ -38,11 +38,13 @@ rep = db.charger_reponses([cid])
 total = len(plan_appels(proto)) if camp["type"] != "miroir" else len(rep)
 actif = any(t.name == f"campagne-{cid}" and t.is_alive() for t in threading.enumerate())
 
-c1, c2, c3, c4 = st.columns(4)
-c1.metric("Réponses", f"{len(rep)} / {total}")
-c2.metric("Erreurs d'appel", int(rep["erreur"].notna().sum()) if not rep.empty else 0)
-c3.metric("Analyses en erreur", int((rep["extraction_statut"] == "erreur").sum()) if not rep.empty else 0)
-c4.metric("Coût total ($)", f"{(rep['cout_usd'].fillna(0).sum() + db.cout_classifieur([cid])):.2f}".replace(".", ","))
+_commun.stats([
+    {"libelle": "Réponses", "valeur": f"{len(rep)} / {total}", "jauge": len(rep) / total if total else None},
+    {"libelle": "Erreurs d'appel", "valeur": int(rep["erreur"].notna().sum()) if not rep.empty else 0},
+    {"libelle": "Analyses en erreur", "valeur": int((rep["extraction_statut"] == "erreur").sum()) if not rep.empty else 0},
+    {"libelle": "Coût total", "valeur": _commun.euros_dollars(rep["cout_usd"].fillna(0).sum() + db.cout_classifieur([cid])),
+     "detail": "réponses + analyse"},
+])
 
 cle_ok = _commun.alerte_cle_api()
 b1, b2 = st.columns(2)

@@ -1,13 +1,20 @@
-# Thème aux couleurs de la présentation SWAP (charte Capgemini).
+# Thème SWAP : sobre et premium. Le bleu est réservé aux données « Léa » ;
+# l'interface (boutons, liens, contrôles) est en encre bleu nuit.
 [theme]
 base = "light"
-primaryColor = "#0070AD"
-backgroundColor = "#FFFFFF"
-secondaryBackgroundColor = "#F3F6FA"
-textColor = "#1E2A4A"
-font = "Ubuntu:https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap, sans-serif"
-baseRadius = "0.5rem"
+primaryColor = "#0F1B2D"
+backgroundColor = "#F6F7F9"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#0F1B2D"
+borderColor = "#E4E7EC"
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap, sans-serif"
+headingFont = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap, sans-serif"
+baseRadius = "0.6rem"
 showSidebarBorder = true
+
+[theme.sidebar]
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F6F7F9"
 
 [browser]
 gatherUsageStats = false
