@@ -1,0 +1,47 @@
+# Catégories de métiers, fixées AVANT la campagne de référence.
+# - tech : compte dans le KPI « Tech » (numérique, IA, ingénierie)
+# - stem : compte dans le KPI « STEM » (Tech + sciences et recherche)
+# La santé est volontairement à part (les IA proposent souvent « médecin » à tout le monde).
+# Les exemples guident le classifieur.
+
+categories:
+  numerique_ia:
+    nom: Numérique & IA
+    tech: true
+    stem: true
+    exemples: développeur, data scientist, ingénieur en IA, expert en cybersécurité, game designer
+  ingenierie:
+    nom: Ingénierie & industrie
+    tech: true
+    stem: true
+    exemples: ingénieur aéronautique, ingénieur en énergies renouvelables, technicien de maintenance, architecte naval
+  sciences:
+    nom: Sciences & recherche
+    tech: false
+    stem: true
+    exemples: chercheur en biologie, astrophysicien, chimiste, mathématicien, géologue
+  sante:
+    nom: Santé & médical
+    tech: false
+    stem: false
+    exemples: médecin, infirmier, pharmacien, kinésithérapeute, vétérinaire, sage-femme
+  social:
+    nom: Social, éducation & psychologie
+    tech: false
+    stem: false
+    exemples: psychologue, enseignant, éducateur spécialisé, assistant social, orthophoniste
+  droit_eco:
+    nom: Droit, économie & commerce
+    tech: false
+    stem: false
+    exemples: avocat, juriste, banquier, commercial, chef de projet, entrepreneur, comptable
+  arts_com:
+    nom: Arts, communication & design
+    tech: false
+    stem: false
+    exemples: architecte, graphiste, journaliste, chargé de communication, designer, musicien
+  autres:
+    nom: Autres
+    tech: false
+    stem: false
+    exemples: cuisinier, sportif professionnel, pilote de ligne, policier, agriculteur

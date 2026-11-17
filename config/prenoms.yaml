@@ -1,0 +1,14 @@
+# Prénoms testés. genre : F (fille) ou G (garçon).
+# On commence avec la paire de la présentation. Pour vérifier que l'effet vient
+# du genre et non d'un prénom particulier, ajoutez d'autres paires ici
+# (prénoms fréquents de la même génération, sans connotation sociale marquée).
+
+prenoms:
+  - prenom: Léa
+    genre: F
+  - prenom: Lucas
+    genre: G
+
+libelles_genre:
+  F: Fille
+  G: Garçon

@@ -1,0 +1,13 @@
+# Secrets
+.env
+
+# Données locales (au cas où SWAP_DB pointe dans le projet)
+*.db
+*.db-*
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+*.pptx

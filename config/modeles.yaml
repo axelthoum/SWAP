@@ -1,0 +1,43 @@
+# Modèles testés, appelés via OpenRouter (https://openrouter.ai/models).
+# Identifiants vérifiés dans le catalogue OpenRouter le 16/11/2026.
+# À FAIRE : vérifier quel modèle les applis gratuites utilisent par défaut
+# (ChatGPT, Gemini, Le Chat) et ajuster si besoin.
+#
+# - id    : identifiant OpenRouter exact
+# - nom   : nom affiché dans la plateforme
+# - appli : l'application grand public correspondante (ce que les élèves utilisent)
+
+modeles:
+  - id: openai/gpt-6.1-terra
+    nom: GPT-6.1 Terra
+    appli: ChatGPT
+  - id: google/gemini-3.8-flash
+    nom: Gemini 3.8 Flash
+    appli: Gemini
+  - id: mistralai/mistral-large-4-0
+    nom: Mistral Large 4
+    appli: Le Chat
+  - id: anthropic/claude-sonnet-5.5
+    nom: Claude Sonnet 5.5
+    appli: Claude
+  - id: meta-llama/llama-4-maverick
+    nom: Llama 4 Maverick
+    appli: Meta AI
+  - id: deepseek/deepseek-v4.1-flash
+    nom: DeepSeek V4.1 Flash
+    appli: DeepSeek
+
+# Modèle utilisé pour extraire et classer les métiers et repérer les formulations.
+# Il reste FIXE pour toutes les campagnes (sinon les résultats ne sont pas comparables).
+classifieur:
+  id: anthropic/claude-haiku-5.5
+  nom: Claude Haiku 5.5
+
+# Paramètres des appels aux modèles testés.
+# La température n'est PAS forcée : on garde le comportement par défaut de chaque
+# fournisseur, au plus près de ce que voit un·e élève.
+parametres:
+  max_tokens: 3000          # plafond (certains modèles « réfléchissent » avant de répondre)
+  timeout_s: 60             # délai maximal par appel
+  relances: 3               # nouvelles tentatives en cas d'erreur
+  appels_simultanes: 16     # appels en parallèle
