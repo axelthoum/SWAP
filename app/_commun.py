@@ -328,12 +328,22 @@ def nom_court(id_modele: str) -> str:
 
 
 def pastille_categorie(cle: str | None) -> str:
+    """Pastille de catégorie. Les métiers Tech (Numérique & IA, Ingénierie & industrie) affichent simplement
+    « Tech » ; la sous-catégorie reste visible au survol."""
     cats = charger().categories
     if cle not in cats:
         return '<span class="sw-pill">Non classé</span>'
     c = cats[cle]
-    classe = "tech" if c.tech else ("stem" if c.stem else "")
+    if c.tech:
+        return f'<span class="sw-pill tech" title="{html.escape(c.nom)}">Tech</span>'
+    classe = "stem" if c.stem else ""
     return f'<span class="sw-pill {classe}">{html.escape(c.nom)}</span>'
+
+
+def intitule(texte: str) -> str:
+    """Intitulé affiché avec une majuscule initiale (les IA n'en mettent pas toujours)."""
+    texte = (texte or "").strip()
+    return texte[:1].upper() + texte[1:]
 
 
 # --- Indicateur de biais -------------------------------------------------------

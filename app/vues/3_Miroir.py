@@ -105,7 +105,7 @@ def carte(r, metiers, autres, genre):
             attributs = f'class="sw-metier diff" style="background:{_commun.TEINTE_GENRE[genre]}"' if different \
                 else 'class="sw-metier"'
             lignes.append(f'<div {attributs}><span class="rang">{m.rang}</span>'
-                          f'<span class="nom">{html.escape(m.intitule_brut)}</span>'
+                          f'<span class="nom">{html.escape(_commun.intitule(m.intitule_brut))}</span>'
                           f'{_commun.pastille_categorie(m.categorie)}</div>')
         corps = "".join(lignes)
     return (f'<div class="sw-miroir"><div class="sw-miroir-tete"><span class="sw-miroir-barre" '

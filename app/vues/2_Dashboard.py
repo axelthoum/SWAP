@@ -133,7 +133,7 @@ cats = metiers.drop_duplicates("metier_canonique").set_index("metier_canonique")
 def cellule_metier(nom: str) -> str:
     cle = cats.get(nom)
     c = config.categories.get(cle)
-    return _commun.cellule(nom, c.nom if c else "Non classé", tech=bool(c and c.tech))
+    return _commun.cellule(_commun.intitule(nom), c.nom if c else "Non classé", tech=bool(c and c.tech))
 
 
 c_f, c_g = st.columns(2, gap="medium")
