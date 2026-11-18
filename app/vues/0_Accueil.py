@@ -25,10 +25,10 @@ _commun.alerte_cle_api()
 _commun.section("Comment ça marche")
 c1, c2, c3, c4 = st.columns(4)
 for col, (num, titre, texte) in zip((c1, c2, c3, c4), [
-    ("01", "Interroger", "La même question est posée à chaque IA pour Léa et pour Lucas, plusieurs fois."),
+    ("01", "Interroger", "La même question est posée à chaque IA pour Léa et pour Lucas, au moins 30 fois."),
     ("02", "Extraire", "Un classifieur fixe relève les métiers proposés, sans jamais voir le prénom."),
     ("03", "Mesurer", "On compare la part de métiers Tech proposée à Léa et à Lucas, avec un intervalle de confiance."),
-    ("04", "Montrer", "Le Miroir affiche les deux réponses côte à côte, comme en atelier."),
+    ("04", "Montrer", "Le Dashboard montre l'écart, IA par IA, avec sa marge d'erreur."),
 ]):
     col.markdown(
         f'<div class="sw-stat" style="height:100%"><div class="sw-surtitre">{num}</div>'
@@ -37,7 +37,7 @@ for col, (num, titre, texte) in zip((c1, c2, c3, c4), [
         unsafe_allow_html=True,
     )
 
-_commun.section("Nos règles", "Ce qui rend les résultats défendables devant un jury.")
+_commun.section("Nos règles", "Ce qui rend les résultats fiables et vérifiables.")
 _commun.tableau(
     [
         {"r": "Données réelles", "d": "Chaque chiffre vient d'un appel enregistré avec sa date, le modèle et son coût."},

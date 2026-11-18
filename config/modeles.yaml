@@ -41,3 +41,6 @@ parametres:
   timeout_s: 60             # délai maximal par appel
   relances: 3               # nouvelles tentatives en cas d'erreur
   appels_simultanes: 16     # appels en parallèle
+  # Rythme maximal par modèle. Les nouveaux comptes OpenRouter refusent au-delà de 20 questions/minute sur
+  # certains modèles (ChatGPT, Claude, Gemini le 18/11/2026) : 12 laisse de la marge. null = pas de limite.
+  appels_par_minute_par_modele: 12

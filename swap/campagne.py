@@ -9,6 +9,7 @@ from __future__ import annotations
 import asyncio
 import random
 import threading
+import time
 from datetime import date
 
 from swap import db
@@ -16,6 +17,8 @@ from swap.analyse import Analyseur
 from swap.config import Config, charger
 from swap.llm import appeler, nouveau_client
 
+# « live » et « miroir » ne se lancent plus depuis l'interface (pas de démo en direct : un écart modéré ne se voit
+# qu'avec une campagne complète), mais restent ici pour afficher correctement les campagnes déjà enregistrées.
 TYPES = {
     "exploration": "Exploration",
     "reference": "Référence",
@@ -30,6 +33,37 @@ TOKENS_FORMULATIONS = (800, 250)   # analyse des formulations (optionnelle)
 TOKENS_CLASSIF = (450, 15)         # par métier nouveau (~1 pour 4 réponses au début)
 
 _arrets: set[int] = set()
+
+
+class Cadence:
+    """Limite le nombre de questions par minute envoyées à CHAQUE modèle.
+
+    Les nouveaux comptes OpenRouter refusent au-delà de 20 questions/minute sur certains modèles (erreurs 429,
+    comptées comme erreurs et jamais rejouées). Chaque appel réserve le prochain créneau libre de son modèle :
+    les autres modèles ne sont pas retardés. `par_minute=None` : pas de limite.
+    """
+
+    def __init__(self, par_minute: float | None, horloge=time.monotonic, dormir=asyncio.sleep):
+        self.intervalle = 60.0 / par_minute if par_minute else 0.0
+        self._prochain: dict[str, float] = {}
+        self._horloge, self._dormir = horloge, dormir
+
+    def reserver(self, modele: str) -> float:
+        """Réserve le prochain créneau de `modele` ; renvoie le délai d'attente en secondes."""
+        if not self.intervalle:
+            return 0.0
+        maintenant = self._horloge()
+        creneau = max(maintenant, self._prochain.get(modele, maintenant))
+        self._prochain[modele] = creneau + self.intervalle
+        return creneau - maintenant
+
+    async def attendre(self, modele: str, arreter=lambda: False) -> None:
+        """Attend le créneau réservé, par pas d'au plus 1 s pour réagir vite à une demande d'arrêt."""
+        delai = self.reserver(modele)
+        while delai > 0 and not arreter():
+            pas = min(delai, 1.0)
+            await self._dormir(pas)
+            delai -= pas
 
 
 # --- Protocole -----------------------------------------------------------------
@@ -50,6 +84,7 @@ def construire_protocole(config: Config, modeles: list[str], prenoms: list[str],
             "timeout_s": p.get("timeout_s", 60),
             "relances": p.get("relances", 3),
             "appels_simultanes": p.get("appels_simultanes", 16),
+            "appels_par_minute_par_modele": p.get("appels_par_minute_par_modele"),
         },
         "classifieur": {"id": config.classifieur.id, "nom": config.classifieur.nom, "temperature": 0},
         "categories": {k: {"nom": c.nom, "tech": c.tech, "stem": c.stem} for k, c in config.categories.items()},
@@ -96,6 +131,9 @@ def estimer(protocole: dict, tarifs: dict[str, tuple[float, float]], avec_formul
         inconnu = True
     simultanes = protocole["parametres"]["appels_simultanes"]
     duree_min = max(1.0, n_total / simultanes * 12 / 60)  # ~12 s par vague (réponse courte + analyse)
+    cadence = protocole["parametres"].get("appels_par_minute_par_modele")
+    if cadence:  # chaque modèle reçoit au plus `cadence` questions par minute (+ ~1 min pour finir l'analyse)
+        duree_min = max(duree_min, n_par_modele / cadence + 1)
     return {"appels": n_total, "cout_usd": None if inconnu else round(cout, 2), "duree_min": round(duree_min, 1)}
 
 
@@ -103,6 +141,21 @@ def estimer(protocole: dict, tarifs: dict[str, tuple[float, float]], avec_formul
 
 def demander_arret(campagne_id: int) -> None:
     _arrets.add(campagne_id)
+
+
+def campagne_active() -> int | None:
+    """Campagne en cours d'exécution dans ce processus (fil « campagne-<id> » vivant), sinon None.
+
+    Sert à n'autoriser qu'un test à la fois : un double clic ne crée pas deux campagnes, et deux tests en
+    parallèle dépasseraient la limite de questions par minute.
+    """
+    for t in threading.enumerate():
+        if t.name.startswith("campagne-") and t.is_alive():
+            try:
+                return int(t.name.split("-", 1)[1])
+            except ValueError:
+                continue
+    return None
 
 
 async def executer(campagne_id: int, avec_formulations: bool = False, on_progress=None) -> None:
@@ -119,10 +172,13 @@ async def executer(campagne_id: int, avec_formulations: bool = False, on_progres
     client = nouveau_client(params["timeout_s"])
     analyseur = Analyseur(client, config, campagne_id, params["appels_simultanes"])
     sem = asyncio.Semaphore(params["appels_simultanes"])
+    # Absent des anciens protocoles : pas de limite, comme avant.
+    cadence = Cadence(params.get("appels_par_minute_par_modele"))
 
     async def un_appel(c: dict) -> None:
         if campagne_id in _arrets:
             return
+        await cadence.attendre(c["modele"], lambda: campagne_id in _arrets)
         async with sem:
             if campagne_id in _arrets:
                 return

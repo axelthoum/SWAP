@@ -9,7 +9,7 @@ import pandas as pd
 import streamlit as st
 
 from swap import db
-from swap.campagne import TYPES, analyser_seulement, lancer_en_arriere_plan, plan_appels
+from swap.campagne import TYPES, analyser_seulement, campagne_active, lancer_en_arriere_plan, plan_appels
 
 _commun.entete("Campagnes", "Historique complet : **aucune campagne n'est jamais supprimée**, pour pouvoir "
                "montrer toutes les mesures, y compris les explorations.", surtitre="Mesurer")
@@ -49,8 +49,11 @@ _commun.stats([
 cle_ok = _commun.alerte_cle_api()
 b1, b2 = st.columns(2)
 if camp["type"] != "miroir" and len(rep) < total and not actif:
-    if b1.button("Reprendre (appels manquants uniquement)", disabled=not cle_ok, icon=":material/replay:"):
-        lancer_en_arriere_plan(cid)
+    # Un seul test à la fois (double clic, limite de questions par minute).
+    if b1.button("Reprendre (appels manquants uniquement)", disabled=not cle_ok or campagne_active() is not None,
+                 icon=":material/replay:"):
+        if campagne_active() is None:
+            lancer_en_arriere_plan(cid)
         st.session_state["suivi"] = cid
         st.switch_page("vues/1_Lancer_un_test.py")
 a_rattraper = (not rep.empty) and rep["extraction_statut"].isin(["a_faire", "erreur"]).any()

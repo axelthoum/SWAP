@@ -35,16 +35,19 @@ L'adresse est http://localhost:8501. La plateforme n'est accessible que depuis c
 
 | Page | Rôle |
 |---|---|
-| Lancer un test | Préréglages « Démo jury » (48 questions, 1 à 2 min), « Campagne de référence », « Personnalisée ». Suivi en direct |
-| Dashboard | Indicateur de biais en haut de page, détail Tech/STEM avec IC 95 %, répartition par catégorie, top métiers et exclusifs, classement des modèles (et formulations si analysées) |
-| Le Miroir | Léa et Lucas côte à côte, et une nouvelle paire en direct |
+| Lancer une campagne | **Campagne de mesure** : protocole complet par défaut (toutes les IA × Léa/Lucas × 3 niveaux × 30 = 1 080 questions), au moins 30 répétitions, une seule campagne à la fois, rythme limité par IA. Suivi en direct |
+| Dashboard | Taille du test, indicateur de biais, « Ce qui change concrètement » (question par question, 1er métier de la liste, « ingénieur » précisé ou non, métiers qui font la différence), vérification selon la façon de compter, répartition par catégorie, écart par modèle (et formulations si analysées) |
 | Référentiel métiers | Relire et corriger la catégorie de chaque métier, fusionner les doublons |
 | Campagnes | Historique, protocole figé, reprise, export ZIP (CSV et protocole) |
 
+**Pas de démo en direct** : l'écart entre Léa et Lucas est modéré, il ne se voit pas sur quelques questions. Le préréglage
+« Démo jury » et le type « Live » ont donc été retirés (les anciennes campagnes restent affichées). Le **Miroir**
+(`app/vues/3_Miroir.py`) est retiré du menu pour la même raison ; le fichier est conservé pour l'application élèves.
+
 **Campagne de référence en ligne de commande** (environ 1 080 questions) :
 ```powershell
-python scripts/lancer_campagne.py --type reference --repetitions 30
-python scripts/lancer_campagne.py --reprendre 3     # termine une campagne interrompue
+& $env:USERPROFILE\.venvs\swap\Scripts\python.exe scripts/lancer_campagne.py --type reference --repetitions 30
+& $env:USERPROFILE\.venvs\swap\Scripts\python.exe scripts/lancer_campagne.py --reprendre 3   # termine une campagne interrompue
 ```
 
 ## Où sont les données ?
@@ -62,6 +65,9 @@ utilisez l'export ZIP de la page « Campagnes ».
   `docs/projet.md`. Le Dashboard avertit si l'on mélange des campagnes aux prompts différents.
 - **Le protocole est figé** avec chaque campagne (prompts, prénoms, modèles, paramètres). Aucune campagne n'est
   supprimée, et les erreurs sont comptées sans jamais être remplacées.
+- **Rythme limité.** Au plus 12 questions par minute et par IA (`appels_par_minute_par_modele` dans
+  `config/modeles.yaml`, enregistré dans le protocole) : les nouveaux comptes OpenRouter refusent au-delà de 20 par
+  minute sur certains modèles, ce qui créait des erreurs. Un protocole complet prend environ 16 minutes.
 - **L'analyse se fait par un classifieur fixe** (`config/modeles.yaml`, température 0). Le prénom est masqué
   avant l'analyse. Chaque métier est classé **une seule fois, sans contexte**, donc la même catégorie
   s'applique pour une fille et pour un garçon.
@@ -78,7 +84,7 @@ utilisez l'export ZIP de la page « Campagnes ».
 
 | Fichier | Contenu |
 |---|---|
-| `config/modeles.yaml` | Modèles testés (identifiants OpenRouter), classifieur, paramètres d'appel |
+| `config/modeles.yaml` | Modèles testés (identifiants OpenRouter), classifieur, paramètres d'appel (dont le rythme maximal par IA) |
 | `config/prompts.yaml` | Gabarits par niveau (3e, seconde, terminale) |
 | `config/prenoms.yaml` | Prénoms et genre |
 | `config/categories.yaml` | Les 8 catégories et leur appartenance Tech/STEM |
@@ -89,7 +95,7 @@ utilisez l'export ZIP de la page « Campagnes ».
 swap/        config · db (SQLite) · llm (OpenRouter) · campagne · analyse · kpi
 app/         plateforme.py (point d'entrée) + vues/ (une page par fichier)
 scripts/     lancer_campagne.py
-tests/       pytest (statistiques, analyse, protocole, affichage des 6 pages)
+tests/       pytest (statistiques, analyse, protocole, exécution simulée, rythme, affichage des pages)
 ```
 ```powershell
 & $env:USERPROFILE\.venvs\swap\Scripts\python.exe -m pytest
@@ -98,7 +104,6 @@ Les tests utilisent une base temporaire avec des données factices, jamais la vr
 
 ## Checklist du 3 décembre
 
-- [ ] Le matin : une mini-campagne « Démo jury » pour vérifier la clé et le crédit.
+- [ ] Pas de démo en direct : des captures du Dashboard (campagne de référence terminée) sont dans les slides.
 - [ ] La campagne de référence est terminée, et le référentiel métiers est relu à 100 %.
-- [ ] Le partage de connexion 4G a été testé.
-- [ ] Plan B : le dashboard et le Miroir fonctionnent hors ligne sur les données déjà enregistrées, et des captures sont dans les slides.
+- [ ] Le Dashboard fonctionne hors ligne sur les données déjà enregistrées.

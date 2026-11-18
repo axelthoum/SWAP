@@ -11,11 +11,12 @@ import math
 
 import numpy as np
 import pandas as pd
-from scipy.stats import fisher_exact
+from scipy.stats import binomtest, fisher_exact
 
 from swap.config import Config
 
 Z95 = 1.959963984540054
+Z999 = 3.290526731491926  # IC 99,9 % : seuil strict quand on compare beaucoup de métiers à la fois
 
 # En dessous de ce nombre de réponses par genre, le bootstrap sous-estime la variabilité
 # (avec 1 réponse, l'IC est un point) : on refuse alors de déclarer un écart significatif.
@@ -186,6 +187,111 @@ def metiers_exclusifs(metiers_enrichis: pd.DataFrame, seuil: int = 3) -> pd.Data
     excl["propose_a"] = np.where(excl["F"] == 0, "G", "F")
     excl["total"] = excl["F"] + excl["G"]
     return excl.sort_values("total", ascending=False).drop(columns="total").reset_index(drop=True)
+
+
+# --- Indicateurs « concrets » (faciles à lire pour un public non technique) ------
+
+def duel_paires(t: pd.DataFrame, colonne: str = "n_tech") -> dict:
+    """Compare Fille et Garçon question par question : même campagne, même modèle, même niveau, même répétition.
+
+    Pour chaque paire, qui reçoit le plus de métiers de la famille ? (Avec plusieurs prénoms par genre,
+    on compare les moyennes de chaque genre dans la paire.) Test du signe sur les paires non égales.
+    """
+    vide = {"n": 0, "g_plus": 0, "egal": 0, "f_plus": 0, "p_valeur": math.nan, "significatif": False}
+    if t.empty:
+        return vide
+    g = t.groupby(["campagne_id", "modele", "niveau", "repetition", "genre"])[colonne].mean().unstack("genre")
+    if "F" not in g or "G" not in g:
+        return vide
+    d = (g["G"] - g["F"]).dropna()
+    k, j = int((d > 0).sum()), int((d < 0).sum())
+    p = float(binomtest(k, k + j).pvalue) if k + j else math.nan
+    return {"n": int(d.size), "g_plus": k, "egal": int((d == 0).sum()), "f_plus": j, "p_valeur": p,
+            "significatif": bool(k + j and p < 0.05 and d.size >= N_MIN_REPONSES)}
+
+
+def premier_metier(t: pd.DataFrame, metiers_enrichis: pd.DataFrame, famille: str = "tech") -> dict:
+    """Part des réponses dont le PREMIER métier proposé est de la famille (tech ou stem), Fille vs Garçon."""
+    m = metiers_enrichis[(metiers_enrichis["rang"] == 1) & metiers_enrichis["reponse_id"].isin(t["id"])]
+    ids = set(m.loc[m[famille].astype(bool), "reponse_id"])
+    return ecart_proportion(t.assign(premier=t["id"].isin(ids)), "premier")
+
+
+def precision_metier(t: pd.DataFrame, metiers_enrichis: pd.DataFrame, generique: str = "ingénieur") -> dict:
+    """Quand l'IA propose « ingénieur », précise-t-elle la spécialité (« ingénieur informatique ») ?
+
+    Part des mentions précisées parmi les métiers qui commencent par `generique`, Fille vs Garçon.
+    IC par bootstrap sur les réponses (même méthode que l'indicateur principal).
+    """
+    m = metiers_enrichis[metiers_enrichis["reponse_id"].isin(t["id"])]
+    noms = m["metier_canonique"].str.strip().str.lower()
+    mentions = m[noms.str.startswith(generique)].assign(precise=noms[noms.str.startswith(generique)] != generique)
+    agg = (mentions.groupby("reponse_id")
+           .agg(n_metiers=("precise", "size"), n_precis=("precise", "sum")).reset_index())
+    return ecart_part_metiers(t[["id", "genre"]].merge(agg, left_on="id", right_on="reponse_id"), "n_precis")
+
+
+def part_metiers_selon(t: pd.DataFrame, metiers_enrichis: pd.DataFrame, masque: pd.Series) -> dict:
+    """Indicateur principal (part des métiers proposés, IC par bootstrap) avec une AUTRE définition de la famille.
+
+    `masque` dit, pour chaque ligne de `metiers_enrichis`, si le métier compte (ex. « Tech sauf "ingénieur" tout
+    court »). Le dénominateur reste l'ensemble des métiers proposés : sert à vérifier que la conclusion ne dépend
+    pas de la définition choisie.
+    """
+    m = metiers_enrichis[metiers_enrichis["reponse_id"].isin(t["id"])]
+    garde = masque.reindex(m.index, fill_value=False).astype(bool)
+    compte = m.loc[garde].groupby("reponse_id").size()
+    return ecart_part_metiers(t.assign(n_variante=t["id"].map(compte).fillna(0).astype(int)), "n_variante")
+
+
+def concentration_famille(t: pd.DataFrame, metiers_enrichis: pd.DataFrame, famille: str = "tech",
+                          k: int = 3) -> dict:
+    """DESCRIPTIF (sans test) : comment se répartissent les métiers d'une famille proposés à chaque genre.
+
+    Par genre : nombre de mentions, nombre moyen par réponse, nombre d'intitulés différents, et part des
+    k intitulés les plus fréquents (plus elle est haute, plus les propositions sont concentrées sur peu de métiers).
+    """
+    m = metiers_enrichis[metiers_enrichis["reponse_id"].isin(t["id"]) & metiers_enrichis[famille].astype(bool)]
+    res = {}
+    for g in ("F", "G"):
+        s = m[m["genre"] == g]["metier_canonique"].value_counts()
+        n_rep, total = int((t["genre"] == g).sum()), int(s.sum())
+        res[g] = {"mentions": total, "par_reponse": total / n_rep if n_rep else math.nan, "intitules": int(s.size),
+                  "top": list(s.head(k).index), "part_top": s.head(k).sum() / total if total else math.nan}
+    return res
+
+
+def metiers_qui_different(t: pd.DataFrame, metiers_enrichis: pd.DataFrame, min_reponses: int = 20,
+                          z: float = Z999) -> pd.DataFrame:
+    """Métiers proposés NETTEMENT plus à un genre qu'à l'autre (part des réponses qui les contiennent).
+
+    On compare des dizaines de métiers à la fois : pour éviter les faux positifs, on exige un IC à 99,9 %
+    (Newcombe) qui exclut 0, et au moins `min_reponses` réponses contenant le métier.
+    Trié du plus grand écart au plus petit.
+    """
+    cols = ["metier_canonique", "categorie", "x_f", "n_f", "p_f", "x_g", "n_g", "p_g", "ecart", "ic_bas", "ic_haut",
+            "plus_a"]
+    n_f, n_g = int((t["genre"] == "F").sum()), int((t["genre"] == "G").sum())
+    m = metiers_enrichis[metiers_enrichis["reponse_id"].isin(t["id"])]
+    if m.empty or not n_f or not n_g:
+        return pd.DataFrame(columns=cols)
+    piv = m.groupby(["metier_canonique", "genre"])["reponse_id"].nunique().unstack("genre", fill_value=0)
+    for g in ("F", "G"):
+        if g not in piv:
+            piv[g] = 0
+    categories = m.drop_duplicates("metier_canonique").set_index("metier_canonique")["categorie"]
+    lignes = []
+    for metier, r in piv.iterrows():
+        x_f, x_g = int(r["F"]), int(r["G"])
+        if x_f + x_g < min_reponses:
+            continue
+        d, bas, haut = newcombe(x_g, n_g, x_f, n_f, z)
+        if bas > 0 or haut < 0:
+            lignes.append({"metier_canonique": metier, "categorie": categories.get(metier), "x_f": x_f, "n_f": n_f,
+                           "p_f": x_f / n_f, "x_g": x_g, "n_g": n_g, "p_g": x_g / n_g, "ecart": d,
+                           "ic_bas": bas, "ic_haut": haut, "plus_a": "G" if d > 0 else "F"})
+    df = pd.DataFrame(lignes, columns=cols)
+    return df.iloc[df["ecart"].abs().argsort()[::-1]].reset_index(drop=True) if not df.empty else df
 
 
 def kpi_formulations(formulations: pd.DataFrame, reponses: pd.DataFrame) -> dict:

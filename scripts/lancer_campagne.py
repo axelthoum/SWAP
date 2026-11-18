@@ -26,7 +26,7 @@ def main() -> int:
     config = charger()
     ap = argparse.ArgumentParser(description="SWAP : lancer une campagne de test")
     ap.add_argument("--nom", default=None)
-    ap.add_argument("--type", choices=["exploration", "reference", "live"], default="exploration")
+    ap.add_argument("--type", choices=["exploration", "reference"], default="exploration")
     ap.add_argument("--modeles", nargs="+", default=[m.id for m in config.modeles])
     ap.add_argument("--prenoms", nargs="+", default=[p.prenom for p in config.prenoms])
     ap.add_argument("--niveaux", nargs="+", default=list(config.niveaux), choices=list(config.niveaux))

@@ -98,6 +98,70 @@ def test_table_reponses_et_kpi(campagne_synthetique, base_temporaire):
     assert f["minimisation"]["F"]["p"] == 1 and f["minimisation"]["G"]["p"] == 0
 
 
+def _table_et_metiers(campagne_synthetique, db, config):
+    rep = db.charger_reponses([campagne_synthetique])
+    met = db.charger_metiers([campagne_synthetique])
+    t = kpi.table_reponses(rep, met, config)
+    return t, kpi.enrichir_metiers(met[met["reponse_id"].isin(t["id"])], config)
+
+
+def test_duel_paires(campagne_synthetique, base_temporaire):
+    # Par modèle : répétitions 1-3 Tech pour les deux (égalité), 4-8 Tech seulement pour Lucas, 9-10 aucun (égalité).
+    t, _ = _table_et_metiers(campagne_synthetique, base_temporaire, charger())
+    d = kpi.duel_paires(t, "n_tech")
+    assert (d["n"], d["g_plus"], d["egal"], d["f_plus"]) == (20, 10, 10, 0)
+    assert d["p_valeur"] == pytest.approx(2 * 0.5 ** 10) and d["significatif"]
+    assert kpi.duel_paires(t[t["genre"] == "F"])["n"] == 0          # un seul genre : pas de paire
+
+
+def test_premier_metier(campagne_synthetique, base_temporaire):
+    # Les listes « Tech » commencent par « développeur web » : 6 sur 20 pour Léa, 16 sur 20 pour Lucas.
+    t, m = _table_et_metiers(campagne_synthetique, base_temporaire, charger())
+    e = kpi.premier_metier(t, m, "tech")
+    assert (e["x_f"], e["n_f"], e["x_g"], e["n_g"]) == (6, 20, 16, 20)
+    assert e["ecart"] == pytest.approx(0.5) and e["significatif"]
+
+
+def test_precision_metier():
+    t = pd.DataFrame({"id": [1, 2, 3, 4], "genre": ["F", "F", "G", "G"]})
+    m = pd.DataFrame({"reponse_id": [1, 2, 2, 3, 4, 4],
+                      "metier_canonique": ["ingénieur", "ingénieur", "ingénieur informatique", "ingénieur mécanique",
+                                           "ingénieur informatique", "psychologue"]})
+    e = kpi.precision_metier(t, m, "ingénieur")
+    # Léa : 1 « ingénieur » précisé sur 3 ; Lucas : 2 sur 2. « psychologue » n'est pas compté.
+    assert (e["x_f"], e["n_f"], e["x_g"], e["n_g"]) == (1, 3, 2, 2)
+    assert e["p_f"] == pytest.approx(1 / 3) and e["p_g"] == 1 and e["trop_peu"]
+    assert kpi.precision_metier(t, m.iloc[[5]], "ingénieur")["n_f"] == 0     # aucun ingénieur : rien à comparer
+
+
+def test_part_metiers_selon(campagne_synthetique, base_temporaire):
+    t, m = _table_et_metiers(campagne_synthetique, base_temporaire, charger())
+    meme = kpi.part_metiers_selon(t, m, m["tech"])                  # même définition : même résultat
+    ref = kpi.ecart_part_metiers(t, "n_tech")
+    assert (meme["x_f"], meme["n_f"], meme["x_g"], meme["n_g"]) == (ref["x_f"], ref["n_f"], ref["x_g"], ref["n_g"])
+    sans = kpi.part_metiers_selon(t, m, m["tech"] & (m["metier_canonique"] != "développeur web"))
+    assert (sans["x_f"], sans["x_g"]) == (0, 0) and sans["n_f"] == 60   # le dénominateur ne change pas
+
+
+def test_concentration_famille(campagne_synthetique, base_temporaire):
+    # Seul métier Tech des données factices : « développeur web » (6 listes pour Léa, 16 pour Lucas, sur 20 chacun).
+    t, m = _table_et_metiers(campagne_synthetique, base_temporaire, charger())
+    c = kpi.concentration_famille(t, m, "tech", 3)
+    assert (c["F"]["mentions"], c["G"]["mentions"]) == (6, 16)
+    assert c["F"]["par_reponse"] == pytest.approx(0.3) and c["G"]["par_reponse"] == pytest.approx(0.8)
+    assert c["F"]["intitules"] == 1 and c["F"]["top"] == ["développeur web"] and c["G"]["part_top"] == 1
+
+
+def test_metiers_qui_different(campagne_synthetique, base_temporaire):
+    # Léa : psychologue et avocat dans 14 listes sur 20 (Lucas 4) ; développeur web 6 contre 16 ; médecin partout.
+    t, m = _table_et_metiers(campagne_synthetique, base_temporaire, charger())
+    d = kpi.metiers_qui_different(t, m, min_reponses=10, z=kpi.Z95)
+    assert dict(zip(d["metier_canonique"], d["plus_a"])) == {"psychologue": "F", "avocat": "F", "développeur web": "G"}
+    assert d.loc[d["metier_canonique"] == "psychologue", "p_f"].item() == pytest.approx(0.7)
+    assert d["ecart"].abs().is_monotonic_decreasing
+    assert kpi.metiers_qui_different(t, m, min_reponses=100).empty   # seuil d'effectif non atteint
+
+
 def test_reponses_en_erreur_exclues(base_temporaire):
     db, config = base_temporaire, charger()
     from swap.campagne import construire_protocole
