@@ -1,0 +1,4 @@
+[submodule "SWAP-ORIENTATION"]
+	path = SWAP-ORIENTATION
+	url = https://github.com/Rayanmlk/swap-orientation
+	branch = main

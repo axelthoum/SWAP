@@ -1,0 +1,42 @@
+{
+ "intro": {
+  "fichier": "voix/temoin-intro.wav",
+  "secondes": 9.52
+ },
+ "accueil": {
+  "fichier": "voix/temoin-accueil.wav",
+  "secondes": 8.63
+ },
+ "profil": {
+  "fichier": "voix/temoin-profil.wav",
+  "secondes": 14.68
+ },
+ "apercu": {
+  "fichier": "voix/temoin-apercu.wav",
+  "secondes": 7.79
+ },
+ "pistes": {
+  "fichier": "voix/temoin-pistes.wav",
+  "secondes": 11.5
+ },
+ "barometre": {
+  "fichier": "voix/temoin-barometre.wav",
+  "secondes": 8.52
+ },
+ "pros": {
+  "fichier": "voix/temoin-pros.wav",
+  "secondes": 11.01
+ },
+ "profs": {
+  "fichier": "voix/temoin-profs.wav",
+  "secondes": 7.92
+ },
+ "donnees": {
+  "fichier": "voix/temoin-donnees.wav",
+  "secondes": 6
+ },
+ "fin": {
+  "fichier": "voix/temoin-fin.wav",
+  "secondes": 5.06
+ }
+}

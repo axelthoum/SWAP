@@ -1,0 +1,17 @@
+# Secrets
+.env
+.env.local
+
+# Présentation de candidature sur le modèle Capgemini : reste hors du dépôt
+Projet_SWAP_Challenge_*.pptx
+# Fichiers temporaires d'Office
+~$*
+
+# Dépendances et rendus
+node_modules/
+out/
+
+# Système
+desktop.ini
+Thumbs.db
+.DS_Store

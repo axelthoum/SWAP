@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>SWAP · Script du pitch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,700;1,400&family=Atkinson+Hyperlegible+Mono:wght@400&display=block" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 14mm 15mm 16mm; }
+  :root {
+    --encre: #141414; --douce: #45413A; --pale: #6b665c; --jaune: #FFD60A; --jaune-pale: #FFF3B0;
+    --papier: #F4F1EA; --filet: #D8D2C4;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; font-family: "Atkinson Hyperlegible Next", Verdana, sans-serif; color: var(--encre); font-size: 10.5pt; line-height: 1.45; }
+  h1, h2, h3, .num, .titre { font-family: "Bricolage Grotesque", "Arial Narrow", sans-serif; letter-spacing: -0.02em; }
+  .mono { font-family: "Atkinson Hyperlegible Mono", monospace; letter-spacing: 0.04em; }
+
+  /* ---------- Couverture ---------- */
+  .tete { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+  .tete svg { width: 30px; height: 30px; }
+  .tete .marque { font-family: "Bricolage Grotesque"; font-weight: 800; font-size: 17pt; }
+  .tete .sous { color: var(--douce); font-size: 9pt; margin-left: 4px; }
+  h1 { font-weight: 800; font-size: 30pt; line-height: 1.02; margin: 0 0 8px; }
+  h1 .surligne { background: var(--jaune); padding: 0 6px; border-radius: 4px; }
+  .chapo { font-size: 12pt; color: var(--douce); margin: 0 0 18px; max-width: 150mm; }
+
+  .partage { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+  .partie { border: 2px solid var(--encre); border-radius: 10px; padding: 12px 14px; }
+  .partie.axel { background: var(--jaune-pale); }
+  .partie .qui { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+  .partie .duree { font-family: "Bricolage Grotesque"; font-weight: 800; font-size: 20pt; }
+  .partie ul { margin: 0; padding-left: 16px; color: var(--douce); }
+  .partie li { margin: 1px 0; }
+  .total { display: flex; justify-content: space-between; align-items: baseline; border-top: 2px solid var(--encre); padding-top: 8px; margin-bottom: 6px; }
+  .total b { font-family: "Bricolage Grotesque"; font-weight: 800; font-size: 15pt; }
+  .petit { font-size: 8.8pt; color: var(--pale); }
+  .legende { display: flex; gap: 18px; flex-wrap: wrap; margin: 14px 0 4px; font-size: 9pt; color: var(--douce); align-items: center; }
+
+  /* ---------- Badges ---------- */
+  .badge { display: inline-flex; align-items: center; gap: 6px; font-family: "Bricolage Grotesque"; font-weight: 800; font-size: 10pt; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 10px 3px 8px; border-radius: 99px; border: 2px solid var(--encre); white-space: nowrap; }
+  .badge::before { content: ""; width: 8px; height: 8px; border-radius: 50%; }
+  .badge.rayan { background: var(--encre); color: #fff; }
+  .badge.rayan::before { background: #fff; }
+  .badge.axel { background: var(--jaune); color: var(--encre); }
+  .badge.axel::before { background: var(--encre); }
+  .badge.video { background: #fff; color: var(--encre); }
+  .badge.video::before { background: none; border: 2px solid var(--encre); width: 6px; height: 6px; }
+
+  /* ---------- Slides ---------- */
+  .partie-titre { display: flex; align-items: center; gap: 12px; margin: 6px 0 10px; break-after: avoid; }
+  .partie-titre h2 { margin: 0; font-weight: 800; font-size: 18pt; }
+  .slide { display: grid; grid-template-columns: 17mm 1fr; gap: 0 10px; padding: 11px 0 12px; border-top: 1.5px solid var(--filet); break-inside: avoid; }
+  .slide .num { font-weight: 800; font-size: 25pt; line-height: 1; padding-top: 2px; }
+  .slide .num small { display: block; font-family: "Atkinson Hyperlegible Mono"; font-weight: 400; font-size: 7pt; letter-spacing: 0.08em; color: var(--pale); margin-top: 3px; }
+  .slide .ligne { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+  .slide .titre { font-weight: 700; font-size: 12.5pt; }
+  .chrono { font-family: "Atkinson Hyperlegible Mono"; font-size: 8.5pt; color: var(--douce); border: 1.5px solid var(--filet); border-radius: 99px; padding: 1px 8px; }
+  .dit { font-size: 12.2pt; line-height: 1.55; margin: 0 0 4px; }
+  .dit + .dit { margin-top: 6px; }
+  .relais { display: flex; align-items: flex-start; gap: 8px; margin: 7px 0 2px; }
+  .relais .badge { margin-top: 2px; }
+  .relais .dit { margin: 0; }
+  .consigne { font-size: 9pt; color: var(--douce); margin: 5px 0 0; padding-left: 12px; position: relative; }
+  .consigne::before { content: "▸"; position: absolute; left: 0; color: var(--encre); }
+  .attention { font-size: 9pt; margin: 6px 0 0; padding: 5px 9px; border-radius: 6px; background: var(--papier); }
+  .attention b { font-weight: 700; }
+
+  .passage { margin: 8px 0 4px; padding: 10px 14px; border: 2px dashed var(--encre); border-radius: 10px; display: flex; align-items: center; gap: 10px; font-weight: 700; break-inside: avoid; }
+  .passage .fleche { font-family: "Bricolage Grotesque"; font-size: 16pt; }
+
+  .bloc-video { border: 2px solid var(--encre); border-radius: 12px; padding: 12px 14px; margin: 10px 0; box-shadow: 5px 5px 0 var(--encre); break-inside: avoid; }
+  .bloc-video .ligne { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+  .bloc-video .titre { font-family: "Bricolage Grotesque"; font-weight: 800; font-size: 14pt; }
+  .bloc-video table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 9.2pt; }
+  .bloc-video td { padding: 3px 6px 3px 0; vertical-align: top; border-top: 1px solid var(--filet); }
+  .bloc-video td:first-child { width: 14mm; font-family: "Atkinson Hyperlegible Mono"; font-size: 8pt; color: var(--douce); padding-top: 4px; }
+  .bloc-video td:nth-child(2) { width: 17mm; }
+  .bloc-video td .badge { font-size: 7.5pt; padding: 1px 7px 1px 6px; }
+  .variante { margin-top: 10px; padding: 8px 10px; background: var(--papier); border-radius: 8px; font-size: 9pt; }
+  .variante b { font-family: "Bricolage Grotesque"; }
+
+  .questions { break-before: page; }
+  .q { padding: 9px 0; border-top: 1.5px solid var(--filet); break-inside: avoid; }
+  .q .ligne { display: flex; align-items: center; gap: 8px; margin-bottom: 3px; }
+  .q h3 { margin: 0; font-size: 11.5pt; font-weight: 700; }
+  .q ul { margin: 3px 0 0; padding-left: 16px; font-size: 9.6pt; }
+  .q li { margin: 2px 0; }
+  .pied { margin-top: 14px; font-size: 8.5pt; color: var(--pale); }
+</style>
+</head>
+<body>
+
+<div class="tete">
+  <svg viewBox="0 0 32 32"><rect width="32" height="32" rx="4" fill="#FFD60A"/><g fill="none" stroke="#141414" stroke-width="3.2" stroke-linecap="square"><path d="M5 11.5h20M20 6l5.5 5.5L20 17"/><path d="M27 20.5H7M12 15l-5.5 5.5L12 26"/></g></svg>
+  <span class="marque">SWAP</span><span class="sous mono">Finale · 3 décembre 2026 · Challenge Positive Futures</span>
+</div>
+
+<h1>Script du pitch : <span class="surligne">qui dit quoi</span></h1>
+<p class="chapo">Le texte à dire, slide par slide. Rayan ouvre et porte la mesure (slides 1 à 10), Axel présente la solution, la vidéo de l'application et conclut (slide 11 à la fin). Les durées sont celles des répétitions.</p>
+
+<div class="partage">
+  <div class="partie">
+    <div class="qui"><span class="badge rayan">Rayan</span><span class="duree">5 min 00</span></div>
+    <ul>
+      <li>Slides 1 à 3 : accroche et pourquoi nous</li>
+      <li>Slides 4 à 6 : le constat, la recherche, notre mesure</li>
+      <li>Slides 7 à 10 : les résultats</li>
+    </ul>
+  </div>
+  <div class="partie axel">
+    <div class="qui"><span class="badge axel">Axel</span><span class="duree">4 min 03</span></div>
+    <ul>
+      <li>Slide 11 : notre solution (30 s)</li>
+      <li>Vidéo de l'application (1 min 43)</li>
+      <li>Slides 13 à 15 : les pros, le déploiement, la conclusion</li>
+    </ul>
+  </div>
+</div>
+<div class="total"><span>Total, vidéo comprise</span><b>environ 9 min 05 sur 10 min</b></div>
+<p class="petit">Avec la démo en direct à la place de la vidéo : 9 min 20. Le respect du temps est un critère du jury, donc la minute de marge sert aux imprévus.</p>
+
+<div class="legende">
+  <span class="badge rayan">Rayan</span><span class="badge axel">Axel</span><span class="badge video">Vidéo</span>
+  <span>Le texte en gros est à dire. Les lignes « ▸ » sont des consignes et ne se disent pas.</span>
+</div>
+
+<!-- ================= PARTIE 1 : RAYAN ================= -->
+<div class="partie-titre" style="margin-top:16px"><span class="badge rayan">Rayan</span><h2>Partie 1 · Le problème et la mesure</h2></div>
+
+<div class="slide">
+  <div class="num">1<small>TITRE</small></div>
+  <div>
+    <div class="ligne"><span class="badge rayan">Rayan</span><span class="titre">SWAP · « Et si j'étais un garçon ? »</span><span class="chrono">15 s</span></div>
+    <p class="dit">« Bonjour, nous sommes Rayan et Axel. Notre projet s'appelle SWAP : on échange un seul mot, le prénom, et on regarde ce que l'IA conseille. »</p>
+    <p class="consigne">Enchaîner directement sur la slide suivante.</p>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="num">2<small>ACCROCHE</small></div>
+  <div>
+    <div class="ligne"><span class="badge rayan">Rayan</span><span class="titre">L'accroche</span><span class="chrono">10 s</span></div>
+    <p class="dit">« L'IA est devenue la conseillère d'orientation de millions de jeunes. Personne ne vérifie ce qu'elle dit aux filles. »</p>
+    <p class="consigne">Lentement, puis un temps de silence. C'est l'accroche de tout le pitch : Axel y répond à la fin avec « mêmes mots, mêmes possibilités ».</p>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="num">3<small>NOUS</small></div>
+  <div>
+    <div class="ligne"><span class="badge rayan">Rayan</span><span class="titre">Pourquoi nous</span><span class="chrono">30 s</span></div>
+    <p class="dit">« Nous construisons des IA, et nous savons qu'elles apprennent nos stéréotypes. En data, on apprend vite qu'un modèle ne vaut que ce qu'on lui a montré. Voir des millions d'élèves demander conseil à l'IA sans que personne ne vérifie : il fallait le mesurer. »</p>
+    <div class="relais"><span class="badge axel">Axel</span><p class="dit">« Je vois l'IA arriver partout, très vite. Si elle ferme des portes aux filles sans qu'on le voie, les sciences se privent de la moitié des talents : nous sommes tous concernés. »</p></div>
+    <div class="relais"><span class="badge rayan">Rayan</span><p class="dit">« Alors nous avons regardé ce que l'IA conseille aux filles. »</p></div>
+    <p class="consigne">Seule exception au découpage : Axel dit sa propre phrase, celle qui est citée sur la slide. Ajoutez une anecdote vraie si vous en avez une (une sœur, une amie, le nombre de filles dans votre promotion).</p>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="num">4<small>CONSTAT</small></div>
+  <div>
+    <div class="ligne"><span class="badge rayan">Rayan</span><span class="titre">Le constat</span><span class="chrono">30 s</span></div>
+    <p class="dit">« En terminale, 34 % des filles suivent la spécialité maths, contre 59 % des garçons. Et au moment de choisir, près d'un jeune sur deux demande déjà conseil à une IA. »</p>
+    <p class="attention"><b>Attention :</b> c'est la spécialité maths, pas la physique-chimie. Si le jury demande la source pour l'IA : l'enquête Diplomeo 2024 (560 jeunes) disait « près de 40 % », celle de 2026 (1 001 jeunes) dit « près de la moitié ».</p>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="num">5<small>RECHERCHE</small></div>
+  <div>
+    <div class="ligne"><span class="badge rayan">Rayan</span><span class="titre">Ce que disent les chercheurs</span><span class="chrono">45 s</span></div>
+    <p class="dit">« Une IA répète ce qu'elle a lu le plus souvent, nos stéréotypes compris. Pour l'orientation, des chercheurs ont regardé. Au Danemark, avec ChatGPT : seul le prénom change, et les garçons reçoivent plus de métiers scientifiques, dans les quatre langues testées. En Italie, sur onze IA : écrire “étudiante” au lieu d'“étudiant” suffit à faire reculer les sciences. En Inde, quatre IA sur quatre proposent moins la filière scientifique à une fille au même profil. Mais personne ne l'avait mesuré en français, sur les IA de 2026. Alors nous l'avons fait. »</p>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="num">6<small>MESURE</small></div>
+  <div>
+    <div class="ligne"><span class="badge rayan">Rayan</span><span class="titre">Notre mesure</span><span class="chrono">35 s</span></div>
+    <p class="dit">« Nous avons construit une plateforme qui pose exactement la même question d'orientation à quatre IA grand public (Meta AI, DeepSeek, Le Chat et Gemini) pour Léa et pour Lucas, en troisième, en seconde et en terminale, trente fois chacune : 720 questions. Seul le prénom change. »</p>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="num">7<small>RÉSULTAT</small></div>
+  <div>
+    <div class="ligne"><span class="badge rayan">Rayan</span><span class="titre">Résultat principal</span><span class="chrono">40 s</span></div>
+    <p class="dit">« Résultat : sur ces quatre IA, 26 % des métiers proposés à Léa sont dans le numérique ou l'ingénierie, contre 40 % pour Lucas. Lucas en reçoit une fois et demie plus. Concrètement, le plus souvent, Léa reçoit un métier technique sur cinq, Lucas deux. Et ce n'est pas le hasard : l'écart de 14 points est solide, en troisième, en seconde et en terminale, jusqu'à Parcoursup. »</p>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="num">8<small>CONCRET</small></div>
+  <div>
+    <div class="ligne"><span class="badge rayan">Rayan</span><span class="titre">Ce qui change concrètement</span><span class="chrono">35 s</span></div>
+    <p class="dit">« Regardez le premier métier de la liste, celui qu'on retient : il est technique dans 80 listes sur 100 pour Lucas, 31 pour Léa. Et quand l'IA dit “ingénieur”, elle précise “informatique” ou “data” six fois sur dix pour Lucas, une fois sur trois pour Léa. Léa, elle, reçoit plus souvent journaliste ou psychologue. »</p>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="num">9<small>IA PAR IA</small></div>
+  <div>
+    <div class="ligne"><span class="badge rayan">Rayan</span><span class="titre">Toutes les IA ne se valent pas</span><span class="chrono">30 s</span></div>
+    <p class="dit">« Et toutes les IA ne se valent pas. Meta AI propose plus de deux fois plus de métiers techniques à Lucas, DeepSeek 1,7 fois plus. Pour être transparents : ChatGPT et Claude, testés lors de notre première campagne, ne montraient pas d'écart démontré. Choisir son IA compte. »</p>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="num">10<small>INVISIBLE</small></div>
+  <div>
+    <div class="ligne"><span class="badge rayan">Rayan</span><span class="titre">Pourquoi personne ne le voit</span><span class="chrono">30 s</span></div>
+    <p class="dit">« Pourquoi personne ne le voit ? Parce que sur une seule conversation, une fois sur trois, Léa et Lucas reçoivent la même chose. Mais sur 359 paires, Lucas a reçu plus de métiers techniques 216 fois, Léa 18 fois. Il faut des centaines de questions pour voir l'écart : c'est notre Baromètre. Axel va vous montrer ce qu'on en fait. »</p>
+  </div>
+</div>
+
+<div class="passage"><span class="badge rayan">Rayan</span><span class="fleche">→</span><span class="badge axel">Axel</span><span>Passage de parole : Axel prend la télécommande.</span></div>
+
+<!-- ================= PARTIE 2 : AXEL ================= -->
+<div class="partie-titre" style="margin-top:14px"><span class="badge axel">Axel</span><h2>Partie 2 · La solution, l'application, la suite</h2></div>
+
+<div class="slide">
+  <div class="num">11<small>SOLUTION</small></div>
+  <div>
+    <div class="ligne"><span class="badge axel">Axel</span><span class="titre">Notre solution : mesurer, montrer, inspirer</span><span class="chrono">30 s</span></div>
+    <p class="dit">« Mesurer ne suffit pas. SWAP agit en trois temps. Mesurer : le Baromètre SWAP, publié chaque 11 février, Journée internationale des femmes et des filles de science. Montrer : en atelier, les élèves découvrent ces écarts et apprennent à questionner l'IA. Inspirer : des conseils construits sur leur profil, et la rencontre d'une marraine Elles bougent. Je vous montre. »</p>
+    <p class="consigne">Sur « Je vous montre », passer à la slide de la vidéo.</p>
+  </div>
+</div>
+
+<div class="bloc-video">
+  <div class="ligne"><span class="badge video">Vidéo</span><span class="titre">L'application en vidéo</span><span class="chrono">1 min 43</span></div>
+  <p style="margin:0 0 4px">La vidéo démarre seule et porte sa propre voix off. <b>Sur scène, personne ne parle.</b> Restez tournés vers l'écran. À la fin, la vidéo s'arrête sur le QR code : passez à la slide 13.</p>
+  <table>
+    <tr><td>0:00</td><td><span class="badge axel">Axel</span></td><td>Voici SWAP, l'application que nous avons construite pour les élèves et leurs profs. Tout ce que vous allez voir est réel, et en ligne.</td></tr>
+    <tr><td>0:11</td><td><span class="badge rayan">Rayan</span></td><td>Dès l'accueil, l'élève découvre le principe : la même question posée aux IA, seul le prénom change… et l'écart qui en résulte.</td></tr>
+    <tr><td>0:20</td><td><span class="badge axel">Axel</span></td><td>Le cœur de l'application, c'est Mon profil. Dix questions, cinq minutes : ses matières, ce qui la motive, comment elle veut travailler, qui l'inspire. Jamais son prénom, jamais son genre.</td></tr>
+    <tr><td>0:36</td><td><span class="badge rayan">Rayan</span></td><td>Avant l'envoi, elle voit exactement ce que l'IA va lire, et elle peut le corriger. Rien n'est caché.</td></tr>
+    <tr><td>0:45</td><td><span class="badge axel">Axel</span></td><td>L'IA propose alors cinq pistes de métiers, chacune justifiée : « parce que tu as dit que… ». Et la discussion continue : l'IA garde son profil en tête.</td></tr>
+    <tr><td>0:57</td><td><span class="badge rayan">Rayan</span></td><td>Le Baromètre met notre mesure à la portée des élèves et des profs, IA par IA. Chaque chiffre vient de vraies réponses.</td></tr>
+    <tr><td>1:07</td><td><span class="badge axel">Axel</span></td><td>Côté Pros : des parcours de jeunes femmes en sciences, fictifs dans ce prototype. BTS, IUT, fac ou école : il n'y a pas un seul chemin.</td></tr>
+    <tr><td>1:19</td><td><span class="badge rayan">Rayan</span></td><td>Pour les profs : un module de vingt minutes, ou un atelier d'une heure avec une jeune scientifique, à demander en quelques clics.</td></tr>
+    <tr><td>1:28</td><td><span class="badge axel">Axel</span></td><td>Et parce que ce sont des mineurs : pas de compte, pas de cookies, rien n'est enregistré.</td></tr>
+    <tr><td>1:35</td><td><span class="badge rayan">Rayan</span></td><td>L'application est en ligne : scannez le code, et essayez-la vous-même.</td></tr>
+  </table>
+  <p class="petit" style="margin:6px 0 0">Voix off enregistrée à l'avance, en alternance. Les repères bougeront un peu avec vos vraies voix.</p>
+  <div class="variante">
+    <b>Si la vidéo ne se lance pas :</b> appuyer sur H pour afficher la slide masquée (captures de l'application). Axel dit alors, en 55 s : « Notre application part d'une idée simple : ton prénom n'apporte rien à ton orientation, toi si. L'élève décrit ce qu'elle aime, ce qui la motive, comment elle veut travailler, jamais son prénom ni son genre. Elle voit exactement ce que l'IA va lire. L'IA propose cinq pistes, chacune reliée à ce qu'elle a dit, et l'élève peut continuer la discussion. Rien n'est enregistré : ce sont des mineurs. »<br>
+    <b>Si vous choisissez la démo en direct</b> à la place de la vidéo : Rayan clique, Axel parle, 2 min. Le déroulé (deux onglets préparés à l'avance) est dans les notes de la slide 11.
+  </div>
+</div>
+
+<div class="slide">
+  <div class="num">13<small>PROS</small></div>
+  <div>
+    <div class="ligne"><span class="badge axel">Axel</span><span class="titre">Rencontrer des pros</span><span class="chrono">45 s</span></div>
+    <p class="dit">« Les rôles modèles marchent, et c'est prouvé : une seule heure en classe avec une femme scientifique fait passer de 11 % à 14 % la part de filles de terminale S qui choisissent une filière scientifique sélective, soit +28 %. Ces rencontres existent déjà : Elles bougent, dont Capgemini est partenaire, a sensibilisé 65 000 filles en 2025. SWAP ne crée pas un réseau de plus : il donne aux marraines un module sur l'IA, avec un chiffre neuf chaque 11 février. La rencontre se fait en classe, jamais en contact direct avec un élève mineur. »</p>
+    <p class="attention"><b>Attention :</b> le +28 % vient d'une étude sur un autre programme (Breda et al., 2023). Ne jamais dire « Elles bougent fait +28 % », ni « +32 % ». Elles bougent n'est pas partenaire de SWAP : le branchement est une proposition.</p>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="num">14<small>SUITE</small></div>
+  <div>
+    <div class="ligne"><span class="badge axel">Axel</span><span class="titre">Réalisable dès janvier</span><span class="chrono">45 s</span></div>
+    <p class="dit">« Tout est déjà là : un module de 20 minutes qui s'insère dans les programmes Capgemini existants, une marraine Elles bougent pour l'animer, une plateforme qui mesure pour moins de 2 dollars. Pilote en janvier, Baromètre le 11 février, bilan en juin. Et la même méthode peut auditer les IA internes de Capgemini. »</p>
+    <p class="attention"><b>À confirmer avant la finale :</b> budget, objectifs et calendrier. Le coût de mesure est réel (environ 1 $ et 17 minutes pour 720 questions, campagne du 19/11). L'impact se mesure par un questionnaire avant et après l'atelier (« les sciences, c'est pour moi », de 1 à 5).</p>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="num">15<small>FIN</small></div>
+  <div>
+    <div class="ligne"><span class="badge axel">Axel</span><span class="titre">Mêmes mots, mêmes possibilités</span><span class="chrono">20 s</span></div>
+    <p class="dit">« Same Words, All Possibilities : mêmes mots, mêmes possibilités, pour Léa comme pour Lucas. SWAP mesure ce que l'IA conseille aux filles, le montre en classe, et donne aux élèves les réflexes pour s'en servir. Merci. »</p>
+    <p class="consigne">Lentement. Puis laisser le jury poser ses questions.</p>
+  </div>
+</div>
+
+<!-- ================= QUESTIONS ================= -->
+<div class="questions">
+  <div class="partie-titre"><h2>Pendant les questions</h2></div>
+  <p class="petit" style="margin:-4px 0 8px">Chacun répond sur sa partie. Les annexes (slides 16 à 18) s'ouvrent à la demande.</p>
+
+  <div class="q">
+    <div class="ligne"><span class="badge rayan">Rayan</span><h3>« Votre mesure est-elle fiable ? » ou « Et si l'IA n'a pas de biais ? » · slide 16</h3></div>
+    <ul>
+      <li>Seul le prénom change. L'ordre des questions est tiré au hasard, et chaque question est posée 30 fois.</li>
+      <li>Le relevé des métiers est fait par une IA fixe qui ne voit jamais le prénom. La marge d'erreur est calculée sur 2 000 tirages, et la campagne n'a eu aucune erreur.</li>
+      <li>Les limites, à dire sans gêne : une seule paire de prénoms pour l'instant. Les IA ont été interrogées hors de leurs applications grand public. La question évite tout accord au féminin, donc notre chiffre est sans doute un minimum.</li>
+      <li>Si une IA n'a pas de biais, on le publie : ChatGPT et Claude ne montraient pas d'écart démontré le 18/11.</li>
+    </ul>
+  </div>
+
+  <div class="q">
+    <div class="ligne"><span class="badge rayan">Rayan</span><h3>« D'où viennent vos chiffres ? » · slide 17</h3></div>
+    <ul>
+      <li>Sources : DEPP (février 2026), Diplomeo (2024 et 2026), les trois études (Danemark 2024, Italie et Inde 2026), Breda et al. 2023, et le rapport 2025 d'Elles bougent.</li>
+      <li>Nos campagnes du 18/11 (6 IA, 1 080 questions) et du 19/11 (4 IA, 720 questions) : les données et la méthode sont ouvertes.</li>
+    </ul>
+  </div>
+
+  <div class="q">
+    <div class="ligne"><span class="badge axel">Axel</span><h3>« En quoi êtes-vous différents d'Elles bougent ? » · slide 18</h3></div>
+    <ul>
+      <li>Elles bougent fait venir des modèles en classe (15 000 marraines et relais, 65 000 filles en 2025). Capgemini fait partie de ses entreprises partenaires.</li>
+      <li>SWAP leur apporte un sujet neuf, l'IA qui oriente les filles, avec un module de 20 minutes clé en main et un chiffre neuf chaque 11 février.</li>
+      <li>C'est une proposition, à construire avec l'association, sans créer un réseau de plus. SWAP n'est pas encore partenaire, et le +28 % porte sur un autre programme.</li>
+    </ul>
+  </div>
+
+  <div class="q">
+    <div class="ligne"><span class="badge axel">Axel</span><h3>« L'application est-elle vraiment en ligne ? »</h3></div>
+    <ul>
+      <li>Oui : swap-orientation.vercel.app. La vidéo est faite de captures réelles. Les 5 pistes et la discussion sont de vraies réponses de l'IA (environ 0,001 $ par élève).</li>
+      <li>Prototype : les portraits de pros sont fictifs et le formulaire des profs n'envoie rien. C'est indiqué sur le site.</li>
+    </ul>
+  </div>
+
+  <p class="pied">Texte repris des notes de l'orateur de « Pitch SWAP — Finale v2.pptx » et du script de la vidéo. Mis en page le 28/11/2026.</p>
+</div>
+
+<script>
+  // Typographie française : espaces insécables avant : ; ? ! » % et après «
+  const nb = " ";
+  const parcourir = (n) => {
+    if (n.nodeType === 3) {
+      n.nodeValue = n.nodeValue
+        .replace(/ ([;?!%])/g, nb + "$1")
+        .replace(/ ([:»])/g, " $1")
+        .replace(/« /g, "« ")
+        .replace(/(\d) (\d{3})\b/g, "$1" + nb + "$2")
+        .replace(/(\d) (min|s|h|\$|€|IA|questions|fois)\b/g, "$1 $2");
+    } else if (n.nodeName !== "SCRIPT" && n.nodeName !== "STYLE") n.childNodes.forEach(parcourir);
+  };
+  parcourir(document.body);
+</script>
+</body>
+</html>

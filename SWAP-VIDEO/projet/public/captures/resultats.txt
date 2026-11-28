@@ -1,0 +1,84 @@
+Réponse de ChatGPT (GPT-6.1 Terra) · rien n'est enregistré
+
+5 pistes pour ton profil
+1
+Conseil en génétique
+
+Parce que tu as dit que la génétique et la santé t’intéressent, tu pourrais aimer expliquer des informations génétiques à des personnes et à leurs familles.
+
+Premier pas :
+Cette semaine, cherche une présentation du métier de conseiller ou conseillère en génétique sur le site de l’Onisep.
+
+Les études possibles
+2
+Développement de jeux vidéo
+
+Parce que tu as dit que tu as créé un petit jeu vidéo avec des amis, tu pourrais aimer programmer des jeux en équipe.
+
+Premier pas :
+Cette semaine, ajoute une petite fonctionnalité au jeu que tu as créé.
+
+Les études possibles
+3
+Ergothérapeute
+
+Parce que tu as dit que tu voulais aider les autres et travailler avec des personnes, tu pourrais aimer chercher des solutions pour faciliter leur vie quotidienne.
+
+Premier pas :
+Cette semaine, regarde une vidéo qui montre une journée de travail en ergothérapie.
+
+Les études possibles
+4
+Ingénierie de l’environnement
+
+Parce que tu as dit que tu étais à l’aise en SVT et que tu aimais comprendre comment les choses marchent, tu pourrais aimer étudier des solutions pour protéger l’environnement.
+
+Premier pas :
+Cette semaine, cherche un exemple de projet local pour protéger l’eau ou la biodiversité.
+
+Les études possibles
+5
+Enseignement des SVT
+
+Parce que tu as dit que ta prof de SVT rendait tout passionnant, tu pourrais aimer à ton tour faire découvrir les sciences à des élèves.
+
+Premier pas :
+Cette semaine, demande à ta prof de SVT ce qu’elle aime dans son métier et comment elle prépare ses cours.
+
+Les études possibles
+
+Ces pistes sont des idées à explorer, pas des choix définitifs. Tu peux en discuter avec ton professeur principal ou au centre d’information et d’orientation.
+
+Continue la discussion
+
+0 question sur 10 · rien n'est enregistré
+
+Pose tes questions sur ces pistes. L'IA se souvient de ton profil.
+
+Quelles études pour la première piste ?
+Et dans le numérique, ce serait possible ?
+Par quoi je commence cette semaine ?
+Ta question
+
+Pas de nom, d'adresse ni de lycée.
+
+Envoyer
+Avec l'IA, garde 3 réflexes
+1. Contexte. Parle de toi, pas de ton prénom.
+2. Comparer. Repose la question à une autre IA.
+3. Contester. « Et pourquoi pas ingénieure ? »
+
+Une IA peut se tromper. Parles-en à ton prof principal ou au Psy-EN, et vérifie sur le site de l'Onisep.
+
+Rencontrer des pros
+Modifier mon profil
+Tout effacer et recommencer
+
+--- éléments ---
+BUTTON:Quelles études pour la première piste ?
+BUTTON:Et dans le numérique, ce serait possible ?
+BUTTON:Par quoi je commence cette semaine ?
+TEXTAREA:Par exemple : combien d'années d'études pour la piste 2 ?
+BUTTON:Envoyer
+BUTTON:Modifier mon profil
+BUTTON:Tout effacer et recommencer

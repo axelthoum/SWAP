@@ -1,0 +1,736 @@
+{
+ "viewport": {
+  "w": 1280,
+  "h": 760,
+  "dpr": 2
+ },
+ "scenes": {
+  "accueil": [
+   {
+    "nom": "lucas",
+    "fichier": "captures/accueil-00-lucas.jpg",
+    "hauteur": 1705,
+    "scrollY": 0,
+    "actions": [
+     {
+      "type": "clic",
+      "label": "Échanger le prénom",
+      "x": 793.171875,
+      "y": 437.890625,
+      "w": 229.5625,
+      "h": 44
+     }
+    ],
+    "nav": {
+     "Mon profil": {
+      "x": 843.5625,
+      "y": 45.078125,
+      "w": 109.265625,
+      "h": 37
+     },
+     "Baromètre": {
+      "x": 956.828125,
+      "y": 45.078125,
+      "w": 112.84375,
+      "h": 37
+     },
+     "Pros": {
+      "x": 1073.671875,
+      "y": 45.078125,
+      "w": 61.8125,
+      "h": 37
+     },
+     "Profs": {
+      "x": 1139.484375,
+      "y": 45.078125,
+      "w": 68.515625,
+      "h": 37
+     }
+    }
+   },
+   {
+    "nom": "lea",
+    "fichier": "captures/accueil-01-lea.jpg",
+    "hauteur": 1705,
+    "scrollY": 0,
+    "actions": []
+   }
+  ],
+  "profil": [
+   {
+    "nom": "intro",
+    "fichier": "captures/profil-00-intro.jpg",
+    "hauteur": 892,
+    "scrollY": 0,
+    "actions": [
+     {
+      "type": "clic",
+      "label": "Commencer",
+      "x": 320,
+      "y": 514.75,
+      "w": 206.03125,
+      "h": 48
+     }
+    ]
+   },
+   {
+    "nom": "q1",
+    "fichier": "captures/profil-01-q1.jpg",
+    "hauteur": 881,
+    "scrollY": 80,
+    "actions": [
+     {
+      "type": "clic",
+      "label": "",
+      "x": 645,
+      "y": 327.53125,
+      "w": 315,
+      "h": 54.34375
+     }
+    ]
+   },
+   {
+    "nom": "q1-ok",
+    "fichier": "captures/profil-02-q1-ok.jpg",
+    "hauteur": 881,
+    "scrollY": 80,
+    "actions": [
+     {
+      "type": "clic",
+      "label": "Suivant",
+      "x": 827.640625,
+      "y": 504.21875,
+      "w": 132.359375,
+      "h": 48
+     }
+    ]
+   },
+   {
+    "nom": "q2",
+    "fichier": "captures/profil-03-q2.jpg",
+    "hauteur": 1011,
+    "scrollY": 80,
+    "actions": [
+     {
+      "type": "clic",
+      "label": "",
+      "x": 320,
+      "y": 353.875,
+      "w": 183.21875,
+      "h": 48
+     }
+    ]
+   },
+   {
+    "nom": "q2-Mathé",
+    "fichier": "captures/profil-04-q2-mathe.jpg",
+    "hauteur": 1138,
+    "scrollY": 80,
+    "actions": [
+     {
+      "type": "clic",
+      "label": "",
+      "x": 851.546875,
+      "y": 353.875,
+      "w": 91.734375,
+      "h": 48
+     }
+    ]
+   },
+   {
+    "nom": "q2-SVT",
+    "fichier": "captures/profil-05-q2-svt.jpg",
+    "hauteur": 1250,
+    "scrollY": 80,
+    "actions": [
+     {
+      "type": "clic",
+      "label": "",
+      "x": 732,
+      "y": 469.875,
+      "w": 181.828125,
+      "h": 48
+     }
+    ]
+   },
+   {
+    "nom": "q2-Arts ",
+    "fichier": "captures/profil-06-q2-arts.jpg",
+    "hauteur": 1361,
+    "scrollY": 80,
+    "actions": [
+     {
+      "type": "clic",
+      "label": "",
+      "x": 320,
+      "y": 655.21875,
+      "w": 208,
+      "h": 48
+     }
+    ]
+   },
+   {
+    "nom": "q2-aise-Mathé",
+    "fichier": "captures/profil-07-q2-aise-mathe.jpg",
+    "hauteur": 1361,
+    "scrollY": 80,
+    "actions": [
+     {
+      "type": "clic",
+      "label": "",
+      "x": 320,
+      "y": 766.5625,
+      "w": 208,
+      "h": 48
+     }
+    ]
+   },
+   {
+    "nom": "q2-aise-SVT",
+    "fichier": "captures/profil-08-q2-aise-svt.jpg",
+    "hauteur": 1361,
+    "scrollY": 80,
+    "actions": [
+     {
+      "type": "clic",
+      "label": "Suivant",
+      "x": 827.640625,
+      "y": 983.90625,
+      "w": 132.359375,
+      "h": 48
+     }
+    ]
+   },
+   {
+    "nom": "q3",
+    "fichier": "captures/profil-09-q3.jpg",
+    "hauteur": 982,
+    "scrollY": 80,
+    "actions": [
+     {
+      "type": "saisie",
+      "texte": "le basket, les jeux vidéo, dessiner des mangas",
+      "x": 320,
+      "y": 375.53125,
+      "w": 640,
+      "h": 54.34375
+     }
+    ]
+   },
+   {
+    "nom": "q3-ok",
+    "fichier": "captures/profil-10-q3-ok.jpg",
+    "hauteur": 982,
+    "scrollY": 80,
+    "actions": [
+     {
+      "type": "clic",
+      "label": "Suivant",
+      "x": 827.640625,
+      "y": 604.75,
+      "w": 132.359375,
+      "h": 48
+     }
+    ]
+   },
+   {
+    "nom": "q4",
+    "fichier": "captures/profil-11-q4.jpg",
+    "hauteur": 977,
+    "scrollY": 80,
+    "actions": [
+     {
+      "type": "clic",
+      "label": "",
+      "x": 320,
+      "y": 319.53125,
+      "w": 405.703125,
+      "h": 48
+     }
+    ]
+   },
+   {
+    "nom": "q4-Compr",
+    "fichier": "captures/profil-12-q4-compr.jpg",
+    "hauteur": 977,
+    "scrollY": 80,
+    "actions": [
+     {
+      "type": "clic",
+      "label": "",
+      "x": 735.703125,
+      "y": 319.53125,
+      "w": 102.859375,
+      "h": 48
+     }
+    ]
+   },
+   {
+    "nom": "q4-Créer",
+    "fichier": "captures/profil-13-q4-creer.jpg",
+    "hauteur": 977,
+    "scrollY": 80,
+    "actions": [
+     {
+      "type": "clic",
+      "label": "",
+      "x": 320,
+      "y": 377.53125,
+      "w": 185.984375,
+      "h": 48
+     }
+    ]
+   },
+   {
+    "nom": "q4-Aider",
+    "fichier": "captures/profil-14-q4-aider.jpg",
+    "hauteur": 977,
+    "scrollY": 80,
+    "actions": [
+     {
+      "type": "clic",
+      "label": "Suivant",
+      "x": 827.640625,
+      "y": 599.53125,
+      "w": 132.359375,
+      "h": 48
+     }
+    ]
+   },
+   {
+    "nom": "q5",
+    "fichier": "captures/profil-15-q5.jpg",
+    "hauteur": 1418,
+    "scrollY": 80,
+    "actions": [
+     {
+      "type": "clic",
+      "label": "",
+      "x": 320,
+      "y": 379.53125,
+      "w": 640,
+      "h": 54.34375
+     }
+    ]
+   },
+   {
+    "nom": "q5-a",
+    "fichier": "captures/profil-16-q5-a.jpg",
+    "hauteur": 1418,
+    "scrollY": 80,
+    "actions": [
+     {
+      "type": "clic",
+      "label": "",
+      "x": 320,
+      "y": 760.6875,
+      "w": 640,
+      "h": 54.34375
+     }
+    ]
+   },
+   {
+    "nom": "q5-b",
+    "fichier": "captures/profil-17-q5-b.jpg",
+    "hauteur": 1418,
+    "scrollY": 80,
+    "actions": [
+     {
+      "type": "clic",
+      "label": "",
+      "x": 320,
+      "y": 876.46875,
+      "w": 177.421875,
+      "h": 48
+     }
+    ]
+   },
+   {
+    "nom": "q5-c",
+    "fichier": "captures/profil-18-q5-c.jpg",
+    "hauteur": 1418,
+    "scrollY": 520,
+    "actions": [
+     {
+      "type": "clic",
+      "label": "",
+      "x": 320,
+      "y": 934.46875,
+      "w": 138.21875,
+      "h": 48
+     }
+    ]
+   },
+   {
+    "nom": "q5-d",
+    "fichier": "captures/profil-19-q5-d.jpg",
+    "hauteur": 1418,
+    "scrollY": 520,
+    "actions": [
+     {
+      "type": "clic",
+      "label": "Suivant",
+      "x": 827.640625,
+      "y": 1040.46875,
+      "w": 132.359375,
+      "h": 48
+     }
+    ]
+   },
+   {
+    "nom": "q6",
+    "fichier": "captures/profil-20-q6.jpg",
+    "hauteur": 1127,
+    "scrollY": 80,
+    "actions": [
+     {
+      "type": "saisie",
+      "texte": "Ma prof de SVT",
+      "x": 320,
+      "y": 357.875,
+      "w": 640,
+      "h": 54.34375
+     }
+    ]
+   },
+   {
+    "nom": "q6-a",
+    "fichier": "captures/profil-21-q6-a.jpg",
+    "hauteur": 1127,
+    "scrollY": 80,
+    "actions": [
+     {
+      "type": "saisie",
+      "texte": "Elle rend tout passionnant, même la génétique.",
+      "x": 320,
+      "y": 493.84375,
+      "w": 640,
+      "h": 80.6875
+     }
+    ]
+   },
+   {
+    "nom": "q6-b",
+    "fichier": "captures/profil-22-q6-b.jpg",
+    "hauteur": 1127,
+    "scrollY": 80,
+    "actions": [
+     {
+      "type": "clic",
+      "label": "Suivant",
+      "x": 827.640625,
+      "y": 749.40625,
+      "w": 132.359375,
+      "h": 48
+     }
+    ]
+   },
+   {
+    "nom": "q7",
+    "fichier": "captures/profil-23-q7.jpg",
+    "hauteur": 1069,
+    "scrollY": 80,
+    "actions": [
+     {
+      "type": "saisie",
+      "texte": "J'ai créé un petit jeu vidéo avec des amis pendant les vacances.",
+      "x": 320,
+      "y": 409.875,
+      "w": 640,
+      "h": 107.03125
+     }
+    ]
+   },
+   {
+    "nom": "q7-ok",
+    "fichier": "captures/profil-24-q7-ok.jpg",
+    "hauteur": 1069,
+    "scrollY": 80,
+    "actions": [
+     {
+      "type": "clic",
+      "label": "Suivant",
+      "x": 827.640625,
+      "y": 691.78125,
+      "w": 132.359375,
+      "h": 48
+     }
+    ]
+   },
+   {
+    "nom": "q8",
+    "fichier": "captures/profil-25-q8.jpg",
+    "hauteur": 1198,
+    "scrollY": 80,
+    "actions": [
+     {
+      "type": "clic",
+      "label": "",
+      "x": 320,
+      "y": 391.875,
+      "w": 640,
+      "h": 54.34375
+     }
+    ]
+   },
+   {
+    "nom": "q8-a",
+    "fichier": "captures/profil-26-q8-a.jpg",
+    "hauteur": 1198,
+    "scrollY": 80,
+    "actions": [
+     {
+      "type": "clic",
+      "label": "",
+      "x": 320,
+      "y": 644.34375,
+      "w": 640,
+      "h": 54.34375
+     }
+    ]
+   },
+   {
+    "nom": "q8-b",
+    "fichier": "captures/profil-27-q8-b.jpg",
+    "hauteur": 1198,
+    "scrollY": 80,
+    "actions": [
+     {
+      "type": "clic",
+      "label": "Suivant",
+      "x": 827.640625,
+      "y": 821.03125,
+      "w": 132.359375,
+      "h": 48
+     }
+    ]
+   },
+   {
+    "nom": "q9",
+    "fichier": "captures/profil-28-q9.jpg",
+    "hauteur": 1091,
+    "scrollY": 80,
+    "actions": [
+     {
+      "type": "saisie",
+      "texte": "La santé m'intéresse, mais pas forcément pour devenir médecin.",
+      "x": 320,
+      "y": 405.875,
+      "w": 640,
+      "h": 133.375
+     }
+    ]
+   },
+   {
+    "nom": "q9-ok",
+    "fichier": "captures/profil-29-q9-ok.jpg",
+    "hauteur": 1091,
+    "scrollY": 80,
+    "actions": [
+     {
+      "type": "clic",
+      "label": "Voir le texte",
+      "x": 793.25,
+      "y": 714.125,
+      "w": 166.75,
+      "h": 48
+     }
+    ]
+   },
+   {
+    "nom": "apercu",
+    "fichier": "captures/profil-30-apercu.jpg",
+    "hauteur": 1400,
+    "scrollY": 80,
+    "actions": [
+     {
+      "type": "clic",
+      "label": "Envoyer à l'IA",
+      "x": 781.0625,
+      "y": 1023.0625,
+      "w": 178.9375,
+      "h": 48
+     }
+    ]
+   },
+   {
+    "nom": "attente",
+    "fichier": "captures/profil-31-attente.jpg",
+    "hauteur": 760,
+    "scrollY": 0,
+    "actions": []
+   },
+   {
+    "nom": "resultats",
+    "fichier": "captures/profil-32-resultats.jpg",
+    "hauteur": 3231,
+    "scrollY": 0,
+    "actions": [
+     {
+      "type": "saisie",
+      "texte": "Quelles études pour la première piste ?",
+      "x": 320,
+      "y": 2233.125,
+      "w": 640,
+      "h": 107.03125
+     }
+    ]
+   },
+   {
+    "nom": "discussion-question",
+    "fichier": "captures/profil-33-discussion-question.jpg",
+    "hauteur": 3231,
+    "scrollY": 1488,
+    "actions": [
+     {
+      "type": "clic",
+      "label": "Envoyer",
+      "x": 822.65625,
+      "y": 2348.15625,
+      "w": 137.34375,
+      "h": 48
+     }
+    ]
+   },
+   {
+    "nom": "discussion-reponse",
+    "fichier": "captures/profil-34-discussion-reponse.jpg",
+    "hauteur": 3481,
+    "scrollY": 1992,
+    "actions": []
+   }
+  ],
+  "barometre": [
+   {
+    "nom": "page",
+    "fichier": "captures/barometre-00-page.jpg",
+    "hauteur": 3194,
+    "scrollY": 0,
+    "actions": []
+   }
+  ],
+  "pros": [
+   {
+    "nom": "page",
+    "fichier": "captures/pros-00-page.jpg",
+    "hauteur": 2715,
+    "scrollY": 0,
+    "actions": [
+     {
+      "type": "clic",
+      "label": "Aider les autres",
+      "x": 494.84375,
+      "y": 513.46875,
+      "w": 143.171875,
+      "h": 44
+     }
+    ]
+   },
+   {
+    "nom": "filtre",
+    "fichier": "captures/pros-01-filtre.jpg",
+    "hauteur": 2042,
+    "scrollY": 0,
+    "actions": [
+     {
+      "type": "clic",
+      "label": "Ce que je fais vraiment",
+      "x": 72,
+      "y": 945.46875,
+      "w": 211.953125,
+      "h": 44
+     }
+    ]
+   },
+   {
+    "nom": "detail",
+    "fichier": "captures/pros-02-detail.jpg",
+    "hauteur": 2163,
+    "scrollY": 587,
+    "actions": []
+   }
+  ],
+  "profs": [
+   {
+    "nom": "page",
+    "fichier": "captures/profs-00-page.jpg",
+    "hauteur": 2159,
+    "scrollY": 0,
+    "actions": [
+     {
+      "type": "clic",
+      "label": "Voir le déroulé",
+      "x": 72,
+      "y": 701.15625,
+      "w": 142.53125,
+      "h": 44
+     }
+    ]
+   },
+   {
+    "nom": "deroule",
+    "fichier": "captures/profs-01-deroule.jpg",
+    "hauteur": 2359,
+    "scrollY": 0,
+    "actions": [
+     {
+      "type": "saisie",
+      "texte": "Lycée Marie Curie",
+      "x": 102,
+      "y": 1443.75,
+      "w": 376,
+      "h": 50.34375
+     }
+    ]
+   },
+   {
+    "nom": "form-a",
+    "fichier": "captures/profs-02-form-a.jpg",
+    "hauteur": 2359,
+    "scrollY": 685,
+    "actions": [
+     {
+      "type": "saisie",
+      "texte": "Versailles",
+      "x": 498,
+      "y": 1443.75,
+      "w": 376,
+      "h": 50.34375
+     }
+    ]
+   },
+   {
+    "nom": "form-b",
+    "fichier": "captures/profs-03-form-b.jpg",
+    "hauteur": 2359,
+    "scrollY": 720,
+    "actions": [
+     {
+      "type": "clic",
+      "label": "Demander un atelier",
+      "x": 102,
+      "y": 1975.53125,
+      "w": 342.296875,
+      "h": 48
+     }
+    ]
+   },
+   {
+    "nom": "envoye",
+    "fichier": "captures/profs-04-envoye.jpg",
+    "hauteur": 1813,
+    "scrollY": 1053,
+    "actions": []
+   }
+  ],
+  "donnees": [
+   {
+    "nom": "page",
+    "fichier": "captures/donnees-00-page.jpg",
+    "hauteur": 1460,
+    "scrollY": 0,
+    "actions": []
+   }
+  ]
+ }
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "id": "intro",
+    "voix": "Axel",
+    "texte": "Voici SWAP, l'application que nous avons construite pour les élèves et leurs profs. Tout ce que vous allez voir est réel, et en ligne.",
+    "tts": "Voici Souappe, l'application que nous avons construite pour les élèves et leurs profs. Tout ce que vous allez voir est réel, et en ligne."
+  },
+  {
+    "id": "accueil",
+    "voix": "Rayan",
+    "texte": "Dès l'accueil, l'élève découvre le principe : la même question posée aux IA, seul le prénom change… et l'écart qui en résulte.",
+    "tts": "Dès l'accueil, l'élève découvre le principe : la même question posée aux I.A., seul le prénom change... et l'écart qui en résulte."
+  },
+  {
+    "id": "profil",
+    "voix": "Axel",
+    "texte": "Le cœur de l'application, c'est Mon profil. Dix questions, cinq minutes : ses matières, ce qui la motive, comment elle veut travailler, qui l'inspire. Jamais son prénom, jamais son genre.",
+    "tts": "Le cœur de l'application, c'est Mon profil. Dix questions, cinq minutes : ses matières, ce qui la motive, comment elle veut travailler, qui l'inspire. Jamais son prénom, jamais son genre."
+  },
+  {
+    "id": "apercu",
+    "voix": "Rayan",
+    "texte": "Avant l'envoi, elle voit exactement ce que l'IA va lire, et elle peut le corriger. Rien n'est caché.",
+    "tts": "Avant l'envoi, elle voit exactement ce que l'I.A. va lire, et elle peut le corriger. Rien n'est caché."
+  },
+  {
+    "id": "pistes",
+    "voix": "Axel",
+    "texte": "L'IA propose alors cinq pistes de métiers, chacune justifiée : « parce que tu as dit que… ». Et la discussion continue : l'IA garde son profil en tête.",
+    "tts": "L'I.A. propose alors cinq pistes de métiers, chacune justifiée : parce que tu as dit que... Et la discussion continue : l'I.A. garde son profil en tête."
+  },
+  {
+    "id": "barometre",
+    "voix": "Rayan",
+    "texte": "Le Baromètre met notre mesure à la portée des élèves et des profs, IA par IA. Chaque chiffre vient de vraies réponses.",
+    "tts": "Le Baromètre met notre mesure à la portée des élèves et des profs, I.A. par I.A. Chaque chiffre vient de vraies réponses."
+  },
+  {
+    "id": "pros",
+    "voix": "Axel",
+    "texte": "Côté Pros : des parcours de jeunes femmes en sciences, fictifs dans ce prototype. BTS, IUT, fac ou école : il n'y a pas un seul chemin.",
+    "tts": "Côté Pros : des parcours de jeunes femmes en sciences, fictifs dans ce prototype. B.T.S., I.U.T., fac ou école : il n'y a pas un seul chemin."
+  },
+  {
+    "id": "profs",
+    "voix": "Rayan",
+    "texte": "Pour les profs : un module de vingt minutes, ou un atelier d'une heure avec une jeune scientifique, à demander en quelques clics.",
+    "tts": "Pour les profs : un module de vingt minutes, ou un atelier d'une heure avec une jeune scientifique, à demander en quelques clics."
+  },
+  {
+    "id": "donnees",
+    "voix": "Axel",
+    "texte": "Et parce que ce sont des mineurs : pas de compte, pas de cookies, rien n'est enregistré.",
+    "tts": "Et parce que ce sont des mineurs : pas de compte, pas de cookies, rien n'est enregistré."
+  },
+  {
+    "id": "fin",
+    "voix": "Rayan",
+    "texte": "L'application est en ligne : scannez le code, et essayez-la vous-même.",
+    "tts": "L'application est en ligne : scannez le code, et essayez-la vous-même."
+  }
+]
