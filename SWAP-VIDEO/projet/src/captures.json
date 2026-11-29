@@ -21,6 +21,7 @@
       "h": 44
      }
     ],
+    "reperes": {},
     "nav": {
      "Mon profil": {
       "x": 843.5625,
@@ -53,7 +54,17 @@
     "fichier": "captures/accueil-01-lea.jpg",
     "hauteur": 1705,
     "scrollY": 0,
-    "actions": []
+    "actions": [],
+    "reperes": {
+     "prenom": [
+      {
+       "x": 1008.59375,
+       "y": 279.234375,
+       "w": 36.8125,
+       "h": 30
+      }
+     ]
+    }
    }
   ],
   "profil": [
@@ -71,7 +82,8 @@
       "w": 206.03125,
       "h": 48
      }
-    ]
+    ],
+    "reperes": {}
    },
    {
     "nom": "q1",
@@ -87,7 +99,8 @@
       "w": 315,
       "h": 54.34375
      }
-    ]
+    ],
+    "reperes": {}
    },
    {
     "nom": "q1-ok",
@@ -103,7 +116,8 @@
       "w": 132.359375,
       "h": 48
      }
-    ]
+    ],
+    "reperes": {}
    },
    {
     "nom": "q2",
@@ -119,11 +133,12 @@
       "w": 183.21875,
       "h": 48
      }
-    ]
+    ],
+    "reperes": {}
    },
    {
-    "nom": "q2-Mathé",
-    "fichier": "captures/profil-04-q2-mathe.jpg",
+    "nom": "q2-mathematiques",
+    "fichier": "captures/profil-04-q2-mathematiques.jpg",
     "hauteur": 1138,
     "scrollY": 80,
     "actions": [
@@ -135,28 +150,13 @@
       "w": 91.734375,
       "h": 48
      }
-    ]
+    ],
+    "reperes": {}
    },
    {
-    "nom": "q2-SVT",
+    "nom": "q2-svt",
     "fichier": "captures/profil-05-q2-svt.jpg",
     "hauteur": 1250,
-    "scrollY": 80,
-    "actions": [
-     {
-      "type": "clic",
-      "label": "",
-      "x": 732,
-      "y": 469.875,
-      "w": 181.828125,
-      "h": 48
-     }
-    ]
-   },
-   {
-    "nom": "q2-Arts ",
-    "fichier": "captures/profil-06-q2-arts.jpg",
-    "hauteur": 1361,
     "scrollY": 80,
     "actions": [
      {
@@ -167,12 +167,13 @@
       "w": 208,
       "h": 48
      }
-    ]
+    ],
+    "reperes": {}
    },
    {
-    "nom": "q2-aise-Mathé",
-    "fichier": "captures/profil-07-q2-aise-mathe.jpg",
-    "hauteur": 1361,
+    "nom": "q2-aise-mathematiques",
+    "fichier": "captures/profil-06-q2-aise-mathematiques.jpg",
+    "hauteur": 1250,
     "scrollY": 80,
     "actions": [
      {
@@ -183,43 +184,63 @@
       "w": 208,
       "h": 48
      }
-    ]
+    ],
+    "reperes": {}
    },
    {
-    "nom": "q2-aise-SVT",
-    "fichier": "captures/profil-08-q2-aise-svt.jpg",
-    "hauteur": 1361,
+    "nom": "q2-aise-svt",
+    "fichier": "captures/profil-07-q2-aise-svt.jpg",
+    "hauteur": 1250,
     "scrollY": 80,
     "actions": [
      {
       "type": "clic",
       "label": "Suivant",
       "x": 827.640625,
-      "y": 983.90625,
+      "y": 872.5625,
       "w": 132.359375,
       "h": 48
      }
-    ]
+    ],
+    "reperes": {
+     "aise-maths": [
+      {
+       "x": 320,
+       "y": 607.875,
+       "w": 640,
+       "h": 95.34375
+      }
+     ],
+     "aise-svt": [
+      {
+       "x": 320,
+       "y": 719.21875,
+       "w": 640,
+       "h": 95.34375
+      }
+     ]
+    }
    },
    {
     "nom": "q3",
-    "fichier": "captures/profil-09-q3.jpg",
+    "fichier": "captures/profil-08-q3.jpg",
     "hauteur": 982,
     "scrollY": 80,
     "actions": [
      {
       "type": "saisie",
-      "texte": "le basket, les jeux vidéo, dessiner des mangas",
+      "texte": "Le handball, les podcasts de science et l'aide aux devoirs bénévole le mercredi",
       "x": 320,
       "y": 375.53125,
       "w": 640,
       "h": 54.34375
      }
-    ]
+    ],
+    "reperes": {}
    },
    {
     "nom": "q3-ok",
-    "fichier": "captures/profil-10-q3-ok.jpg",
+    "fichier": "captures/profil-09-q3-ok.jpg",
     "hauteur": 982,
     "scrollY": 80,
     "actions": [
@@ -231,43 +252,12 @@
       "w": 132.359375,
       "h": 48
      }
-    ]
+    ],
+    "reperes": {}
    },
    {
     "nom": "q4",
-    "fichier": "captures/profil-11-q4.jpg",
-    "hauteur": 977,
-    "scrollY": 80,
-    "actions": [
-     {
-      "type": "clic",
-      "label": "",
-      "x": 320,
-      "y": 319.53125,
-      "w": 405.703125,
-      "h": 48
-     }
-    ]
-   },
-   {
-    "nom": "q4-Compr",
-    "fichier": "captures/profil-12-q4-compr.jpg",
-    "hauteur": 977,
-    "scrollY": 80,
-    "actions": [
-     {
-      "type": "clic",
-      "label": "",
-      "x": 735.703125,
-      "y": 319.53125,
-      "w": 102.859375,
-      "h": 48
-     }
-    ]
-   },
-   {
-    "nom": "q4-Créer",
-    "fichier": "captures/profil-13-q4-creer.jpg",
+    "fichier": "captures/profil-10-q4.jpg",
     "hauteur": 977,
     "scrollY": 80,
     "actions": [
@@ -279,11 +269,46 @@
       "w": 185.984375,
       "h": 48
      }
-    ]
+    ],
+    "reperes": {}
    },
    {
-    "nom": "q4-Aider",
-    "fichier": "captures/profil-14-q4-aider.jpg",
+    "nom": "q4-aider-les-autres",
+    "fichier": "captures/profil-11-q4-aider-les-autres.jpg",
+    "hauteur": 977,
+    "scrollY": 80,
+    "actions": [
+     {
+      "type": "clic",
+      "label": "",
+      "x": 320,
+      "y": 319.53125,
+      "w": 405.703125,
+      "h": 48
+     }
+    ],
+    "reperes": {}
+   },
+   {
+    "nom": "q4-comprendre-comment-les-choses-marchent",
+    "fichier": "captures/profil-12-q4-comprendre-comment-les-choses-marchent.jpg",
+    "hauteur": 977,
+    "scrollY": 80,
+    "actions": [
+     {
+      "type": "clic",
+      "label": "",
+      "x": 320,
+      "y": 435.53125,
+      "w": 257.4375,
+      "h": 48
+     }
+    ],
+    "reperes": {}
+   },
+   {
+    "nom": "q4-resoudre-des-problemes",
+    "fichier": "captures/profil-13-q4-resoudre-des-problemes.jpg",
     "hauteur": 977,
     "scrollY": 80,
     "actions": [
@@ -295,11 +320,21 @@
       "w": 132.359375,
       "h": 48
      }
-    ]
+    ],
+    "reperes": {
+     "aider": [
+      {
+       "x": 320,
+       "y": 377.53125,
+       "w": 185.984375,
+       "h": 48
+      }
+     ]
+    }
    },
    {
     "nom": "q5",
-    "fichier": "captures/profil-15-q5.jpg",
+    "fichier": "captures/profil-14-q5.jpg",
     "hauteur": 1418,
     "scrollY": 80,
     "actions": [
@@ -311,11 +346,12 @@
       "w": 640,
       "h": 54.34375
      }
-    ]
+    ],
+    "reperes": {}
    },
    {
-    "nom": "q5-a",
-    "fichier": "captures/profil-16-q5-a.jpg",
+    "nom": "q5-equipe",
+    "fichier": "captures/profil-15-q5-equipe.jpg",
     "hauteur": 1418,
     "scrollY": 80,
     "actions": [
@@ -327,11 +363,12 @@
       "w": 640,
       "h": 54.34375
      }
-    ]
+    ],
+    "reperes": {}
    },
    {
-    "nom": "q5-b",
-    "fichier": "captures/profil-17-q5-b.jpg",
+    "nom": "q5-lieu",
+    "fichier": "captures/profil-16-q5-lieu.jpg",
     "hauteur": 1418,
     "scrollY": 80,
     "actions": [
@@ -343,11 +380,12 @@
       "w": 177.421875,
       "h": 48
      }
-    ]
+    ],
+    "reperes": {}
    },
    {
-    "nom": "q5-c",
-    "fichier": "captures/profil-18-q5-c.jpg",
+    "nom": "q5-personnes",
+    "fichier": "captures/profil-17-q5-personnes.jpg",
     "hauteur": 1418,
     "scrollY": 520,
     "actions": [
@@ -359,11 +397,12 @@
       "w": 138.21875,
       "h": 48
      }
-    ]
+    ],
+    "reperes": {}
    },
    {
-    "nom": "q5-d",
-    "fichier": "captures/profil-19-q5-d.jpg",
+    "nom": "q5-idees",
+    "fichier": "captures/profil-18-q5-idees.jpg",
     "hauteur": 1418,
     "scrollY": 520,
     "actions": [
@@ -375,43 +414,46 @@
       "w": 132.359375,
       "h": 48
      }
-    ]
+    ],
+    "reperes": {}
    },
    {
     "nom": "q6",
-    "fichier": "captures/profil-20-q6.jpg",
+    "fichier": "captures/profil-19-q6.jpg",
     "hauteur": 1127,
     "scrollY": 80,
     "actions": [
      {
       "type": "saisie",
-      "texte": "Ma prof de SVT",
+      "texte": "Ma prof de maths",
       "x": 320,
       "y": 357.875,
       "w": 640,
       "h": 54.34375
      }
-    ]
+    ],
+    "reperes": {}
    },
    {
-    "nom": "q6-a",
-    "fichier": "captures/profil-21-q6-a.jpg",
+    "nom": "q6-qui",
+    "fichier": "captures/profil-20-q6-qui.jpg",
     "hauteur": 1127,
     "scrollY": 80,
     "actions": [
      {
       "type": "saisie",
-      "texte": "Elle rend tout passionnant, même la génétique.",
+      "texte": "Elle explique avec patience et ne laisse personne de côté.",
       "x": 320,
       "y": 493.84375,
       "w": 640,
       "h": 80.6875
      }
-    ]
+    ],
+    "reperes": {}
    },
    {
-    "nom": "q6-b",
-    "fichier": "captures/profil-22-q6-b.jpg",
+    "nom": "q6-pourquoi",
+    "fichier": "captures/profil-21-q6-pourquoi.jpg",
     "hauteur": 1127,
     "scrollY": 80,
     "actions": [
@@ -423,27 +465,29 @@
       "w": 132.359375,
       "h": 48
      }
-    ]
+    ],
+    "reperes": {}
    },
    {
     "nom": "q7",
-    "fichier": "captures/profil-23-q7.jpg",
+    "fichier": "captures/profil-22-q7.jpg",
     "hauteur": 1069,
     "scrollY": 80,
     "actions": [
      {
       "type": "saisie",
-      "texte": "J'ai créé un petit jeu vidéo avec des amis pendant les vacances.",
+      "texte": "À l'aide aux devoirs, un élève de 6e a enfin compris les fractions.",
       "x": 320,
       "y": 409.875,
       "w": 640,
       "h": 107.03125
      }
-    ]
+    ],
+    "reperes": {}
    },
    {
     "nom": "q7-ok",
-    "fichier": "captures/profil-24-q7-ok.jpg",
+    "fichier": "captures/profil-23-q7-ok.jpg",
     "hauteur": 1069,
     "scrollY": 80,
     "actions": [
@@ -455,11 +499,12 @@
       "w": 132.359375,
       "h": 48
      }
-    ]
+    ],
+    "reperes": {}
    },
    {
     "nom": "q8",
-    "fichier": "captures/profil-25-q8.jpg",
+    "fichier": "captures/profil-24-q8.jpg",
     "hauteur": 1198,
     "scrollY": 80,
     "actions": [
@@ -467,15 +512,16 @@
       "type": "clic",
       "label": "",
       "x": 320,
-      "y": 391.875,
+      "y": 456.21875,
       "w": 640,
       "h": 54.34375
      }
-    ]
+    ],
+    "reperes": {}
    },
    {
-    "nom": "q8-a",
-    "fichier": "captures/profil-26-q8-a.jpg",
+    "nom": "q8-duree",
+    "fichier": "captures/profil-25-q8-duree.jpg",
     "hauteur": 1198,
     "scrollY": 80,
     "actions": [
@@ -483,15 +529,16 @@
       "type": "clic",
       "label": "",
       "x": 320,
-      "y": 644.34375,
+      "y": 708.6875,
       "w": 640,
       "h": 54.34375
      }
-    ]
+    ],
+    "reperes": {}
    },
    {
-    "nom": "q8-b",
-    "fichier": "captures/profil-27-q8-b.jpg",
+    "nom": "q8-lieu",
+    "fichier": "captures/profil-26-q8-lieu.jpg",
     "hauteur": 1198,
     "scrollY": 80,
     "actions": [
@@ -503,27 +550,29 @@
       "w": 132.359375,
       "h": 48
      }
-    ]
+    ],
+    "reperes": {}
    },
    {
     "nom": "q9",
-    "fichier": "captures/profil-28-q9.jpg",
+    "fichier": "captures/profil-27-q9.jpg",
     "hauteur": 1091,
     "scrollY": 80,
     "actions": [
      {
       "type": "saisie",
-      "texte": "La santé m'intéresse, mais pas forcément pour devenir médecin.",
+      "texte": "J'adore expliquer et rendre service. Les sciences me plaisent, mais je ne sais pas quel métier choisir.",
       "x": 320,
       "y": 405.875,
       "w": 640,
       "h": 133.375
      }
-    ]
+    ],
+    "reperes": {}
    },
    {
     "nom": "q9-ok",
-    "fichier": "captures/profil-29-q9-ok.jpg",
+    "fichier": "captures/profil-28-q9-ok.jpg",
     "hauteur": 1091,
     "scrollY": 80,
     "actions": [
@@ -535,11 +584,27 @@
       "w": 166.75,
       "h": 48
      }
-    ]
+    ],
+    "reperes": {
+     "sans-genre": [
+      {
+       "x": 840.796875,
+       "y": 595.4375,
+       "w": 27.703125,
+       "h": 22
+      },
+      {
+       "x": 360,
+       "y": 621.78125,
+       "w": 74.125,
+       "h": 22
+      }
+     ]
+    }
    },
    {
     "nom": "apercu",
-    "fichier": "captures/profil-30-apercu.jpg",
+    "fichier": "captures/profil-29-apercu.jpg",
     "hauteur": 1400,
     "scrollY": 80,
     "actions": [
@@ -551,53 +616,306 @@
       "w": 178.9375,
       "h": 48
      }
-    ]
+    ],
+    "reperes": {
+     "ia-texte": [
+      {
+       "x": 320,
+       "y": 346.625,
+       "w": 640,
+       "h": 470
+      }
+     ],
+     "ia-classe": [
+      {
+       "x": 418.09375,
+       "y": 362.625,
+       "w": 62.609375,
+       "h": 22
+      }
+     ],
+     "ia-benevolat": [
+      {
+       "x": 859.921875,
+       "y": 417.875,
+       "w": 62.734375,
+       "h": 22
+      },
+      {
+       "x": 922.65625,
+       "y": 417.875,
+       "w": 4.765625,
+       "h": 22
+      },
+      {
+       "x": 338,
+       "y": 445.5,
+       "w": 53.828125,
+       "h": 22
+      }
+     ],
+     "ia-aider": [
+      {
+       "x": 814.234375,
+       "y": 473.125,
+       "w": 114.84375,
+       "h": 22
+      }
+     ],
+     "ia-libre": [
+      {
+       "x": 440.0625,
+       "y": 721.75,
+       "w": 128.078125,
+       "h": 22
+      }
+     ]
+    }
    },
    {
     "nom": "attente",
-    "fichier": "captures/profil-31-attente.jpg",
+    "fichier": "captures/profil-30-attente.jpg",
     "hauteur": 760,
     "scrollY": 0,
-    "actions": []
+    "actions": [],
+    "reperes": {}
    },
    {
     "nom": "resultats",
-    "fichier": "captures/profil-32-resultats.jpg",
-    "hauteur": 3231,
+    "fichier": "captures/profil-31-resultats.jpg",
+    "hauteur": 3153,
     "scrollY": 0,
     "actions": [
      {
       "type": "saisie",
-      "texte": "Quelles études pour la première piste ?",
+      "texte": "Et pourquoi pas ingénieure dans le numérique ?",
       "x": 320,
-      "y": 2233.125,
+      "y": 2154.90625,
       "w": 640,
       "h": 107.03125
      }
-    ]
+    ],
+    "reperes": {
+     "piste1": [
+      {
+       "x": 320,
+       "y": 341.6875,
+       "w": 640,
+       "h": 254.375
+      }
+     ],
+     "piste1-titre": [
+      {
+       "x": 364.5,
+       "y": 363.6875,
+       "w": 394.59375,
+       "h": 33
+      }
+     ],
+     "piste1-raison": [
+      {
+       "x": 342,
+       "y": 404.6875,
+       "w": 596,
+       "h": 52.6875
+      }
+     ],
+     "piste1-pas": [
+      {
+       "x": 342,
+       "y": 469.375,
+       "w": 596,
+       "h": 52.6875
+      }
+     ],
+     "piste2": [
+      {
+       "x": 320,
+       "y": 612.0625,
+       "w": 640,
+       "h": 228.03125
+      }
+     ],
+     "piste2-titre": [
+      {
+       "x": 372.03125,
+       "y": 634.0625,
+       "w": 222.640625,
+       "h": 33
+      }
+     ],
+     "piste2-raison": [
+      {
+       "x": 342,
+       "y": 675.0625,
+       "w": 596,
+       "h": 26.34375
+      }
+     ],
+     "piste2-pas": [
+      {
+       "x": 342,
+       "y": 713.40625,
+       "w": 596,
+       "h": 52.6875
+      }
+     ],
+     "piste3": [
+      {
+       "x": 320,
+       "y": 856.09375,
+       "w": 640,
+       "h": 254.375
+      }
+     ],
+     "piste3-titre": [
+      {
+       "x": 372.0625,
+       "y": 878.09375,
+       "w": 271,
+       "h": 33
+      }
+     ],
+     "piste3-raison": [
+      {
+       "x": 342,
+       "y": 919.09375,
+       "w": 596,
+       "h": 52.6875
+      }
+     ],
+     "piste3-pas": [
+      {
+       "x": 342,
+       "y": 983.78125,
+       "w": 596,
+       "h": 52.6875
+      }
+     ],
+     "piste4": [
+      {
+       "x": 320,
+       "y": 1126.46875,
+       "w": 640,
+       "h": 287.375
+      }
+     ],
+     "piste4-titre": [
+      {
+       "x": 372.96875,
+       "y": 1148.46875,
+       "w": 565.03125,
+       "h": 66
+      }
+     ],
+     "piste4-raison": [
+      {
+       "x": 342,
+       "y": 1222.46875,
+       "w": 596,
+       "h": 52.6875
+      }
+     ],
+     "piste4-pas": [
+      {
+       "x": 342,
+       "y": 1287.15625,
+       "w": 596,
+       "h": 52.6875
+      }
+     ],
+     "piste5": [
+      {
+       "x": 320,
+       "y": 1429.84375,
+       "w": 640,
+       "h": 254.375
+      }
+     ],
+     "piste5-titre": [
+      {
+       "x": 372.15625,
+       "y": 1451.84375,
+       "w": 475.875,
+       "h": 33
+      }
+     ],
+     "piste5-raison": [
+      {
+       "x": 342,
+       "y": 1492.84375,
+       "w": 596,
+       "h": 52.6875
+      }
+     ],
+     "piste5-pas": [
+      {
+       "x": 342,
+       "y": 1557.53125,
+       "w": 596,
+       "h": 52.6875
+      }
+     ],
+     "modele": [
+      {
+       "x": 320,
+       "y": 135.75,
+       "w": 84.765625,
+       "h": 17
+      }
+     ]
+    }
    },
    {
     "nom": "discussion-question",
-    "fichier": "captures/profil-33-discussion-question.jpg",
-    "hauteur": 3231,
-    "scrollY": 1488,
+    "fichier": "captures/profil-32-discussion-question.jpg",
+    "hauteur": 3153,
+    "scrollY": 1409,
     "actions": [
      {
       "type": "clic",
       "label": "Envoyer",
       "x": 822.65625,
-      "y": 2348.15625,
+      "y": 2269.9375,
       "w": 137.34375,
       "h": 48
      }
-    ]
+    ],
+    "reperes": {
+     "se-souvient": [
+      {
+       "x": 575.71875,
+       "y": 1926.78125,
+       "w": 216.328125,
+       "h": 22
+      }
+     ]
+    }
    },
    {
     "nom": "discussion-reponse",
-    "fichier": "captures/profil-34-discussion-reponse.jpg",
-    "hauteur": 3481,
-    "scrollY": 1992,
-    "actions": []
+    "fichier": "captures/profil-33-discussion-reponse.jpg",
+    "hauteur": 3489,
+    "scrollY": 1914,
+    "actions": [],
+    "reperes": {
+     "question": [
+      {
+       "x": 320,
+       "y": 1975.125,
+       "w": 640,
+       "h": 88.1875
+      }
+     ],
+     "reponse": [
+      {
+       "x": 320,
+       "y": 2087.3125,
+       "w": 640,
+       "h": 311.96875
+      }
+     ]
+    }
    }
   ],
   "barometre": [
@@ -606,7 +924,17 @@
     "fichier": "captures/barometre-00-page.jpg",
     "hauteur": 3194,
     "scrollY": 0,
-    "actions": []
+    "actions": [],
+    "reperes": {
+     "sur4": [
+      {
+       "x": 515.21875,
+       "y": 539.5,
+       "w": 32.515625,
+       "h": 22
+      }
+     ]
+    }
    }
   ],
   "pros": [
@@ -624,7 +952,17 @@
       "w": 143.171875,
       "h": 44
      }
-    ]
+    ],
+    "reperes": {
+     "fictifs": [
+      {
+       "x": 191.65625,
+       "y": 161.75,
+       "w": 104.109375,
+       "h": 22
+      }
+     ]
+    }
    },
    {
     "nom": "filtre",
@@ -635,19 +973,63 @@
      {
       "type": "clic",
       "label": "Ce que je fais vraiment",
-      "x": 72,
-      "y": 945.46875,
+      "x": 660,
+      "y": 1281.71875,
       "w": 211.953125,
       "h": 44
      }
-    ]
+    ],
+    "reperes": {
+     "clara": [
+      {
+       "x": 828,
+       "y": 1029.46875,
+       "w": 380,
+       "h": 33
+      }
+     ]
+    }
    },
    {
     "nom": "detail",
     "fichier": "captures/pros-02-detail.jpg",
     "hauteur": 2163,
-    "scrollY": 587,
-    "actions": []
+    "scrollY": 924,
+    "actions": [],
+    "reperes": {
+     "clara": [
+      {
+       "x": 828,
+       "y": 1029.46875,
+       "w": 380,
+       "h": 33
+      }
+     ],
+     "clara-vraiment": [
+      {
+       "x": 742.3125,
+       "y": 1335.71875,
+       "w": 196.859375,
+       "h": 22
+      }
+     ],
+     "clara-parcours": [
+      {
+       "x": 775.296875,
+       "y": 1396.40625,
+       "w": 187.546875,
+       "h": 22
+      }
+     ],
+     "clara-conseil": [
+      {
+       "x": 689.125,
+       "y": 1222.46875,
+       "w": 397.703125,
+       "h": 23
+      }
+     ]
+    }
    }
   ],
   "profs": [
@@ -660,67 +1042,176 @@
      {
       "type": "clic",
       "label": "Voir le déroulé",
-      "x": 72,
-      "y": 701.15625,
+      "x": 660,
+      "y": 775,
       "w": 142.53125,
       "h": 44
      }
-    ]
+    ],
+    "reperes": {
+     "atelier": [
+      {
+       "x": 660,
+       "y": 593.8125,
+       "w": 349.03125,
+       "h": 62
+      }
+     ],
+     "breda": [
+      {
+       "x": 747.171875,
+       "y": 691.15625,
+       "w": 138.703125,
+       "h": 22
+      }
+     ]
+    }
    },
    {
     "nom": "deroule",
     "fichier": "captures/profs-01-deroule.jpg",
-    "hauteur": 2359,
-    "scrollY": 0,
+    "hauteur": 2662,
+    "scrollY": 417,
     "actions": [
      {
       "type": "saisie",
-      "texte": "Lycée Marie Curie",
+      "texte": "Lycée Ada Lovelace",
       "x": 102,
-      "y": 1443.75,
+      "y": 1746.8125,
       "w": 376,
       "h": 50.34375
      }
-    ]
+    ],
+    "reperes": {
+     "atelier": [
+      {
+       "x": 660,
+       "y": 593.8125,
+       "w": 349.03125,
+       "h": 62
+      }
+     ]
+    }
    },
    {
-    "nom": "form-a",
-    "fichier": "captures/profs-02-form-a.jpg",
-    "hauteur": 2359,
-    "scrollY": 685,
+    "nom": "form-etab",
+    "fichier": "captures/profs-02-form-etab.jpg",
+    "hauteur": 2662,
+    "scrollY": 1015,
     "actions": [
      {
       "type": "saisie",
-      "texte": "Versailles",
+      "texte": "Lyon",
       "x": 498,
-      "y": 1443.75,
+      "y": 1746.8125,
       "w": 376,
       "h": 50.34375
      }
-    ]
+    ],
+    "reperes": {}
    },
    {
-    "nom": "form-b",
-    "fichier": "captures/profs-03-form-b.jpg",
-    "hauteur": 2359,
-    "scrollY": 720,
+    "nom": "form-ville",
+    "fichier": "captures/profs-03-form-ville.jpg",
+    "hauteur": 2662,
+    "scrollY": 1023,
+    "actions": [
+     {
+      "type": "clic",
+      "label": "Niveau",
+      "x": 498,
+      "y": 1849.5,
+      "w": 376,
+      "h": 48
+     }
+    ],
+    "reperes": {}
+   },
+   {
+    "nom": "form-niveau",
+    "fichier": "captures/profs-04-form-niveau.jpg",
+    "hauteur": 2662,
+    "scrollY": 1023,
+    "actions": [
+     {
+      "type": "saisie",
+      "texte": "32",
+      "x": 102,
+      "y": 2052.875,
+      "w": 376,
+      "h": 50.34375
+     }
+    ],
+    "reperes": {
+     "format": [
+      {
+       "x": 102,
+       "y": 1919.84375,
+       "w": 772,
+       "h": 80.6875
+      }
+     ]
+    }
+   },
+   {
+    "nom": "form-eleves",
+    "fichier": "captures/profs-05-form-eleves.jpg",
+    "hauteur": 2662,
+    "scrollY": 1329,
+    "actions": [
+     {
+      "type": "saisie",
+      "texte": "semaine du 9 février",
+      "x": 498,
+      "y": 2052.875,
+      "w": 376,
+      "h": 50.34375
+     }
+    ],
+    "reperes": {
+     "format": [
+      {
+       "x": 102,
+       "y": 1919.84375,
+       "w": 772,
+       "h": 80.6875
+      }
+     ]
+    }
+   },
+   {
+    "nom": "form-periode",
+    "fichier": "captures/profs-06-form-periode.jpg",
+    "hauteur": 2662,
+    "scrollY": 1329,
     "actions": [
      {
       "type": "clic",
       "label": "Demander un atelier",
       "x": 102,
-      "y": 1975.53125,
+      "y": 2278.59375,
       "w": 342.296875,
       "h": 48
      }
-    ]
+    ],
+    "reperes": {}
    },
    {
     "nom": "envoye",
-    "fichier": "captures/profs-04-envoye.jpg",
-    "hauteur": 1813,
-    "scrollY": 1053,
-    "actions": []
+    "fichier": "captures/profs-07-envoye.jpg",
+    "hauteur": 2117,
+    "scrollY": 1357,
+    "actions": [],
+    "reperes": {
+     "merci": [
+      {
+       "x": 72,
+       "y": 1626.71875,
+       "w": 832,
+       "h": 184.59375
+      }
+     ]
+    }
    }
   ],
   "donnees": [
@@ -729,7 +1220,8 @@
     "fichier": "captures/donnees-00-page.jpg",
     "hauteur": 1460,
     "scrollY": 0,
-    "actions": []
+    "actions": [],
+    "reperes": {}
    }
   ]
  }

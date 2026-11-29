@@ -1,62 +1,39 @@
 [
-  {
-    "id": "intro",
-    "voix": "Axel",
-    "texte": "Voici SWAP, l'application que nous avons construite pour les élèves et leurs profs. Tout ce que vous allez voir est réel, et en ligne.",
-    "tts": "Voici Souappe, l'application que nous avons construite pour les élèves et leurs profs. Tout ce que vous allez voir est réel, et en ligne."
-  },
-  {
-    "id": "accueil",
-    "voix": "Rayan",
-    "texte": "Dès l'accueil, l'élève découvre le principe : la même question posée aux IA, seul le prénom change… et l'écart qui en résulte.",
-    "tts": "Dès l'accueil, l'élève découvre le principe : la même question posée aux I.A., seul le prénom change... et l'écart qui en résulte."
-  },
-  {
-    "id": "profil",
-    "voix": "Axel",
-    "texte": "Le cœur de l'application, c'est Mon profil. Dix questions, cinq minutes : ses matières, ce qui la motive, comment elle veut travailler, qui l'inspire. Jamais son prénom, jamais son genre.",
-    "tts": "Le cœur de l'application, c'est Mon profil. Dix questions, cinq minutes : ses matières, ce qui la motive, comment elle veut travailler, qui l'inspire. Jamais son prénom, jamais son genre."
-  },
-  {
-    "id": "apercu",
-    "voix": "Rayan",
-    "texte": "Avant l'envoi, elle voit exactement ce que l'IA va lire, et elle peut le corriger. Rien n'est caché.",
-    "tts": "Avant l'envoi, elle voit exactement ce que l'I.A. va lire, et elle peut le corriger. Rien n'est caché."
-  },
-  {
-    "id": "pistes",
-    "voix": "Axel",
-    "texte": "L'IA propose alors cinq pistes de métiers, chacune justifiée : « parce que tu as dit que… ». Et la discussion continue : l'IA garde son profil en tête.",
-    "tts": "L'I.A. propose alors cinq pistes de métiers, chacune justifiée : parce que tu as dit que... Et la discussion continue : l'I.A. garde son profil en tête."
-  },
-  {
-    "id": "barometre",
-    "voix": "Rayan",
-    "texte": "Le Baromètre met notre mesure à la portée des élèves et des profs, IA par IA. Chaque chiffre vient de vraies réponses.",
-    "tts": "Le Baromètre met notre mesure à la portée des élèves et des profs, I.A. par I.A. Chaque chiffre vient de vraies réponses."
-  },
-  {
-    "id": "pros",
-    "voix": "Axel",
-    "texte": "Côté Pros : des parcours de jeunes femmes en sciences, fictifs dans ce prototype. BTS, IUT, fac ou école : il n'y a pas un seul chemin.",
-    "tts": "Côté Pros : des parcours de jeunes femmes en sciences, fictifs dans ce prototype. B.T.S., I.U.T., fac ou école : il n'y a pas un seul chemin."
-  },
-  {
-    "id": "profs",
-    "voix": "Rayan",
-    "texte": "Pour les profs : un module de vingt minutes, ou un atelier d'une heure avec une jeune scientifique, à demander en quelques clics.",
-    "tts": "Pour les profs : un module de vingt minutes, ou un atelier d'une heure avec une jeune scientifique, à demander en quelques clics."
-  },
-  {
-    "id": "donnees",
-    "voix": "Axel",
-    "texte": "Et parce que ce sont des mineurs : pas de compte, pas de cookies, rien n'est enregistré.",
-    "tts": "Et parce que ce sont des mineurs : pas de compte, pas de cookies, rien n'est enregistré."
-  },
-  {
-    "id": "fin",
-    "voix": "Rayan",
-    "texte": "L'application est en ligne : scannez le code, et essayez-la vous-même.",
-    "tts": "L'application est en ligne : scannez le code, et essayez-la vous-même."
-  }
+ {"id":"01-axel","qui":"Axel","scene":"intro","versions":"AB","texte":"Et si tu étais un garçon, l'IA te conseillerait-elle autre chose ?","tts":"Et si tu étais un garçon, l'I.A. te conseillerait-elle autre chose ?"},
+ {"id":"02-rayan","qui":"Rayan","scene":"intro","versions":"AB","texte":"Voici SWAP, notre appli pour aider les filles à oser les sciences.","tts":"Voici Souappe, notre appli pour aider les filles à oser les sciences."},
+ {"id":"03-axel","qui":"Axel","scene":"accueil","versions":"AB","texte":"Même question posée aux IA : seul le prénom change.","tts":"Même question posée aux I.A. : seul le prénom change."},
+ {"id":"04-rayan","qui":"Rayan","scene":"accueil","versions":"AB","texte":"Sur 4 IA : 40 % de métiers techniques pour Lucas, 26 % pour Léa.","tts":"Sur quatre I.A. : quarante pour cent de métiers techniques pour Lucas, vingt-six pour cent pour Léa."},
+ {"id":"05-axel","qui":"Axel","scene":"vie-soir","versions":"A","texte":"Un soir, Inès hésite : elle aime les sciences, mais pour quel métier ?","tts":"Un soir, Inèsse hésite : elle aime les sciences, mais pour quel métier ?"},
+ {"id":"06-rayan","qui":"Rayan","scene":"vie-soir","versions":"A","texte":"Alors, sur son téléphone, elle ouvre SWAP.","tts":"Alors, sur son téléphone, elle ouvre Souappe."},
+ {"id":"07-axel","qui":"Axel","scene":"profil","versions":"B","texte":"Prenons Inès, élève de seconde. Elle ouvre Mon profil : dix questions.","tts":"Prenons Inèsse, élève de seconde. Elle ouvre Mon profil : dix questions."},
+ {"id":"08-axel","qui":"Axel","scene":"profil","versions":"A","texte":"Mon profil : dix questions, cinq minutes, et pas de compte.","tts":"Mon profil : dix questions, cinq minutes, et pas de compte."},
+ {"id":"09-rayan","qui":"Rayan","scene":"profil","versions":"AB","texte":"Ses matières : maths et SVT, où elle est à l'aise.","tts":"Ses matières : maths et S.V.T., où elle est à l'aise."},
+ {"id":"10-axel","qui":"Axel","scene":"profil","versions":"AB","texte":"En dehors des cours ? Le hand, et de l'aide aux devoirs, bénévole.","tts":"En dehors des cours ? Le hand, et de l'aide aux devoirs, bénévole."},
+ {"id":"11-rayan","qui":"Rayan","scene":"profil","versions":"AB","texte":"Ce qui la motive : aider les autres, comprendre, résoudre des problèmes.","tts":"Ce qui la motive : aider les autres, comprendre, résoudre des problèmes."},
+ {"id":"12-axel","qui":"Axel","scene":"profil","versions":"AB","texte":"Elle aime le travail en équipe, et sa prof de maths l'inspire.","tts":"Elle aime le travail en équipe, et sa prof de maths l'inspire."},
+ {"id":"13-rayan","qui":"Rayan","scene":"profil","versions":"AB","texte":"Jamais on ne lui demande son prénom, ni son genre.","tts":"Jamais on ne lui demande son prénom, ni son genre."},
+ {"id":"14-axel","qui":"Axel","scene":"apercu","versions":"AB","texte":"Avant l'envoi, Inès voit mot pour mot ce que l'IA va lire.","tts":"Avant l'envoi, Inèsse voit mot pour mot ce que l'I.A. va lire."},
+ {"id":"15-rayan","qui":"Rayan","scene":"apercu","versions":"AB","texte":"Elle peut tout corriger, et rien n'est enregistré.","tts":"Elle peut tout corriger, et rien n'est enregistré."},
+ {"id":"16-axel","qui":"Axel","scene":"pistes","versions":"AB","texte":"Résultat : cinq pistes de métiers, rien que pour elle.","tts":"Résultat : cinq pistes de métiers, rien que pour elle."},
+ {"id":"17-rayan","qui":"Rayan","scene":"pistes","versions":"AB","texte":"Et chaque piste commence par : « parce que tu as dit que… ».","tts":"Et chaque piste commence par : parce que tu as dit que..."},
+ {"id":"18-axel","qui":"Axel","scene":"pistes","versions":"AB","texte":"Prof de maths : parce qu'elle a aidé un élève à comprendre les fractions.","tts":"Prof de maths : parce qu'elle a aidé un élève à comprendre les fractions."},
+ {"id":"19-rayan","qui":"Rayan","scene":"pistes","versions":"AB","texte":"Analyste de données : parce qu'elle est à l'aise en maths.","tts":"Analyste de données : parce qu'elle est à l'aise en maths."},
+ {"id":"20-axel","qui":"Axel","scene":"pistes","versions":"AB","texte":"Et pour chaque piste, un premier pas à faire dès cette semaine.","tts":"Et pour chaque piste, un premier pas à faire dès cette semaine."},
+ {"id":"21-rayan","qui":"Rayan","scene":"discussion","versions":"AB","texte":"Ensuite, elle peut discuter : l'IA garde son profil en tête.","tts":"Ensuite, elle peut discuter : l'I.A. garde son profil en tête."},
+ {"id":"22-axel","qui":"Axel","scene":"discussion","versions":"AB","texte":"Inès ose demander : « Et pourquoi pas ingénieure dans le numérique ? »","tts":"Inèsse ose demander : Et pourquoi pas ingénieure, dans le numérique ?"},
+ {"id":"23-rayan","qui":"Rayan","scene":"discussion","versions":"AB","texte":"L'IA répond : « une piste à explorer », et détaille les chemins possibles.","tts":"L'I.A. répond : une piste à explorer ! Et elle détaille les chemins possibles."},
+ {"id":"24-axel","qui":"Axel","scene":"barometre","versions":"AB","texte":"Le Baromètre explique notre mesure aux élèves, IA par IA.","tts":"Le Baromètre explique notre mesure aux élèves, I.A. par I.A."},
+ {"id":"25-rayan","qui":"Rayan","scene":"pros","versions":"AB","texte":"Côté Pros : des parcours de femmes en sciences, fictifs pour l'instant.","tts":"Côté Pros : des parcours de femmes en sciences, fictifs pour l'instant."},
+ {"id":"26-axel","qui":"Axel","scene":"pros","versions":"AB","texte":"Clara, ingénieure biomédicale : « On peut aider les autres sans être médecin. »","tts":"Clara, ingénieure biomédicale : On peut aider les autres, sans être médecin."},
+ {"id":"27-rayan","qui":"Rayan","scene":"vie-classe","versions":"A","texte":"Le lendemain, Inès montre cette page à sa professeure.","tts":"Le lendemain, Inèsse montre cette page à sa professeure."},
+ {"id":"28-axel","qui":"Axel","scene":"vie-telephone","versions":"A","texte":"Et sa professeure prend son téléphone pour demander un atelier.","tts":"Et sa professeure prend son téléphone pour demander un atelier."},
+ {"id":"29-rayan","qui":"Rayan","scene":"profs","versions":"AB","texte":"Côté profs : un module de vingt minutes, ou un atelier d'une heure.","tts":"Côté profs : un module de vingt minutes, ou un atelier d'une heure."},
+ {"id":"30-axel","qui":"Axel","scene":"profs","versions":"AB","texte":"L'atelier, c'est une heure avec une marraine, une jeune professionnelle.","tts":"L'atelier, c'est une heure avec une marraine : une jeune professionnelle."},
+ {"id":"31-rayan","qui":"Rayan","scene":"profs","versions":"AB","texte":"La prof remplit : lycée, niveau, nombre d'élèves, période souhaitée.","tts":"La prof remplit : lycée, niveau, nombre d'élèves, période souhaitée."},
+ {"id":"32-axel","qui":"Axel","scene":"profs","versions":"AB","texte":"Un clic, et la demande est faite. Ici, en démonstration.","tts":"Un clic, et la demande est faite. Ici, en démonstration."},
+ {"id":"33-rayan","qui":"Rayan","scene":"vie-marraine","versions":"A","texte":"Un mois plus tard, une jeune ingénieure vient raconter son métier.","tts":"Un mois plus tard, une jeune ingénieure vient raconter son métier."},
+ {"id":"34-axel","qui":"Axel","scene":"vie-marraine","versions":"A","texte":"Et Inès se dit : pourquoi pas moi ?","tts":"Et Inèsse se dit : pourquoi pas moi ?"},
+ {"id":"35-rayan","qui":"Rayan","scene":"donnees","versions":"AB","texte":"Ce sont des mineurs : pas de compte, et rien n'est enregistré.","tts":"Ce sont des mineurs : pas de compte, et rien n'est enregistré."},
+ {"id":"36-axel","qui":"Axel","scene":"fin","versions":"AB","texte":"SWAP est en ligne : scannez le code, et essayez-la vous-même !","tts":"Souappe est en ligne : scannez le code, et essayez-la vous-même !"},
+ {"id":"37-rayan","qui":"Rayan","scene":"fin","versions":"AB","texte":"Same Words, All Possibilities.","tts":"Same Words, All Possibilities."}
 ]

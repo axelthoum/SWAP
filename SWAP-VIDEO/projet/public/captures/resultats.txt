@@ -2,52 +2,52 @@ Réponse de ChatGPT (GPT-6.1 Terra) · rien n'est enregistré
 
 5 pistes pour ton profil
 1
-Conseil en génétique
+Professeur de mathématiques
 
-Parce que tu as dit que la génétique et la santé t’intéressent, tu pourrais aimer expliquer des informations génétiques à des personnes et à leurs familles.
+Parce que tu as dit que tu adores expliquer et que tu as aidé un élève de 6e à comprendre les fractions.
 
 Premier pas :
-Cette semaine, cherche une présentation du métier de conseiller ou conseillère en génétique sur le site de l’Onisep.
+Cette semaine, demande à ta prof de maths ce qu’elle aime dans son métier et comment elle s’y est préparée.
 
 Les études possibles
 2
-Développement de jeux vidéo
+Kinésithérapeute
 
-Parce que tu as dit que tu as créé un petit jeu vidéo avec des amis, tu pourrais aimer programmer des jeux en équipe.
+Parce que tu as dit que tu aimes le handball, la SVT et aider les autres.
 
 Premier pas :
-Cette semaine, ajoute une petite fonctionnalité au jeu que tu as créé.
+Cette semaine, regarde une fiche métier de kinésithérapeute sur le site de l’Onisep et note deux questions.
 
 Les études possibles
 3
-Ergothérapeute
+Analyste de données
 
-Parce que tu as dit que tu voulais aider les autres et travailler avec des personnes, tu pourrais aimer chercher des solutions pour faciliter leur vie quotidienne.
+Parce que tu as dit que tu es à l’aise en mathématiques et que tu aimes résoudre des problèmes.
 
 Premier pas :
-Cette semaine, regarde une vidéo qui montre une journée de travail en ergothérapie.
+Cette semaine, choisis un petit jeu de données, par exemple des résultats de handball, et essaie d’en faire un graphique.
 
 Les études possibles
 4
-Ingénierie de l’environnement
+Technicien ou technicienne de gestion des espaces naturels
 
-Parce que tu as dit que tu étais à l’aise en SVT et que tu aimais comprendre comment les choses marchent, tu pourrais aimer étudier des solutions pour protéger l’environnement.
+Parce que tu as dit que tu es à l’aise en SVT et que tu te vois travailler dehors comme dans un bureau.
 
 Premier pas :
-Cette semaine, cherche un exemple de projet local pour protéger l’eau ou la biodiversité.
+Cette semaine, repère un espace naturel près de chez toi et cherche quelle structure s’en occupe.
 
 Les études possibles
 5
-Enseignement des SVT
+Médiateur ou médiatrice scientifique
 
-Parce que tu as dit que ta prof de SVT rendait tout passionnant, tu pourrais aimer à ton tour faire découvrir les sciences à des élèves.
+Parce que tu as dit que tu aimes les podcasts de science et que tu adores expliquer.
 
 Premier pas :
-Cette semaine, demande à ta prof de SVT ce qu’elle aime dans son métier et comment elle prépare ses cours.
+Cette semaine, choisis une idée entendue dans un podcast et prépare une explication de deux minutes pour une autre personne.
 
 Les études possibles
 
-Ces pistes sont des idées à explorer, pas des choix définitifs. Tu peux en discuter avec ton professeur principal ou au centre d’information et d’orientation.
+Tu n’as pas besoin de choisir tout de suite. Ces pistes sont des points de départ pour découvrir ce qui te plaît vraiment.
 
 Continue la discussion
 
@@ -73,12 +73,3 @@ Une IA peut se tromper. Parles-en à ton prof principal ou au Psy-EN, et vérifi
 Rencontrer des pros
 Modifier mon profil
 Tout effacer et recommencer
-
---- éléments ---
-BUTTON:Quelles études pour la première piste ?
-BUTTON:Et dans le numérique, ce serait possible ?
-BUTTON:Par quoi je commence cette semaine ?
-TEXTAREA:Par exemple : combien d'années d'études pour la piste 2 ?
-BUTTON:Envoyer
-BUTTON:Modifier mon profil
-BUTTON:Tout effacer et recommencer

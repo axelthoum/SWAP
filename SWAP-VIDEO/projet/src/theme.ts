@@ -18,10 +18,20 @@ export const C = {
   filet: "#D8D2C4",
 };
 
-export const FPS = 30;
-export const L = 1920;
-export const H = 1080;
+export { FPS, L, H } from "./format";
 
 // Courbe de sortie de l'application (--ease-sortie).
 export const sortie = Easing.bezier(0.22, 1, 0.36, 1);
 export const douce = Easing.bezier(0.45, 0, 0.2, 1);
+
+// ---------- Mise en page (marges de sécurité : 96 px sur les côtés, 54 px en haut et en bas) ----------
+export const MARGE = 96;
+// Fenêtre de l'application (et cadre des scènes de vie), à droite.
+export const VL = 1300; // largeur affichée de la page (px vidéo) : la page entière, toujours
+export const BARRE = 50;
+export const BORD = 3;
+export const CADRE = { x: 1920 - 80 - (VL + 2 * BORD), y: 56, l: VL + 2 * BORD, h: Math.round((760 * VL) / 1280) + BARRE + 2 * BORD };
+// Colonne de gauche (titres de chapitre).
+export const COLONNE = { x: MARGE, l: CADRE.x - MARGE - 60 };
+// Bandeau des sous-titres, en bas.
+export const SOUS_TITRES = { bas: 1080 - 50, largeur: 1500 };

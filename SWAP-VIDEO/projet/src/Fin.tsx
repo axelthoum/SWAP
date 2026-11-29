@@ -11,11 +11,11 @@ export const Fin: React.FC = () => {
   const carte = spring({ frame: f - d - 14, fps, config: { damping: 15, mass: 0.8 } });
   return (
     <AbsoluteFill>
-      <div style={{ position: "absolute", left: 150, top: 150, display: "flex", alignItems: "center", gap: 20, opacity: apparait(0) }}>
+      <div style={{ position: "absolute", left: 150, top: 110, display: "flex", alignItems: "center", gap: 20, opacity: apparait(0) }}>
         <Logo taille={72} />
         <div style={{ fontFamily: POLICE_TITRE, fontWeight: 800, fontSize: 56, letterSpacing: "-0.02em", color: C.encre }}>SWAP</div>
       </div>
-      <div style={{ position: "absolute", left: 150, top: 300, fontFamily: POLICE_TITRE, fontWeight: 800, fontSize: 124, lineHeight: 1.0, letterSpacing: "-0.04em", color: C.encre }}>
+      <div style={{ position: "absolute", left: 150, top: 250, fontFamily: POLICE_TITRE, fontWeight: 800, fontSize: 124, lineHeight: 1.0, letterSpacing: "-0.04em", color: C.encre }}>
         {["Same Words,", "All *Possibilities*."].map((l, i) => {
           const p = apparait(4 + i * 6, 18);
           return (
@@ -27,23 +27,23 @@ export const Fin: React.FC = () => {
           );
         })}
       </div>
-      <div style={{ position: "absolute", left: 150, top: 590, fontFamily: POLICE_TEXTE, fontSize: 40, lineHeight: 1.4, color: C.encreDouce, opacity: apparait(20), transform: `translateY(${(1 - apparait(20)) * 16}px)` }}>
+      <div style={{ position: "absolute", left: 150, top: 540, fontFamily: POLICE_TEXTE, fontSize: 40, lineHeight: 1.4, color: C.encreDouce, opacity: apparait(20), transform: `translateY(${(1 - apparait(20)) * 16}px)` }}>
         Mêmes mots, mêmes possibilités.
         <br />
         Pour Léa comme pour Lucas.
       </div>
       <div
         style={{
-          position: "absolute", left: 1250, top: 200, width: 520, padding: 40, background: C.carte, border: `3px solid ${C.encre}`, borderRadius: 16,
+          position: "absolute", left: 1250, top: 110, width: 520, padding: 40, background: C.carte, border: `3px solid ${C.encre}`, borderRadius: 16,
           boxShadow: `14px 14px 0 ${C.encre}`, boxSizing: "border-box", textAlign: "center",
           transform: `translateY(${(1 - carte) * 80}px) rotate(${(1 - carte) * -3}deg)`, opacity: Math.min(1, carte * 1.5),
         }}
       >
-        <Img src={staticFile("qr.svg")} style={{ width: 400, height: 400, display: "block", margin: "0 auto" }} />
+        <Img src={staticFile("qr.svg")} style={{ width: 380, height: 380, display: "block", margin: "0 auto" }} />
         <div style={{ fontFamily: POLICE_TITRE, fontWeight: 800, fontSize: 40, marginTop: 28, color: C.encre, letterSpacing: "-0.02em" }}>Essayez-la</div>
         <div style={{ fontFamily: POLICE_MONO, fontSize: 24, marginTop: 8, color: C.encreDouce }}>swap-orientation.vercel.app</div>
       </div>
-      <div style={{ position: "absolute", left: 150, bottom: 110, fontFamily: POLICE_MONO, fontSize: 22, color: C.encreDouce, letterSpacing: "0.06em", opacity: apparait(30) }}>
+      <div style={{ position: "absolute", left: 150, top: 720, fontFamily: POLICE_MONO, fontSize: 22, color: C.encreDouce, letterSpacing: "0.06em", opacity: apparait(30) }}>
         Rayan Malki · Axel Thoumyre · Challenge Positive Futures 2026
       </div>
     </AbsoluteFill>
