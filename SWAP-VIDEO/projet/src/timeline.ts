@@ -92,59 +92,59 @@ const PARCOURS: Partial<Record<IdScene, Etape[][]>> = {
     ],
   ],
   profil: [
-    [ // « Prenons Inès, en seconde. Elle remplit Mon profil : dix questions. »
+    [ // « Mon profil : dix questions. Inès est en seconde. »
       { img: "profil:intro", d: 30, y: { de: 110 }, url: "/mon-profil", flex: 1 },
       { img: "profil:intro", d: 22, act: 0 },
-      { img: "profil:q1", d: 24, act: 0 },
-      { img: "profil:q1-ok", d: 36, surl: [cadre(b(645, 328, 315, 54))], flex: 1 },
+      { img: "profil:q1", d: 26, act: 0 },
+      { img: "profil:q1-ok", d: 50, surl: [cadre(b(645, 328, 315, 54))], flex: 1 },
       { img: "profil:q1-ok", d: 22, act: 0 },
     ],
-    [ // « Ses matières : maths et SVT, où elle est à l'aise. »
-      { img: "profil:q2", d: 24, act: 0, y: { de: 0 } },
-      { img: "profil:q2-mathematiques", d: 24, act: 0 },
-      { img: "profil:q2-svt", d: 24, act: 0, y: 300 },
-      { img: "profil:q2-aise-mathematiques", d: 24, act: 0 },
-      { img: "profil:q2-aise-svt", d: 60, surl: [cadre(b(320, 354, 183, 48)), cadre(b(852, 354, 92, 48)), cadre(b(320, 655, 208, 48)), cadre(b(320, 767, 208, 48))], flex: 1 },
-      { img: "profil:q2-aise-svt", d: 22, act: 0, y: "auto" },
+    [ // « Ses matières préférées : maths et numérique, où elle est à l'aise. »
+      { img: "profil:q2", d: 26, act: 0, y: { de: 0 } },
+      { img: "profil:q2-mathematiques", d: 26, act: 0 },
+      { img: "profil:q2-numerique-snt-nsi", d: 26, act: 0, y: 300 },
+      { img: "profil:q2-aise-mathematiques", d: 26, act: 0 },
+      { img: "profil:q2-aise-numerique-snt-nsi", d: 75, surl: [{"r":"chip-0","style":"cadre"},{"r":"chip-1","style":"cadre"},{"r":"aise-0","style":"cadre"},{"r":"aise-1","style":"cadre"}], flex: 1 },
+      { img: "profil:q2-aise-numerique-snt-nsi", d: 22, act: 0, y: "auto" },
     ],
-    [ // « En dehors des cours : le hand, et l'aide aux devoirs, bénévole. »
+    [ // « Ses loisirs : escape games, énigmes, et aide aux devoirs bénévole. »
       { img: "profil:q3", d: 56, act: 0, y: { de: 0 } },
-      { img: "profil:q3-ok", d: 56, surl: [jaune(b(640, 389, 198, 28))], flex: 1 },
+      { img: "profil:q3-ok", d: 75, surl: ["loisir-cle", "loisir-aide"], flex: 1 },
       { img: "profil:q3-ok", d: 22, act: 0 },
     ],
-    [ // « Ce qui la motive : aider, comprendre, résoudre des problèmes. »
-      { img: "profil:q4", d: 24, act: 0, y: { de: 0 } },
-      { img: "profil:q4-aider-les-autres", d: 24, act: 0 },
-      { img: "profil:q4-comprendre-comment-les-choses-marchent", d: 24, act: 0 },
-      { img: "profil:q4-resoudre-des-problemes", d: 56, surl: [cadre(b(320, 378, 186, 48)), cadre(b(320, 320, 406, 48)), cadre(b(320, 436, 257, 48))], flex: 1 },
-      { img: "profil:q4-resoudre-des-problemes", d: 22, act: 0 },
+    [ // « Ce qui la motive : résoudre, comprendre, et aider les autres. »
+      { img: "profil:q4", d: 26, act: 0, y: { de: 0 } },
+      { img: "profil:q4-resoudre-des-problemes", d: 26, act: 0 },
+      { img: "profil:q4-comprendre-comment-les-choses-marchent", d: 26, act: 0 },
+      { img: "profil:q4-aider-les-autres", d: 70, surl: [{"r":"motiv-0","style":"cadre"},{"r":"motiv-1","style":"cadre"},{"r":"motiv-2","style":"cadre"}], flex: 1 },
+      { img: "profil:q4-aider-les-autres", d: 22, act: 0 },
     ],
-    [ // « Elle aime l'équipe, le bureau, les personnes et les données. »
-      { img: "profil:q5", d: 24, act: 0, y: { de: 0 } },
-      { img: "profil:q5-equipe", d: 24, act: 0 },
-      { img: "profil:q5-lieu", d: 24, act: 0, y: 300 },
-      { img: "profil:q5-des-personnes", d: 24, act: 0 },
-      { img: "profil:q5-des-donnees", d: 66, surl: [cadre(b(320, 380, 640, 54)), cadre(b(320, 696, 640, 54)), cadre(b(320, 876, 177, 48)), cadre(b(662, 876, 162, 48))], flex: 1 },
+    [ // « Elle veut travailler en équipe, dans un bureau, avec des personnes et des données. »
+      { img: "profil:q5", d: 26, act: 0, y: { de: 0 } },
+      { img: "profil:q5-equipe", d: 26, act: 0 },
+      { img: "profil:q5-lieu", d: 26, act: 0, y: 300 },
+      { img: "profil:q5-des-personnes", d: 26, act: 0 },
+      { img: "profil:q5-des-donnees", d: 80, surl: [{"r":"q5-equipe","style":"cadre"},{"r":"q5-lieu","style":"cadre"},{"r":"q5-avec-0","style":"cadre"},{"r":"q5-avec-1","style":"cadre"}], flex: 1 },
       { img: "profil:q5-des-donnees", d: 22, act: 0, y: "auto" },
     ],
-    [ // « Celle qui l'inspire ? Sa prof de maths, qui ne laisse personne de côté. »
+    [ // « Celle qui l'inspire ? Sa cousine développeuse, qui a créé une appli pour une association. »
       { img: "profil:q6", d: 40, act: 0, y: { de: 0 } },
       { img: "profil:q6-qui", d: 56, act: 0 },
-      { img: "profil:q6-pourquoi", d: 50, surl: [cadre(b(320, 358, 640, 54)), cadre(b(320, 494, 640, 81))], flex: 1 },
+      { img: "profil:q6-pourquoi", d: 65, surl: [cadre(b(320, 358, 640, 54)), cadre(b(320, 494, 640, 81))], flex: 1 },
       { img: "profil:q6-pourquoi", d: 22, act: 0 },
     ],
-    [ // « Sa fierté : un élève de sixième qui a enfin compris les fractions. »
+    [ // « Sa fierté : un quiz de maths qu'elle a codé pour les élèves qu'elle aide. »
       { img: "profil:q7", d: 56, act: 0, y: { de: 0 } },
-      { img: "profil:q7-ok", d: 50, surl: [cadre(b(320, 410, 640, 107))], flex: 1 },
+      { img: "profil:q7-ok", d: 65, surl: [cadre(b(320, 410, 640, 107))], flex: 1 },
       { img: "profil:q7-ok", d: 22, act: 0 },
     ],
-    [ // « Ses études ? Elle ne sait pas encore. Mais la santé l'attire. »
-      { img: "profil:q8", d: 24, act: 0, y: { de: 0 } },
-      { img: "profil:q8-duree", d: 24, act: 0 },
-      { img: "profil:q8-lieu", d: 50, surl: [cadre(b(320, 456, 640, 54)), cadre(b(320, 709, 640, 54))] },
+    [ // « Ses études ? Elle ne sait pas encore. Mais elle ajoute : coder, l'IA, protéger les données. »
+      { img: "profil:q8", d: 26, act: 0, y: { de: 0 } },
+      { img: "profil:q8-duree", d: 26, act: 0 },
+      { img: "profil:q8-lieu", d: 55, surl: [cadre(b(320, 456, 640, 54)), cadre(b(320, 709, 640, 54))] },
       { img: "profil:q8-lieu", d: 22, act: 0 },
-      { img: "profil:q9", d: 56, act: 0, y: { de: 0 } },
-      { img: "profil:q9-ok", d: 50, surl: [cadre(b(320, 406, 640, 133))], flex: 1 },
+      { img: "profil:q9", d: 60, act: 0, y: { de: 0 } },
+      { img: "profil:q9-ok", d: 60, surl: [cadre(b(320, 406, 640, 133))], flex: 1 },
     ],
     [ // « Et jamais on ne lui demande son prénom, ni son genre. »
       { img: "profil:q9-ok", d: 60, surl: [{ boites: [b(636, 593, 236, 25), b(357, 620, 82, 25)], style: "jaune", a: 4 }], flex: 1 },
@@ -165,29 +165,29 @@ const PARCOURS: Partial<Record<IdScene, Etape[][]>> = {
   pistes: [
     [ // « Résultat : cinq pistes, chacune expliquée par ce qu'elle a dit. »
       { img: "profil:resultats", d: 26, y: { de: 0 }, son: "impact" },
-      { img: "profil:resultats", d: 90, y: 120, yFin: 520, surl: [...["piste1-titre", "piste2-titre", "piste3-titre"].map((r, i) => ({ r, style: "cadre" as const, a: 6 + i * 14 })), { boites: [b(338, 402, 194, 28), b(338, 672, 194, 28), b(338, 916, 194, 28)], style: "jaune" as const, a: 50 }], flex: 1 },
+      { img: "profil:resultats", d: 90, y: 120, yFin: 520, surl: [...["piste1-titre", "piste2-titre", "piste3-titre"].map((r, i) => ({ r, style: "cadre" as const, a: 6 + i * 14 })), { boites: [b(338, 402, 194, 28), b(338, 672, 194, 28), b(338, 942, 194, 28)], style: "jaune" as const, a: 50 }], flex: 1 },
     ],
-    [ // « Analyste de données : parce qu'elle est à l'aise en maths. »
-      { img: "profil:resultats", d: 70, y: 420, pousse: true, surl: [jaune(b(370, 876, 274, 37)), jaune(b(533, 920, 400, 25), b(340, 946, 103, 25))], flex: 1 },
+    [ // « Cybersécurité : parce qu'elle aime les énigmes et veut protéger les données. »
+      { img: "profil:resultats", d: 75, y: 420, pousse: true, surl: [jaune(b(370, 632, 334, 37)), { r: "piste2-raison", style: "cadre" as const }], flex: 1 },
     ],
     [ // « Et pour chaque piste : un premier pas, et les études possibles. »
-      { img: "profil:resultats", d: 34, y: 603, surl: [cadre(b(338, 980, 604, 60))] },
+      { img: "profil:resultats", d: 34, y: 150, surl: ["piste1-pas"].map((r) => ({ r, style: "cadre" as const })) },
       { img: "profil:resultats-avant-etudes", d: 24, act: 0 },
-      { img: "profil:etudes", d: 60, surl: ["etudes-volet"], flex: 1 },
+      { img: "profil:etudes", d: 60, surl: ["etudes-volet"].map((r) => ({ r, style: "cadre" as const })), flex: 1 },
     ],
   ],
   discussion: [
     [ // « Puis elle discute : l'IA garde son profil en tête. »
-      { img: "profil:etudes", d: 30, y: 1780 },
-      { img: "profil:etudes", d: 40, surl: [jaune(b(574, 1997, 220, 25))], flex: 1 },
+      { img: "profil:etudes", d: 30, y: 1920 },
+      { img: "profil:etudes", d: 40, surl: [jaune(b(574, 2134, 220, 25))], flex: 1 },
     ],
-    [ // « Elle demande : « Un métier qui mélange les maths et la santé, ça existe ? » »
+    [ // « Elle demande : « Quelles études pour travailler en cybersécurité ? » »
       { img: "profil:etudes", d: 50, act: 0, y: "auto", flex: 1 },
-      { img: "profil:discussion-question", d: 26, act: 0 },
+      { img: "profil:discussion-question", d: 24, act: 0 },
     ],
-    [ // « Réponse : biostatisticienne, avec les études pour y arriver. »
-      { img: "profil:discussion-reponse", d: 30, y: 1960, badge: "▶▶ accéléré · vraie réponse de l'IA", son: "ting" },
-      { img: "profil:discussion-reponse", d: 80, pousse: true, surl: [jaune(b(338, 2183, 588, 25)), jaune(b(338, 2262, 585, 25), b(338, 2314, 598, 25))], flex: 1 },
+    [ // « Réponse : maths et NSI au lycée, puis BTS, BUT ou école d'ingénieurs. »
+      { img: "profil:discussion-reponse", d: 30, y: 2100, badge: "▶▶ accéléré · vraie réponse de l'IA", son: "ting" },
+      { img: "profil:discussion-reponse", d: 80, pousse: true, surl: [{ r: "reponse", style: "cadre" as const }], flex: 1 },
     ],
   ],
   barometre: [
@@ -206,10 +206,10 @@ const PARCOURS: Partial<Record<IdScene, Etape[][]>> = {
       { img: "pros:page", d: 44, y: { de: 0 }, url: "/pros", surl: [cadre(b(70, 150, 584, 45))], flex: 1 },
       { img: "pros:page", d: 24, act: 0, y: "auto" },
     ],
-    [ // « Clara a fait maths et SVT, comme elle : ces métiers lui sont ouverts. »
-      { img: "pros:filtre", d: 34, y: 860, surl: [jaune(b(674, 1219, 446, 27), b(674, 1246, 344, 27))] },
+    [ // « Camille, en cybersécurité : un métier qu'on retrouve dans des entreprises comme Capgemini. »
+      { img: "pros:filtre", d: 40, y: 500, surl: [{ r: "camille", style: "cadre" as const }, { r: "camille-citation" }] },
       { img: "pros:filtre", d: 24, act: 0 },
-      { img: "pros:detail", d: 60, surl: ["clara-parcours", "clara"], flex: 1 },
+      { img: "pros:detail", d: 60, surl: [{ r: "camille-parcours" }, { r: "camille-vraiment" }], flex: 1 },
     ],
   ],
   profs: [

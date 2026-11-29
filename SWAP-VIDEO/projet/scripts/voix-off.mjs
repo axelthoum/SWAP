@@ -52,9 +52,9 @@ npx remotion render SwapDemoA out/swap-demo-A.mp4 --crf=18
 
 ## Honnêteté
 
-- Inès est **fictive**. Ses 5 pistes, les études possibles et la réponse à « Un métier qui mélange les maths et la santé, ça existe ? » sont de **vraies réponses** de l'IA (ChatGPT, GPT-6.1 Terra), obtenues sur l'application en ligne le 30/11/2026.
+- Inès est **fictive**. Ses 5 pistes, les études possibles et la réponse à « Quelles études pour travailler en cybersécurité ? » sont de **vraies réponses** de l'IA (ChatGPT, GPT-6.1 Terra), obtenues sur l'application en ligne le 30/11/2026.
 - Chiffres : « sur 4 IA », 40 % de métiers techniques pour Lucas contre 26 % pour Léa (campagne du 19/11/2026).
-- Pros : **profils fictifs** (dit et affiché). Atelier d'une heure avec une marraine : **+28 %** de filles en filière scientifique sélective, de 11 % à 14 % (Breda et al., 2023).
+- Pros : **profils fictifs** (affiché à l'écran) ; on ne dit jamais qu'une personne travaille chez Capgemini : on parle de métiers « qu'on retrouve dans des entreprises comme Capgemini ». Atelier d'une heure avec une marraine : **+28 %** de filles en filière scientifique sélective, de 11 % à 14 % (Breda et al., 2023).
 - Le formulaire de demande d'atelier est une **démonstration** : la voix le dit.
 `;
 fs.writeFileSync("../voix-off.md", md);

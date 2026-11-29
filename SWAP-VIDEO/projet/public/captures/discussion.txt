@@ -1,12 +1,12 @@
 Ta question
 
-Et un métier qui mélange les maths et la santé, ça existe ?
+Quelles études pour travailler en cybersécurité ?
 
 L'IA
 
-Oui ! Le métier de biostatisticien ou biostatisticienne mélange maths et santé.
-Il consiste à analyser des données pour mieux comprendre les maladies ou évaluer des traitements.
-En voie courte, tu peux commencer par un BUT science des données en 3 ans après le bac.
-Pour exercer en biostatistique, on poursuit souvent jusqu’à un master, soit 5 ans après le bac.
-Tu peux aussi passer par une licence de maths, puis un master en biostatistique.
-Bientôt, cherche « biostatisticien » sur le site de l’Onisep et note ce qui t’attire dans ce métier.
+En première, les spécialités maths et NSI peuvent être utiles pour préparer ces études.
+Après le bac, tu peux faire un BTS CIEL en 2 ans, puis te spécialiser en cybersécurité.
+Autre voie : un BUT réseaux et télécommunications, avec un parcours cybersécurité, en 3 ans.
+Pour des études plus longues, tu peux faire une licence d’informatique puis un master en cybersécurité.
+Une école d’ingénieurs est aussi possible, en général en 5 ans après le bac.
+Pour commencer, découvre les bases avec la formation gratuite SecNumacadémie de l’ANSSI.

@@ -145,17 +145,17 @@
      {
       "type": "clic",
       "label": "",
-      "x": 851.546875,
-      "y": 353.875,
-      "w": 91.734375,
+      "x": 320,
+      "y": 469.875,
+      "w": 235.53125,
       "h": 48
      }
     ],
     "reperes": {}
    },
    {
-    "nom": "q2-svt",
-    "fichier": "captures/profil-05-q2-svt.jpg",
+    "nom": "q2-numerique-snt-nsi",
+    "fichier": "captures/profil-05-q2-numerique-snt-nsi.jpg",
     "hauteur": 1250,
     "scrollY": 80,
     "actions": [
@@ -188,8 +188,8 @@
     "reperes": {}
    },
    {
-    "nom": "q2-aise-svt",
-    "fichier": "captures/profil-07-q2-aise-svt.jpg",
+    "nom": "q2-aise-numerique-snt-nsi",
+    "fichier": "captures/profil-07-q2-aise-numerique-snt-nsi.jpg",
     "hauteur": 1250,
     "scrollY": 80,
     "actions": [
@@ -203,20 +203,36 @@
      }
     ],
     "reperes": {
-     "aise-maths": [
+     "chip-0": [
       {
        "x": 320,
-       "y": 607.875,
-       "w": 640,
-       "h": 95.34375
+       "y": 353.875,
+       "w": 183.21875,
+       "h": 48
       }
      ],
-     "aise-svt": [
+     "aise-0": [
       {
        "x": 320,
-       "y": 719.21875,
-       "w": 640,
-       "h": 95.34375
+       "y": 655.21875,
+       "w": 208,
+       "h": 48
+      }
+     ],
+     "chip-1": [
+      {
+       "x": 320,
+       "y": 469.875,
+       "w": 235.53125,
+       "h": 48
+      }
+     ],
+     "aise-1": [
+      {
+       "x": 320,
+       "y": 766.5625,
+       "w": 208,
+       "h": 48
       }
      ]
     }
@@ -229,7 +245,7 @@
     "actions": [
      {
       "type": "saisie",
-      "texte": "Le handball, les podcasts de science et l'aide aux devoirs bénévole le mercredi",
+      "texte": "Les escape games, les jeux d'énigmes et l'aide aux devoirs bénévole le mercredi",
       "x": 320,
       "y": 375.53125,
       "w": 640,
@@ -253,7 +269,24 @@
       "h": 48
      }
     ],
-    "reperes": {}
+    "reperes": {
+     "loisir-cle": [
+      {
+       "x": 338,
+       "y": 391.53125,
+       "w": 284.484375,
+       "h": 22
+      }
+     ],
+     "loisir-aide": [
+      {
+       "x": 646.625,
+       "y": 391.53125,
+       "w": 200.875,
+       "h": 22
+      }
+     ]
+    }
    },
    {
     "nom": "q4",
@@ -265,16 +298,16 @@
       "type": "clic",
       "label": "",
       "x": 320,
-      "y": 377.53125,
-      "w": 185.984375,
+      "y": 435.53125,
+      "w": 257.4375,
       "h": 48
      }
     ],
     "reperes": {}
    },
    {
-    "nom": "q4-aider-les-autres",
-    "fichier": "captures/profil-11-q4-aider-les-autres.jpg",
+    "nom": "q4-resoudre-des-problemes",
+    "fichier": "captures/profil-11-q4-resoudre-des-problemes.jpg",
     "hauteur": 977,
     "scrollY": 80,
     "actions": [
@@ -299,16 +332,16 @@
       "type": "clic",
       "label": "",
       "x": 320,
-      "y": 435.53125,
-      "w": 257.4375,
+      "y": 377.53125,
+      "w": 185.984375,
       "h": 48
      }
     ],
     "reperes": {}
    },
    {
-    "nom": "q4-resoudre-des-problemes",
-    "fichier": "captures/profil-13-q4-resoudre-des-problemes.jpg",
+    "nom": "q4-aider-les-autres",
+    "fichier": "captures/profil-13-q4-aider-les-autres.jpg",
     "hauteur": 977,
     "scrollY": 80,
     "actions": [
@@ -322,7 +355,23 @@
      }
     ],
     "reperes": {
-     "aider": [
+     "motiv-0": [
+      {
+       "x": 320,
+       "y": 435.53125,
+       "w": 257.4375,
+       "h": 48
+      }
+     ],
+     "motiv-1": [
+      {
+       "x": 320,
+       "y": 319.53125,
+       "w": 405.703125,
+       "h": 48
+      }
+     ],
+     "motiv-2": [
       {
        "x": 320,
        "y": 377.53125,
@@ -416,12 +465,36 @@
      }
     ],
     "reperes": {
+     "q5-equipe": [
+      {
+       "x": 320,
+       "y": 379.53125,
+       "w": 640,
+       "h": 54.34375
+      }
+     ],
      "q5-lieu": [
       {
        "x": 320,
-       "y": 590.5625,
+       "y": 696.34375,
        "w": 640,
-       "h": 224.46875
+       "h": 54.34375
+      }
+     ],
+     "q5-avec-0": [
+      {
+       "x": 320,
+       "y": 876.46875,
+       "w": 177.421875,
+       "h": 48
+      }
+     ],
+     "q5-avec-1": [
+      {
+       "x": 661.53125,
+       "y": 876.46875,
+       "w": 162.328125,
+       "h": 48
       }
      ]
     }
@@ -434,7 +507,7 @@
     "actions": [
      {
       "type": "saisie",
-      "texte": "Ma prof de maths",
+      "texte": "Ma cousine, développeuse",
       "x": 320,
       "y": 357.875,
       "w": 640,
@@ -451,7 +524,7 @@
     "actions": [
      {
       "type": "saisie",
-      "texte": "Elle explique avec patience et ne laisse personne de côté.",
+      "texte": "Elle a appris à coder et a créé une appli pour son association.",
       "x": 320,
       "y": 493.84375,
       "w": 640,
@@ -485,7 +558,7 @@
     "actions": [
      {
       "type": "saisie",
-      "texte": "À l'aide aux devoirs, un élève de 6e a enfin compris les fractions.",
+      "texte": "En SNT, j'ai codé un petit quiz de maths pour les élèves que j'aide.",
       "x": 320,
       "y": 409.875,
       "w": 640,
@@ -570,7 +643,7 @@
     "actions": [
      {
       "type": "saisie",
-      "texte": "La santé m'intéresse, mais pas forcément pour devenir médecin. J'adore expliquer.",
+      "texte": "Le numérique me plaît : coder, comprendre l'IA, protéger les données. J'aimerais que ça aide les gens.",
       "x": 320,
       "y": 405.875,
       "w": 640,
@@ -647,19 +720,19 @@
       {
        "x": 547.046875,
        "y": 390.25,
-       "w": 168.765625,
+       "w": 223.453125,
        "h": 22
       }
      ],
      "ia-benevolat": [
       {
-       "x": 859.921875,
+       "x": 870.265625,
        "y": 417.875,
-       "w": 62.734375,
+       "w": 62.71875,
        "h": 22
       },
       {
-       "x": 922.65625,
+       "x": 932.984375,
        "y": 417.875,
        "w": 4.765625,
        "h": 22
@@ -703,27 +776,15 @@
       {
        "x": 556.109375,
        "y": 583.625,
-       "w": 131.8125,
+       "w": 197.34375,
        "h": 22
       }
      ],
      "ia-fierte": [
       {
-       "x": 756.125,
+       "x": 666.6875,
        "y": 638.875,
-       "w": 166.328125,
-       "h": 22
-      },
-      {
-       "x": 922.453125,
-       "y": 638.875,
-       "w": 4.765625,
-       "h": 22
-      },
-      {
-       "x": 338,
-       "y": 666.5,
-       "w": 156.21875,
+       "w": 233.15625,
        "h": 22
       }
      ],
@@ -731,7 +792,19 @@
       {
        "x": 440.0625,
        "y": 721.75,
-       "w": 474.90625,
+       "w": 449.546875,
+       "h": 22
+      },
+      {
+       "x": 889.609375,
+       "y": 721.75,
+       "w": 4.765625,
+       "h": 22
+      },
+      {
+       "x": 338,
+       "y": 749.375,
+       "w": 63.90625,
        "h": 22
       }
      ]
@@ -748,7 +821,7 @@
    {
     "nom": "resultats",
     "fichier": "captures/profil-31-resultats.jpg",
-    "hauteur": 3093,
+    "hauteur": 3205,
     "scrollY": 0,
     "actions": [],
     "reperes": {
@@ -764,7 +837,7 @@
       {
        "x": 364.5,
        "y": 363.6875,
-       "w": 305.5,
+       "w": 389.46875,
        "h": 33
       }
      ],
@@ -789,14 +862,14 @@
        "x": 320,
        "y": 612.0625,
        "w": 640,
-       "h": 228.03125
+       "h": 254.375
       }
      ],
      "piste2-titre": [
       {
        "x": 372.03125,
        "y": 634.0625,
-       "w": 281.921875,
+       "w": 329.859375,
        "h": 33
       }
      ],
@@ -805,13 +878,13 @@
        "x": 342,
        "y": 675.0625,
        "w": 596,
-       "h": 26.34375
+       "h": 52.6875
       }
      ],
      "piste2-pas": [
       {
        "x": 342,
-       "y": 713.40625,
+       "y": 739.75,
        "w": 596,
        "h": 52.6875
       }
@@ -819,7 +892,7 @@
      "piste3": [
       {
        "x": 320,
-       "y": 856.09375,
+       "y": 882.4375,
        "w": 640,
        "h": 254.375
       }
@@ -827,15 +900,15 @@
      "piste3-titre": [
       {
        "x": 372.0625,
-       "y": 878.09375,
-       "w": 271,
+       "y": 904.4375,
+       "w": 377.375,
        "h": 33
       }
      ],
      "piste3-raison": [
       {
        "x": 342,
-       "y": 919.09375,
+       "y": 945.4375,
        "w": 596,
        "h": 52.6875
       }
@@ -843,7 +916,7 @@
      "piste3-pas": [
       {
        "x": 342,
-       "y": 983.78125,
+       "y": 1010.125,
        "w": 596,
        "h": 52.6875
       }
@@ -851,31 +924,31 @@
      "piste4": [
       {
        "x": 320,
-       "y": 1126.46875,
+       "y": 1152.8125,
        "w": 640,
-       "h": 228.03125
+       "h": 254.375
       }
      ],
      "piste4-titre": [
       {
        "x": 372.96875,
-       "y": 1148.46875,
-       "w": 448.484375,
+       "y": 1174.8125,
+       "w": 450.390625,
        "h": 33
       }
      ],
      "piste4-raison": [
       {
        "x": 342,
-       "y": 1189.46875,
+       "y": 1215.8125,
        "w": 596,
-       "h": 26.34375
+       "h": 52.6875
       }
      ],
      "piste4-pas": [
       {
        "x": 342,
-       "y": 1227.8125,
+       "y": 1280.5,
        "w": 596,
        "h": 52.6875
       }
@@ -883,31 +956,31 @@
      "piste5": [
       {
        "x": 320,
-       "y": 1370.5,
+       "y": 1423.1875,
        "w": 640,
-       "h": 254.375
+       "h": 280.71875
       }
      ],
      "piste5-titre": [
       {
        "x": 372.15625,
-       "y": 1392.5,
-       "w": 475.875,
+       "y": 1445.1875,
+       "w": 472,
        "h": 33
       }
      ],
      "piste5-raison": [
       {
        "x": 342,
-       "y": 1433.5,
+       "y": 1486.1875,
        "w": 596,
-       "h": 52.6875
+       "h": 79.03125
       }
      ],
      "piste5-pas": [
       {
        "x": 342,
-       "y": 1498.1875,
+       "y": 1577.21875,
        "w": 596,
        "h": 52.6875
       }
@@ -925,14 +998,14 @@
    {
     "nom": "resultats-avant-etudes",
     "fichier": "captures/profil-32-resultats-avant-etudes.jpg",
-    "hauteur": 3093,
-    "scrollY": 603,
+    "hauteur": 3205,
+    "scrollY": 0,
     "actions": [
      {
       "type": "clic",
       "label": "Les études possibles",
       "x": 342,
-      "y": 1044.46875,
+      "y": 530.0625,
       "w": 195.765625,
       "h": 44
      }
@@ -942,14 +1015,14 @@
    {
     "nom": "etudes",
     "fichier": "captures/profil-33-etudes.jpg",
-    "hauteur": 3225,
-    "scrollY": 603,
+    "hauteur": 3362,
+    "scrollY": 0,
     "actions": [
      {
       "type": "saisie",
-      "texte": "Et un métier qui mélange les maths et la santé, ça existe ?",
+      "texte": "Quelles études pour travailler en cybersécurité ?",
       "x": 320,
-      "y": 2226.9375,
+      "y": 2364.5,
       "w": 640,
       "h": 107.03125
      }
@@ -958,17 +1031,17 @@
      "etudes-carte": [
       {
        "x": 320,
-       "y": 856.09375,
+       "y": 341.6875,
        "w": 640,
-       "h": 385.75
+       "h": 412.09375
       }
      ],
      "etudes-volet": [
       {
        "x": 342,
-       "y": 1096.46875,
+       "y": 582.0625,
        "w": 596,
-       "h": 123.375
+       "h": 149.71875
       }
      ]
     }
@@ -976,14 +1049,14 @@
    {
     "nom": "discussion-question",
     "fichier": "captures/profil-34-discussion-question.jpg",
-    "hauteur": 3225,
-    "scrollY": 1505,
+    "hauteur": 3362,
+    "scrollY": 1606,
     "actions": [
      {
       "type": "clic",
       "label": "Envoyer",
       "x": 822.65625,
-      "y": 2341.96875,
+      "y": 2479.53125,
       "w": 137.34375,
       "h": 48
      }
@@ -992,7 +1065,7 @@
      "se-souvient": [
       {
        "x": 575.71875,
-       "y": 1998.8125,
+       "y": 2136.375,
        "w": 216.328125,
        "h": 22
       }
@@ -1002,14 +1075,14 @@
    {
     "nom": "discussion-reponse",
     "fichier": "captures/profil-35-discussion-reponse.jpg",
-    "hauteur": 3535,
-    "scrollY": 1986,
+    "hauteur": 3699,
+    "scrollY": 2124,
     "actions": [],
     "reperes": {
      "question": [
       {
        "x": 320,
-       "y": 2047.15625,
+       "y": 2184.71875,
        "w": 640,
        "h": 88.1875
       }
@@ -1017,9 +1090,9 @@
      "reponse": [
       {
        "x": 320,
-       "y": 2159.34375,
+       "y": 2296.90625,
        "w": 640,
-       "h": 285.625
+       "h": 311.96875
       }
      ]
     }
@@ -1080,19 +1153,33 @@
      {
       "type": "clic",
       "label": "Ce que je fais vraiment",
-      "x": 660,
-      "y": 1281.71875,
+      "x": 72,
+      "y": 945.46875,
       "w": 211.953125,
       "h": 44
      }
     ],
     "reperes": {
-     "clara": [
+     "camille": [
       {
-       "x": 828,
-       "y": 1029.46875,
+       "x": 240,
+       "y": 693.21875,
        "w": 380,
        "h": 33
+      }
+     ],
+     "camille-citation": [
+      {
+       "x": 101.125,
+       "y": 886.21875,
+       "w": 501.953125,
+       "h": 23
+      },
+      {
+       "x": 88,
+       "y": 912.34375,
+       "w": 128.609375,
+       "h": 23
       }
      ]
     }
@@ -1101,39 +1188,39 @@
     "nom": "detail",
     "fichier": "captures/pros-02-detail.jpg",
     "hauteur": 2163,
-    "scrollY": 924,
+    "scrollY": 587,
     "actions": [],
     "reperes": {
-     "clara": [
+     "camille": [
       {
-       "x": 828,
-       "y": 1029.46875,
+       "x": 240,
+       "y": 693.21875,
        "w": 380,
        "h": 33
       }
      ],
-     "clara-vraiment": [
+     "camille-citation": [
       {
-       "x": 742.3125,
-       "y": 1335.71875,
-       "w": 196.859375,
-       "h": 22
-      }
-     ],
-     "clara-parcours": [
-      {
-       "x": 775.296875,
-       "y": 1396.40625,
-       "w": 187.546875,
-       "h": 22
-      }
-     ],
-     "clara-conseil": [
-      {
-       "x": 689.125,
-       "y": 1222.46875,
-       "w": 397.703125,
+       "x": 101.125,
+       "y": 886.21875,
+       "w": 405.265625,
        "h": 23
+      }
+     ],
+     "camille-vraiment": [
+      {
+       "x": 72,
+       "y": 999.46875,
+       "w": 266.046875,
+       "h": 22
+      }
+     ],
+     "camille-parcours": [
+      {
+       "x": 292.703125,
+       "y": 1060.15625,
+       "w": 177.5,
+       "h": 22
       }
      ]
     }

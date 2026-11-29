@@ -13,15 +13,15 @@ fs.mkdirSync(OUT, { recursive: true });
 
 // Le parcours filmé : Inès, élève FICTIVE de seconde (aucune donnée réelle).
 const INES = {
-  matieres: ["Mathématiques", "SVT"],
-  loisirs: "Le handball, les podcasts de science et l'aide aux devoirs bénévole le mercredi",
-  motivations: ["Aider les autres", "Comprendre comment les choses marchent", "Résoudre des problèmes"],
-  qui: "Ma prof de maths",
-  pourquoi: "Elle explique avec patience et ne laisse personne de côté.",
-  reussite: "À l'aide aux devoirs, un élève de 6e a enfin compris les fractions.",
+  matieres: ["Mathématiques", "Numérique (SNT, NSI)"],
+  loisirs: "Les escape games, les jeux d'énigmes et l'aide aux devoirs bénévole le mercredi",
+  motivations: ["Résoudre des problèmes", "Comprendre comment les choses marchent", "Aider les autres"],
+  qui: "Ma cousine, développeuse",
+  pourquoi: "Elle a appris à coder et a créé une appli pour son association.",
+  reussite: "En SNT, j'ai codé un petit quiz de maths pour les élèves que j'aide.",
   lieu: "Dans un bureau",
   avec: ["Des personnes", "Des données"],
-  libre: "La santé m'intéresse, mais pas forcément pour devenir médecin. J'adore expliquer.",
+  libre: "Le numérique me plaît : coder, comprendre l'IA, protéger les données. J'aimerais que ça aide les gens.",
 };
 // La question de suivi est choisie APRÈS avoir lu les 5 pistes (pour qu'elle découle du profil) :
 // le script écrit les pistes dans public/captures/pistes.txt, puis attend public/captures/choix.json
@@ -65,7 +65,7 @@ async function repereTexte(nom, texte, racine = "main") {
     const el = document.querySelector(racine);
     if (!el) return null;
     const rects = (rg) => [...rg.getClientRects()].map((q) => ({ x: q.x + scrollX, y: q.y + scrollY, w: q.width, h: q.height }));
-    if (el.tagName === "TEXTAREA") {
+    if (el.tagName === "TEXTAREA" || el.tagName === "INPUT") {
       // un textarea n'a pas de nœud texte : on mesure une copie (div) identique posée au même endroit
       const cs = getComputedStyle(el), d = document.createElement("div"), b = el.getBoundingClientRect();
       for (const k of ["fontFamily", "fontSize", "fontWeight", "letterSpacing", "lineHeight", "paddingTop", "paddingLeft", "paddingRight", "borderTopWidth", "borderLeftWidth", "borderRightWidth", "borderStyle", "boxSizing", "wordSpacing"]) d.style[k] = cs[k];
@@ -131,22 +131,26 @@ for (const m of INES.matieres) {
   await cliquer(page.getByRole("group", { name: m + " : ça se passe comment ?" }).locator("label").filter({ hasText: "aise" }));
   await photo("q2-aise-" + m, 400);
 }
-await repere("aise-maths", page.getByRole("group", { name: "Mathématiques : ça se passe comment ?" }));
-await repere("aise-svt", page.getByRole("group", { name: "SVT : ça se passe comment ?" }));
+for (const [i, m] of INES.matieres.entries()) {
+  await repere(`chip-${i}`, chip(m));
+  await repere(`aise-${i}`, page.getByRole("group", { name: m + " : ça se passe comment ?" }).locator("label").filter({ hasText: "aise" }));
+}
 await cliquer(suivant(), "Suivant");
 await photo("q3");
 await saisir(page.getByLabel("Tes loisirs, en quelques mots"), INES.loisirs);
 await photo("q3-ok", 400);
+await repereTexte("loisir-cle", "Les escape games, les jeux d'énigmes", "main input");
+await repereTexte("loisir-aide", "l'aide aux devoirs bénévole", "main input");
 await cliquer(suivant(), "Suivant");
 await photo("q4");
 for (const m of INES.motivations) { await cliquer(chip(m)); await photo("q4-" + m, 400); }
-await repere("aider", chip("Aider les autres"));
+for (const [i, m] of INES.motivations.entries()) await repere(`motiv-${i}`, chip(m));
 await cliquer(suivant(), "Suivant");
 await photo("q5");
 await cliquer(chip("En équipe")); await photo("q5-equipe", 400);
 await cliquer(chip(INES.lieu)); await photo("q5-lieu", 400);
 for (const a of INES.avec) { await cliquer(chip(a)); await photo("q5-" + a, 400); }
-await repere("q5-lieu", page.getByRole("group").filter({ hasText: "Dehors" }).first());
+for (const [k, m] of [["equipe", "En équipe"], ["lieu", INES.lieu], ...INES.avec.map((x, i) => [`avec-${i}`, x])]) await repere(`q5-${k}`, chip(m));
 await cliquer(suivant(), "Suivant");
 await photo("q6");
 await saisir(page.getByLabel("Qui ?"), INES.qui);
@@ -169,7 +173,7 @@ await repereTexte("sans-genre", "fille ou garçon");
 await cliquer(suivant(), "Voir le texte");
 await photo("apercu", 1200);
 await repere("ia-texte", page.locator("#texte-ia"));
-for (const [nom, t] of [["ia-classe", "seconde"], ["ia-maths", "Mathématiques et SVT"], ["ia-benevolat", "aide aux devoirs"], ["ia-aider", "aider les autres"], ["ia-travail", "en équipe ; dans un bureau ; avec des personnes et des données"], ["ia-inspire", "Ma prof de maths"], ["ia-fierte", "un élève de 6e a enfin compris les fractions"], ["ia-libre", "La santé m'intéresse, mais pas forcément pour devenir médecin"]])
+for (const [nom, t] of [["ia-classe", "seconde"], ["ia-maths", "Mathématiques et Numérique"], ["ia-benevolat", "aide aux devoirs"], ["ia-aider", "aider les autres"], ["ia-travail", "en équipe ; dans un bureau ; avec des personnes et des données"], ["ia-inspire", "Ma cousine, développeuse"], ["ia-fierte", "j'ai codé un petit quiz de maths"], ["ia-libre", "Le numérique me plaît : coder, comprendre l'IA, protéger les données"]])
   await repereTexte(nom, t, "#texte-ia");
 fs.writeFileSync("public/captures/apercu.txt", await page.locator("#texte-ia").inputValue());
 await cliquer(page.getByRole("button", { name: /Envoyer à l'IA/ }), "Envoyer à l'IA");
@@ -215,6 +219,7 @@ await photo("discussion-reponse", 1500);
 const fil = page.locator('ol[aria-label="Discussion avec l\'IA"] > li');
 await repere("question", fil.nth(0));
 await repere("reponse", fil.nth(1));
+for (const [i, t] of (choix.surligner ?? []).entries()) await repereTexte(`rep-${i}`, t, 'ol[aria-label="Discussion avec l\'IA"]');
 fs.writeFileSync("public/captures/discussion.txt", await page.locator('ol[aria-label="Discussion avec l\'IA"]').innerText());
 
 }
@@ -235,13 +240,14 @@ await repereTexte("fictifs", "Profils fictifs");
 try {
   await cliquer(page.getByRole("button", { name: "Aider les autres", exact: true }).or(chip("Aider les autres")), "Aider les autres");
   await photo("filtre", 800);
-  await repere("clara", page.getByRole("heading", { name: "Ingénieure biomédicale" }));
-  await cliquer(page.getByText("Ce que je fais vraiment").nth(3), "Ce que je fais vraiment");
+  await repere("camille", page.getByRole("heading", { name: "Analyste en cybersécurité" }));
+  await repereTexte("camille-citation", "Si tu aimes les énigmes et les escape games, tu as déjà le bon réflexe.");
+  await cliquer(page.getByText("Ce que je fais vraiment").nth(0), "Ce que je fais vraiment");
   await photo("detail", 800);
-  await repere("clara", page.getByRole("heading", { name: "Ingénieure biomédicale" }));
-  await repereTexte("clara-vraiment", "je choisis et je fais réparer");
-  await repereTexte("clara-parcours", "Bac général (maths, SVT)");
-  await repereTexte("clara-conseil", "On peut aider les autres sans être médecin.");
+  await repere("camille", page.getByRole("heading", { name: "Analyste en cybersécurité" }));
+  await repereTexte("camille-citation", "Si tu aimes les énigmes et les escape games");
+  await repereTexte("camille-vraiment", "Je surveille les réseaux d'un hôpital");
+  await repereTexte("camille-parcours", "BTS SIO (cybersécurité)");
 } catch (e) { console.log("  pros : interaction non capturée :", e.message.split("\n")[0]); }
 
 }

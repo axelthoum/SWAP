@@ -1,55 +1,55 @@
 --- piste 1
 1
-Prof de mathématiques
+Développement d’applications
 
-Parce que tu as dit que tu adores expliquer et que ta prof de maths t’inspire par sa patience.
+Parce que tu as dit que tu avais codé un quiz de maths pour les élèves que tu aides, créer des applications utiles pourrait te plaire.
 
 Premier pas :
-Demande à ta prof de maths ce qu’elle aime dans son métier et quelles études elle a suivies.
+Ajoute une nouvelle question ou une explication à ton quiz, puis demande à une personne de le tester.
 
 Les études possibles
 
 --- piste 2
 2
-Infirmier ou infirmière
+Analyse en cybersécurité
 
-Parce que tu as dit que la santé t’intéresse et que tu aimes aider les autres.
+Parce que tu as dit que tu aimais les énigmes et que tu voulais protéger les données, chercher des failles de sécurité pourrait t’intéresser.
 
 Premier pas :
-Regarde une fiche métier sur le site de l’Onisep et note deux questions sur le travail en équipe.
+Teste un défi d’initiation à la cybersécurité sur le site CyberEnJeux de l’ANSSI.
 
 Les études possibles
 
 --- piste 3
 3
-Analyste de données
+Analyse de données en santé
 
-Parce que tu as dit que tu es à l’aise en maths et que tu aimes travailler avec des données.
+Parce que tu as dit que tu étais à l’aise en maths et que tu voulais travailler avec des données pour aider les gens, ce métier pourrait te convenir.
 
 Premier pas :
-Choisis un petit jeu de données, par exemple des résultats sportifs, et essaie d’en faire un graphique.
+Observe un graphique de santé publique sur le site de Santé publique France et note une question qu’il te donne envie de poser.
 
 Les études possibles
 
 --- piste 4
 4
-Entraîneur ou entraîneuse sportive
+Enseignement des mathématiques
 
-Parce que tu as dit que tu aimes le handball et expliquer aux autres.
+Parce que tu as dit que tu faisais de l’aide aux devoirs bénévole et que tu aimais aider les autres, transmettre les maths pourrait te plaire.
 
 Premier pas :
-Demande à une personne qui entraîne du handball comment elle prépare une séance.
+Cette semaine, prépare une autre façon d’expliquer une notion de maths à une personne que tu aides.
 
 Les études possibles
 
 --- piste 5
 5
-Médiateur ou médiatrice scientifique
+Conception d’interfaces numériques
 
-Parce que tu as dit que tu aimes les podcasts de science et comprendre comment les choses marchent.
+Parce que tu as dit que tu voulais comprendre comment les choses marchent et que le numérique aide les gens, imaginer des applications faciles à utiliser pourrait t’intéresser.
 
 Premier pas :
-Écoute un court podcast scientifique et résume une idée avec tes propres mots à une personne de ton entourage.
+Dessine sur papier un écran pour ton quiz, puis demande à une personne ce qu’elle comprend et ce qu’elle changerait.
 
 Les études possibles
 
