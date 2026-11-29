@@ -1,6 +1,6 @@
 // Fabrique par synthèse (aucun échantillon externe) les effets sonores et la musique de fond provisoire :
-//   public/sons/whoosh.wav, clic.wav, pop.wav, frappe.wav, surligne.wav, ting.wav
-//   public/sons/musique-synthe.mp3 (100 BPM, do majeur, ~2 min 53, fondu à la fin)
+//   public/sons/whoosh.wav, clic.wav, pop.wav, frappe.wav, surligne.wav, ting.wav, impact.wav
+//   public/sons/musique-synthe.mp3 (118 BPM, do majeur, ~3 min 18, fondu à la fin)
 // Ces sons sont créés par ce script : pas de droits d'auteur tiers, pas d'attribution.
 // Pour une vraie musique : déposer public/sons/musique.mp3 (prioritaire sur musique-synthe.mp3).
 // Usage : node scripts/sons.mjs
@@ -60,7 +60,11 @@ function whoosh() {
     const pan = t; // gauche -> droite
     L[i] = v * Math.cos(pan * Math.PI / 2); R[i] = v * Math.sin(pan * Math.PI / 2);
   }
-  normaliser([L, R], 0.7); return [L, R];
+  normaliser([L, R], 0.7);
+  // petit coup grave à l'arrivée, pour que la transition « claque »
+  const i0 = Math.round(0.42 * SR); let ph = 0;
+  for (let i = 0; i + i0 < n; i++) { const t = i / SR; ph += 2 * Math.PI * (55 + 80 * Math.exp(-t / 0.03)) / SR; const v = 0.45 * Math.sin(ph) * Math.exp(-t / 0.09); L[i0 + i] += v; R[i0 + i] += v; }
+  normaliser([L, R], 0.75); return [L, R];
 }
 function clic() {
   const n = Math.round(0.09 * SR), s = new Float32Array(n), hp = biquad("hp", 1800);
@@ -108,66 +112,89 @@ function ting() {
   normaliser([L, R], 0.5); return [L, R];
 }
 
+// Impact : coup sourd grave + souffle bref (titres, révélation des pistes).
+function impact() {
+  const n = Math.round(0.9 * SR), L = new Float32Array(n), R = new Float32Array(n), lp = biquad("lp", 1800);
+  let ph = 0;
+  for (let i = 0; i < n; i++) {
+    const t = i / SR;
+    ph += 2 * Math.PI * (42 + 90 * Math.exp(-t / 0.05)) / SR;
+    const sub = Math.sin(ph) * Math.exp(-t / 0.28);
+    const souffle = lp(alea()) * Math.exp(-t / 0.06) * 0.6;
+    L[i] = sub + souffle; R[i] = sub + souffle * 0.8;
+  }
+  normaliser([L, R], 0.8); return [L, R];
+}
+
 // ---------- musique ----------
+// Pop électro entraînante : 118 BPM, do majeur (I–V–vi–IV), grosse caisse sur chaque temps,
+// basse en croches « pompée » par la grosse caisse, charleston ouvert à contretemps, claps,
+// arpèges en doubles croches, nappes, montées de bruit avant chaque section.
 function musique() {
-  const BPM = 100, temps = 60 / BPM, mesure = 4 * temps, MESURES = 72;
+  const BPM = 118, temps = 60 / BPM, mesure = 4 * temps, MESURES = 96;
   const n = Math.round((MESURES * mesure + 3) * SR);
   const L = new Float32Array(n), R = new Float32Array(n);
-  const ajoute = (i, v, pan = 0) => { if (i >= 0 && i < n) { L[i] += v * (1 - pan) ; R[i] += v * (1 + pan); } };
+  const ajoute = (i, v, pan = 0) => { if (i >= 0 && i < n) { L[i] += v * (1 - pan); R[i] += v * (1 + pan); } };
   const hz = (m) => 440 * Math.pow(2, (m - 69) / 12);
-  // do – sol – la mineur – fa (I–V–vi–IV)
   const ACCORDS = [[60, 64, 67], [55, 59, 62], [57, 60, 64], [53, 57, 60]];
-  const BASSES = [36, 43, 45, 41];
-  // sections : intro 4, couplet 12, refrain 16, pause 4, couplet 12, refrain 16, fin 8 = 72
-  const section = (m) => m < 4 ? "intro" : m < 16 ? "couplet" : m < 32 ? "refrain" : m < 36 ? "pause" : m < 48 ? "couplet" : m < 64 ? "refrain" : "fin";
+  const BASSES = [36, 31, 33, 29];
+  // intro 4, couplet 12, refrain 16, pause 4, couplet 12, refrain 16, pont 8, refrain 16, fin 8 = 96
+  const section = (m) => m < 4 ? "intro" : m < 16 ? "couplet" : m < 32 ? "refrain" : m < 36 ? "pause" : m < 48 ? "couplet" : m < 64 ? "refrain" : m < 72 ? "pont" : m < 88 ? "refrain" : "fin";
+  // enveloppe de « pompe » (side-chain) : creuse les nappes et la basse à chaque temps
+  const pompe = (t) => { const k = (t % temps) / temps; return 0.35 + 0.65 * Math.min(1, k / 0.45); };
 
-  const kick = (t0, amp) => { const i0 = Math.round(t0 * SR); let ph = 0; for (let i = 0; i < 0.35 * SR; i++) { const t = i / SR; ph += 2 * Math.PI * (48 + 110 * Math.exp(-t / 0.03)) / SR; ajoute(i0 + i, amp * Math.sin(ph) * Math.exp(-t / 0.16)); } };
-  const clap = (t0, amp) => { const i0 = Math.round(t0 * SR), bp = biquad("bp", 1500, 0.9); for (let i = 0; i < 0.25 * SR; i++) { const t = i / SR; const e = (t < 0.02 ? (Math.floor(t / 0.007) % 2 ? 0.6 : 1) : 1) * Math.exp(-t / 0.07); ajoute(i0 + i, amp * bp(alea()) * e, 0.1); } };
-  const hat = (t0, amp, pan) => { const i0 = Math.round(t0 * SR), hp = biquad("hp", 7000, 0.8); for (let i = 0; i < 0.06 * SR; i++) { const t = i / SR; ajoute(i0 + i, amp * hp(alea()) * Math.exp(-t / 0.018), pan); } };
-  const shaker = (t0, amp) => { const i0 = Math.round(t0 * SR), bp = biquad("bp", 5500, 1.5); for (let i = 0; i < 0.09 * SR; i++) { const t = i / SR; ajoute(i0 + i, amp * bp(alea()) * Math.sin(Math.PI * Math.min(1, t / 0.09)), -0.3); } };
-  const basse = (t0, d, m, amp) => { const i0 = Math.round(t0 * SR), f = hz(m), lp = biquad("lp", 420); for (let i = 0; i < d * SR; i++) { const t = i / SR; const e = Math.min(1, t / 0.005) * Math.exp(-t / 0.5) * Math.min(1, (d - t) / 0.02); const ph = 2 * Math.PI * f * t; ajoute(i0 + i, amp * lp(Math.sin(ph) + 0.35 * Math.sin(2 * ph) + 0.25 * (2 * ((f * t) % 1) - 1)) * e); } };
-  // « marimba » : partiels 1 et 4, attaque nette
-  const pluck = (t0, m, amp, pan) => { const i0 = Math.round(t0 * SR), f = hz(m); for (let i = 0; i < 0.9 * SR; i++) { const t = i / SR; const e = Math.min(1, t / 0.002); const v = Math.sin(2 * Math.PI * f * t) * Math.exp(-t / 0.28) + 0.3 * Math.sin(2 * Math.PI * f * 4 * t) * Math.exp(-t / 0.04) + 0.12 * Math.sin(2 * Math.PI * f * 2 * t) * Math.exp(-t / 0.12); ajoute(i0 + i, amp * e * v, pan); } };
-  const pad = (t0, d, notes, amp) => { const i0 = Math.round(t0 * SR), lp = biquad("lp", 1400, 0.6); for (let i = 0; i < d * SR; i++) { const t = i / SR; const e = Math.min(1, t / 0.6) * Math.min(1, (d - t) / 0.5); let v = 0; for (const m of notes) { const f = hz(m); v += (2 * ((f * t) % 1) - 1) + (2 * ((f * 1.004 * t + 0.3) % 1) - 1); } ajoute(i0 + i, amp * lp(v / notes.length) * e, 0); } };
+  const kick = (t0, amp) => { const i0 = Math.round(t0 * SR); let ph = 0; for (let i = 0; i < 0.3 * SR; i++) { const t = i / SR; ph += 2 * Math.PI * (50 + 140 * Math.exp(-t / 0.025)) / SR; ajoute(i0 + i, amp * (Math.sin(ph) * Math.exp(-t / 0.14) + (i < 60 ? 0.3 * alea() : 0))); } };
+  const clap = (t0, amp) => { const i0 = Math.round(t0 * SR), bp = biquad("bp", 1700, 0.8); for (let i = 0; i < 0.22 * SR; i++) { const t = i / SR; const e = (t < 0.025 ? (Math.floor(t / 0.008) % 2 ? 0.55 : 1) : 1) * Math.exp(-t / 0.06); ajoute(i0 + i, amp * bp(alea()) * e, 0.05); } };
+  const hat = (t0, amp, ouvert, pan) => { const i0 = Math.round(t0 * SR), hp = biquad("hp", 7500, 0.8); const d = ouvert ? 0.08 : 0.018; for (let i = 0; i < 0.25 * SR; i++) { const t = i / SR; ajoute(i0 + i, amp * hp(alea()) * Math.exp(-t / d), pan); } };
+  const basse = (t0, d, m, amp) => { const i0 = Math.round(t0 * SR), f = hz(m), lp = biquad("lp", 520, 0.9); for (let i = 0; i < d * SR; i++) { const t = i / SR, ta = t0 + t; const e = Math.min(1, t / 0.004) * Math.min(1, (d - t) / 0.015) * pompe(ta); const ph = 2 * Math.PI * f * t; ajoute(i0 + i, amp * lp(Math.sin(ph) + 0.5 * (2 * ((f * t) % 1) - 1)) * e); } };
+  const pluck = (t0, m, amp, pan) => { const i0 = Math.round(t0 * SR), f = hz(m), lp = biquad("lp", 3200); for (let i = 0; i < 0.5 * SR; i++) { const t = i / SR; const e = Math.min(1, t / 0.002) * Math.exp(-t / 0.13); const v = (2 * ((f * t) % 1) - 1) * 0.5 + Math.sin(2 * Math.PI * f * t); ajoute(i0 + i, amp * e * lp(v), pan); } };
+  const stab = (t0, notes, amp) => { const i0 = Math.round(t0 * SR), lp = biquad("lp", 2600, 0.7); for (let i = 0; i < 0.22 * SR; i++) { const t = i / SR; const e = Math.min(1, t / 0.003) * Math.exp(-t / 0.07); let v = 0; for (const m of notes) { const f = hz(m); v += (2 * ((f * t) % 1) - 1) + (2 * ((f * 1.006 * t + 0.4) % 1) - 1); } ajoute(i0 + i, amp * lp(v / notes.length) * e, 0); } };
+  const pad = (t0, d, notes, amp) => { const i0 = Math.round(t0 * SR), lp = biquad("lp", 1500, 0.6); for (let i = 0; i < d * SR; i++) { const t = i / SR; const e = Math.min(1, t / 0.3) * Math.min(1, (d - t) / 0.3) * pompe(t0 + t); let v = 0; for (const m of notes) { const f = hz(m); v += (2 * ((f * t) % 1) - 1) + (2 * ((f * 1.005 * t + 0.3) % 1) - 1); } ajoute(i0 + i, amp * lp(v / notes.length) * e, 0); } };
+  const montee = (t0, d, amp) => { const i0 = Math.round(t0 * SR); let x1 = 0, x2 = 0, y1 = 0, y2 = 0; for (let i = 0; i < d * SR; i++) { const p = i / (d * SR), f = 400 + 6000 * p * p, q = 2; const w = 2 * Math.PI * f / SR, a = Math.sin(w) / (2 * q), c = Math.cos(w); const x = alea(); const y = (a * x - a * x2 + 2 * c * y1 - (1 - a) * y2) / (1 + a); x2 = x1; x1 = x; y2 = y1; y1 = y; ajoute(i0 + i, amp * y * p * p, (p - 0.5) * 0.6); } };
+  const crash = (t0, amp) => { const i0 = Math.round(t0 * SR), hp = biquad("hp", 5000, 0.7); for (let i = 0; i < 1.6 * SR; i++) { const t = i / SR; ajoute(i0 + i, amp * hp(alea()) * Math.exp(-t / 0.5), 0); } };
 
-  const ARP = [0, 1, 2, 1, 0, 2, 1, 2]; // indices de notes de l'accord, en croches
+  const ARP = [0, 1, 2, 3, 2, 1, 0, 2];
   for (let m = 0; m < MESURES; m++) {
-    const t0 = m * mesure, sec = section(m), a = ACCORDS[m % 4], b = BASSES[m % 4];
-    const plein = sec === "refrain", rythme = sec === "couplet" || plein || sec === "fin";
-    const finale = sec === "fin" ? Math.max(0, 1 - (m - 64) / 8) : 1;
-    pad(t0, mesure + 0.05, a.map((x) => x - 12), (sec === "pause" ? 0.22 : 0.14) * finale);
-    for (let k = 0; k < 8; k++) {
-      const oct = plein && k % 4 === 3 ? 12 : 0;
-      pluck(t0 + k * temps / 2, a[ARP[k]] + 12 + oct, (k % 2 ? 0.16 : 0.22) * (sec === "intro" ? 0.8 : 1) * finale, k % 2 ? 0.35 : -0.35);
+    const t0 = m * mesure, sec = section(m), a = ACCORDS[m % 4], bas = BASSES[m % 4];
+    const plein = sec === "refrain", rythme = sec !== "intro" && sec !== "pause";
+    const finale = sec === "fin" ? Math.max(0, 1 - (m - 88) / 8) : 1;
+    const notes = [...a, a[0] + 12];
+    pad(t0, mesure + 0.05, a.map((x) => x - 12), (sec === "pause" || sec === "intro" ? 0.2 : 0.12) * finale);
+    for (let k = 0; k < 16; k++) {
+      if (!plein && k % 2) continue;
+      pluck(t0 + k * temps / 4, notes[ARP[k % 8]] + 12, (k % 4 === 0 ? 0.16 : 0.1) * finale * (sec === "intro" ? 0.8 : 1), k % 2 ? 0.4 : -0.4);
     }
     if (rythme) {
-      for (const k of [0, 2]) kick(t0 + k * temps, 0.55 * finale);
-      if (plein) kick(t0 + 2.5 * temps, 0.35);
-      for (const k of [1, 3]) if (plein || sec === "fin") clap(t0 + k * temps, 0.22 * finale);
-      for (let k = 0; k < 8; k++) hat(t0 + k * temps / 2, (k % 2 ? 0.11 : 0.05) * finale, 0.3);
-      if (plein) for (let k = 0; k < 16; k += 2) shaker(t0 + (k + 1) * temps / 4, 0.05);
-      for (const [p, d] of [[0, 0.7], [1.5, 0.45], [2, 0.7], [3.5, 0.45]]) basse(t0 + p * temps, d * temps * 1.6, b, 0.32 * finale);
+      for (let k = 0; k < 4; k++) kick(t0 + k * temps, (sec === "pont" && k % 2 ? 0 : 0.62) * finale);
+      for (const k of [1, 3]) clap(t0 + k * temps, (plein || sec === "pont" ? 0.3 : 0.18) * finale);
+      for (let k = 0; k < 4; k++) { hat(t0 + (k + 0.5) * temps, 0.14 * finale, true, 0.25); hat(t0 + k * temps + temps * 0.25, 0.05 * finale, false, -0.2); hat(t0 + k * temps + temps * 0.75, 0.05 * finale, false, -0.2); }
+      for (let k = 0; k < 8; k++) basse(t0 + k * temps / 2, temps / 2 * 0.92, bas + (k % 2 ? 12 : 0), 0.34 * finale);
+      if (plein) for (const p of [0, 1.5, 3]) stab(t0 + p * temps, a.map((x) => x + 12), 0.1);
     }
+    // montée de bruit et crash aux changements de section
+    if (section(m + 1) !== sec && m + 1 < MESURES && ["refrain", "couplet"].includes(section(m + 1))) montee(t0 + mesure * 0.5, mesure * 0.5, 0.18);
+    if (m > 0 && section(m - 1) !== sec && (plein || sec === "couplet")) crash(t0, 0.12);
   }
-  // écho stéréo (croche pointée) + petite réverbération (peignes)
+  // écho stéréo (croche pointée) + petite réverbération
   const ret = Math.round(temps * 0.75 * SR);
-  for (let i = ret; i < n; i++) { L[i] += 0.22 * R[i - ret]; R[i] += 0.22 * L[i - ret]; }
+  for (let i = ret; i < n; i++) { L[i] += 0.16 * R[i - ret]; R[i] += 0.16 * L[i - ret]; }
   for (const c of [L, R]) {
     const copie = Float32Array.from(c);
-    for (const [d, g] of [[1557, 0.5], [1617, 0.48], [1491, 0.46], [1422, 0.44]]) {
+    for (const [d, g] of [[1557, 0.45], [1617, 0.43], [1491, 0.41], [1422, 0.39]]) {
       const buf = new Float32Array(n); const dd = Math.round(d * SR / 44100) + (c === R ? 23 : 0);
       for (let i = dd; i < n; i++) buf[i] = copie[i - dd] + g * buf[i - dd];
-      for (let i = 0; i < n; i++) c[i] += 0.035 * buf[i];
+      for (let i = 0; i < n; i++) c[i] += 0.025 * buf[i];
     }
   }
-  // fondu de fin
+  // compression douce (plus de présence), fondu de fin
+  for (const c of [L, R]) for (let i = 0; i < n; i++) c[i] = Math.tanh(c[i] * 1.6) / 1.6;
   const fin = Math.round(MESURES * mesure * SR);
   for (let i = fin; i < n; i++) { const g = Math.max(0, 1 - (i - fin) / (3 * SR)); L[i] *= g; R[i] *= g; }
-  normaliser([L, R], 0.8);
+  normaliser([L, R], 0.85);
   return [L, R];
 }
 
-const effets = { whoosh, clic, pop, frappe, surligne, ting };
+const effets = { whoosh, clic, pop, frappe, surligne, ting, impact };
 for (const [nom, f] of Object.entries(effets)) { ecrireWav(`public/sons/${nom}.wav`, ...f()); console.log(`public/sons/${nom}.wav`); }
 console.log("musique… (quelques secondes)");
 ecrireWav("public/sons/musique-synthe.wav", ...musique());

@@ -1,59 +1,54 @@
-# Vidéo SWAP : le texte de la voix off (dialogue Rayan / Axel)
+# Vidéo SWAP (« Immersion ») : le texte de la voix off
 
-Deux versions de la vidéo, avec le même dialogue :
-- **B, « Démo appli détaillée »** : on reste dans l'application, avec le parcours complet d'Inès, une élève de seconde (fictive).
-- **A, « Immersion »** : la même démo, entrecoupée de 4 scènes de vie illustrées (le soir, en classe, la prof et son téléphone, la marraine en classe).
-
-Vous parlez **à tour de rôle**, en répliques courtes qui se répondent. 37 répliques en tout : 18 pour Rayan, 19 pour Axel.
-La plupart servent aux deux versions ; quelques-unes ne servent qu'à A ou qu'à B (colonne « Version »).
-Durée des répliques avec la voix provisoire : 113 s pour B, 132 s pour A. Avec vos voix, **la vidéo se recale toute seule** : chaque plan s'allonge ou se raccourcit selon votre enregistrement.
+Le parcours d'Inès, une élève de seconde **fictive** : sa démarche dans l'application en ligne, entrecoupée de 4 scènes de vie illustrées (le soir, en classe, la prof et son téléphone, la marraine en classe).
+Vous parlez **à tour de rôle**, en répliques courtes : 36 répliques, 18 pour Rayan, 18 pour Axel
+(environ 127 s de voix avec la voix provisoire). Avec vos voix, **la vidéo se recale toute seule**.
 
 ## Ce que Rayan enregistre (18 fichiers)
 
-| Fichier | Version | Moment | Texte à lire | Durée visée |
-|---|---|---|---|---|
-| `finale-02-rayan` | A et B | Titre | Voici SWAP, notre appli pour aider les filles à oser les sciences. | 4,5 s |
-| `finale-04-rayan` | A et B | L'accueil | Sur 4 IA : 40 % de métiers techniques pour Lucas, 26 % pour Léa. | 5,5 s |
-| `finale-06-rayan` | A seulement | Scène de vie : le soir | Alors, sur son téléphone, elle ouvre SWAP. | 3,0 s |
-| `finale-09-rayan` | A et B | Mon profil | Ses matières : maths et SVT, où elle est à l'aise. | 4,0 s |
-| `finale-11-rayan` | A et B | Mon profil | Ce qui la motive : aider les autres, comprendre, résoudre des problèmes. | 4,5 s |
-| `finale-13-rayan` | A et B | Mon profil | Jamais on ne lui demande son prénom, ni son genre. | 4,0 s |
-| `finale-15-rayan` | A et B | Avant l'envoi | Elle peut tout corriger, et rien n'est enregistré. | 3,0 s |
-| `finale-17-rayan` | A et B | Les 5 pistes | Et chaque piste commence par : « parce que tu as dit que… ». | 4,0 s |
-| `finale-19-rayan` | A et B | Les 5 pistes | Analyste de données : parce qu'elle est à l'aise en maths. | 4,0 s |
-| `finale-21-rayan` | A et B | La discussion | Ensuite, elle peut discuter : l'IA garde son profil en tête. | 4,0 s |
-| `finale-23-rayan` | A et B | La discussion | L'IA répond : « une piste à explorer », et détaille les chemins possibles. | 5,0 s |
-| `finale-25-rayan` | A et B | Les pros | Côté Pros : des parcours de femmes en sciences, fictifs pour l'instant. | 4,0 s |
-| `finale-27-rayan` | A seulement | Scène de vie : en classe | Le lendemain, Inès montre cette page à sa professeure. | 3,5 s |
-| `finale-29-rayan` | A et B | Les profs | Côté profs : un module de vingt minutes, ou un atelier d'une heure. | 4,5 s |
-| `finale-31-rayan` | A et B | Les profs | La prof remplit : lycée, niveau, nombre d'élèves, période souhaitée. | 4,5 s |
-| `finale-33-rayan` | A seulement | Scène de vie : la marraine | Un mois plus tard, une jeune ingénieure vient raconter son métier. | 4,0 s |
-| `finale-35-rayan` | A et B | Tes données | Ce sont des mineurs : pas de compte, et rien n'est enregistré. | 4,0 s |
-| `finale-37-rayan` | A et B | Fin | Same Words, All Possibilities. | 2,5 s |
+| Fichier | Moment | Texte à lire | Durée visée |
+|---|---|---|---|
+| `finale-02-rayan` | Titre | Voici SWAP, notre appli pour aider les filles à oser les sciences. | 4,5 s |
+| `finale-04-rayan` | L'accueil | Sur 4 IA : 40 % de métiers techniques pour Lucas, 26 % pour Léa. | 5,5 s |
+| `finale-06-rayan` | Scène de vie : le soir | Elle ouvre SWAP sur son téléphone. | 2,5 s |
+| `finale-08-rayan` | Mon profil | Ses matières : maths et SVT, où elle est à l'aise. | 4,0 s |
+| `finale-10-rayan` | Mon profil | Ce qui la motive : aider, comprendre, résoudre des problèmes. | 4,0 s |
+| `finale-12-rayan` | Mon profil | Celle qui l'inspire ? Sa prof de maths, qui ne laisse personne de côté. | 5,0 s |
+| `finale-14-rayan` | Mon profil | Ses études ? Elle ne sait pas encore. Mais la santé l'attire. | 5,0 s |
+| `finale-16-rayan` | Avant l'envoi | Avant l'envoi, elle relit ce que l'IA va lire. | 3,5 s |
+| `finale-18-rayan` | Les 5 pistes | Résultat : cinq pistes, chacune expliquée par ce qu'elle a dit. | 4,0 s |
+| `finale-20-rayan` | Les 5 pistes | Et pour chaque piste : un premier pas, et les études possibles. | 4,0 s |
+| `finale-22-rayan` | La discussion | Elle demande : « Un métier qui mélange les maths et la santé, ça existe ? » | 5,0 s |
+| `finale-24-rayan` | Le Baromètre | Le Baromètre aide les élèves à comprendre nos chiffres. | 3,5 s |
+| `finale-26-rayan` | Les pros | Côté Pros, Inès découvre des jeunes femmes qui lui ressemblent. | 4,0 s |
+| `finale-28-rayan` | Scène de vie : en classe | Le lendemain, Inès montre cette page à sa professeure. | 3,5 s |
+| `finale-30-rayan` | Les profs | Une heure en classe avec une marraine scientifique… | 3,0 s |
+| `finale-32-rayan` | Les profs | La demande se fait en quelques clics. Ici, en démonstration. | 4,5 s |
+| `finale-34-rayan` | Scène de vie : la marraine | Et Inès se dit : pourquoi pas moi ? | 2,5 s |
+| `finale-36-rayan` | Fin | Same Words, All Possibilities. | 2,5 s |
 
-## Ce qu'Axel enregistre (19 fichiers)
+## Ce qu'Axel enregistre (18 fichiers)
 
-| Fichier | Version | Moment | Texte à lire | Durée visée |
-|---|---|---|---|---|
-| `finale-01-axel` | A et B | Titre | Et si tu étais un garçon, l'IA te conseillerait-elle autre chose ? | 4,0 s |
-| `finale-03-axel` | A et B | L'accueil | Même question posée aux IA : seul le prénom change. | 3,5 s |
-| `finale-05-axel` | A seulement | Scène de vie : le soir | Un soir, Inès hésite : elle aime les sciences, mais pour quel métier ? | 4,5 s |
-| `finale-07-axel` | B seulement | Mon profil | Prenons Inès, élève de seconde. Elle ouvre Mon profil : dix questions. | 5,5 s |
-| `finale-08-axel` | A seulement | Mon profil | Mon profil : dix questions, cinq minutes, et pas de compte. | 4,0 s |
-| `finale-10-axel` | A et B | Mon profil | En dehors des cours ? Le hand, et de l'aide aux devoirs, bénévole. | 4,5 s |
-| `finale-12-axel` | A et B | Mon profil | Elle aime le travail en équipe, et sa prof de maths l'inspire. | 4,5 s |
-| `finale-14-axel` | A et B | Avant l'envoi | Avant l'envoi, Inès voit mot pour mot ce que l'IA va lire. | 4,5 s |
-| `finale-16-axel` | A et B | Les 5 pistes | Résultat : cinq pistes de métiers, rien que pour elle. | 3,5 s |
-| `finale-18-axel` | A et B | Les 5 pistes | Prof de maths : parce qu'elle a aidé un élève à comprendre les fractions. | 5,0 s |
-| `finale-20-axel` | A et B | Les 5 pistes | Et pour chaque piste, un premier pas à faire dès cette semaine. | 4,5 s |
-| `finale-22-axel` | A et B | La discussion | Inès ose demander : « Et pourquoi pas ingénieure dans le numérique ? » | 4,0 s |
-| `finale-24-axel` | A et B | Le Baromètre | Le Baromètre explique notre mesure aux élèves, IA par IA. | 4,0 s |
-| `finale-26-axel` | A et B | Les pros | Clara, ingénieure biomédicale : « On peut aider les autres sans être médecin. » | 4,5 s |
-| `finale-28-axel` | A seulement | Scène de vie : la prof et son téléphone | Et sa professeure prend son téléphone pour demander un atelier. | 4,0 s |
-| `finale-30-axel` | A et B | Les profs | L'atelier, c'est une heure avec une marraine, une jeune professionnelle. | 4,0 s |
-| `finale-32-axel` | A et B | Les profs | Un clic, et la demande est faite. Ici, en démonstration. | 4,5 s |
-| `finale-34-axel` | A seulement | Scène de vie : la marraine | Et Inès se dit : pourquoi pas moi ? | 2,5 s |
-| `finale-36-axel` | A et B | Fin | SWAP est en ligne : scannez le code, et essayez-la vous-même ! | 4,0 s |
+| Fichier | Moment | Texte à lire | Durée visée |
+|---|---|---|---|
+| `finale-01-axel` | Titre | Et si tu étais un garçon, l'IA te conseillerait-elle autre chose ? | 4,0 s |
+| `finale-03-axel` | L'accueil | Même question posée aux IA : seul le prénom change. | 3,5 s |
+| `finale-05-axel` | Scène de vie : le soir | Un soir, Inès hésite : elle aime les sciences, mais pour quel métier ? | 4,5 s |
+| `finale-07-axel` | Mon profil | Mon profil : dix questions, sans compte. | 3,0 s |
+| `finale-09-axel` | Mon profil | En dehors des cours : le hand, et l'aide aux devoirs, bénévole. | 4,0 s |
+| `finale-11-axel` | Mon profil | Elle aime l'équipe, le bureau, les personnes et les données. | 4,0 s |
+| `finale-13-axel` | Mon profil | Sa fierté : un élève de sixième qui a enfin compris les fractions. | 4,5 s |
+| `finale-15-axel` | Mon profil | Et jamais on ne lui demande son prénom, ni son genre. | 4,0 s |
+| `finale-17-axel` | Avant l'envoi | Elle peut tout corriger, et rien n'est enregistré. | 3,0 s |
+| `finale-19-axel` | Les 5 pistes | Analyste de données : parce qu'elle est à l'aise en maths. | 4,0 s |
+| `finale-21-axel` | La discussion | Puis elle discute : l'IA garde son profil en tête. | 3,5 s |
+| `finale-23-axel` | La discussion | Réponse : biostatisticienne, avec les études pour y arriver. | 4,0 s |
+| `finale-25-axel` | Le Baromètre | Il montre les écarts de conseils entre Léa et Lucas, et entre les IA. | 5,5 s |
+| `finale-27-axel` | Les pros | Clara a fait maths et SVT, comme elle : ces métiers lui sont ouverts. | 5,0 s |
+| `finale-29-axel` | Scène de vie : la prof et son téléphone | Sa professeure prend son téléphone pour demander un atelier. | 3,5 s |
+| `finale-31-axel` | Les profs | … et c'est +28 % de filles en filières scientifiques sélectives. | 4,0 s |
+| `finale-33-axel` | Scène de vie : la marraine | Un mois plus tard, une jeune ingénieure vient raconter son métier. | 4,0 s |
+| `finale-35-axel` | Fin | SWAP est en ligne : scannez le code, et essayez-la ! | 3,5 s |
 
 ## Le dialogue dans l'ordre
 
@@ -61,61 +56,57 @@ Durée des répliques avec la voix provisoire : 113 s pour B, 132 s pour A. Avec
 **Rayan** : Voici SWAP, notre appli pour aider les filles à oser les sciences.  
 **Axel** : Même question posée aux IA : seul le prénom change.  
 **Rayan** : Sur 4 IA : 40 % de métiers techniques pour Lucas, 26 % pour Léa.  
-*(A seulement)* **Axel** : Un soir, Inès hésite : elle aime les sciences, mais pour quel métier ?  
-*(A seulement)* **Rayan** : Alors, sur son téléphone, elle ouvre SWAP.  
-*(B seulement)* **Axel** : Prenons Inès, élève de seconde. Elle ouvre Mon profil : dix questions.  
-*(A seulement)* **Axel** : Mon profil : dix questions, cinq minutes, et pas de compte.  
+**Axel** : Un soir, Inès hésite : elle aime les sciences, mais pour quel métier ?  
+**Rayan** : Elle ouvre SWAP sur son téléphone.  
+**Axel** : Mon profil : dix questions, sans compte.  
 **Rayan** : Ses matières : maths et SVT, où elle est à l'aise.  
-**Axel** : En dehors des cours ? Le hand, et de l'aide aux devoirs, bénévole.  
-**Rayan** : Ce qui la motive : aider les autres, comprendre, résoudre des problèmes.  
-**Axel** : Elle aime le travail en équipe, et sa prof de maths l'inspire.  
-**Rayan** : Jamais on ne lui demande son prénom, ni son genre.  
-**Axel** : Avant l'envoi, Inès voit mot pour mot ce que l'IA va lire.  
-**Rayan** : Elle peut tout corriger, et rien n'est enregistré.  
-**Axel** : Résultat : cinq pistes de métiers, rien que pour elle.  
-**Rayan** : Et chaque piste commence par : « parce que tu as dit que… ».  
-**Axel** : Prof de maths : parce qu'elle a aidé un élève à comprendre les fractions.  
-**Rayan** : Analyste de données : parce qu'elle est à l'aise en maths.  
-**Axel** : Et pour chaque piste, un premier pas à faire dès cette semaine.  
-**Rayan** : Ensuite, elle peut discuter : l'IA garde son profil en tête.  
-**Axel** : Inès ose demander : « Et pourquoi pas ingénieure dans le numérique ? »  
-**Rayan** : L'IA répond : « une piste à explorer », et détaille les chemins possibles.  
-**Axel** : Le Baromètre explique notre mesure aux élèves, IA par IA.  
-**Rayan** : Côté Pros : des parcours de femmes en sciences, fictifs pour l'instant.  
-**Axel** : Clara, ingénieure biomédicale : « On peut aider les autres sans être médecin. »  
-*(A seulement)* **Rayan** : Le lendemain, Inès montre cette page à sa professeure.  
-*(A seulement)* **Axel** : Et sa professeure prend son téléphone pour demander un atelier.  
-**Rayan** : Côté profs : un module de vingt minutes, ou un atelier d'une heure.  
-**Axel** : L'atelier, c'est une heure avec une marraine, une jeune professionnelle.  
-**Rayan** : La prof remplit : lycée, niveau, nombre d'élèves, période souhaitée.  
-**Axel** : Un clic, et la demande est faite. Ici, en démonstration.  
-*(A seulement)* **Rayan** : Un mois plus tard, une jeune ingénieure vient raconter son métier.  
-*(A seulement)* **Axel** : Et Inès se dit : pourquoi pas moi ?  
-**Rayan** : Ce sont des mineurs : pas de compte, et rien n'est enregistré.  
-**Axel** : SWAP est en ligne : scannez le code, et essayez-la vous-même !  
+**Axel** : En dehors des cours : le hand, et l'aide aux devoirs, bénévole.  
+**Rayan** : Ce qui la motive : aider, comprendre, résoudre des problèmes.  
+**Axel** : Elle aime l'équipe, le bureau, les personnes et les données.  
+**Rayan** : Celle qui l'inspire ? Sa prof de maths, qui ne laisse personne de côté.  
+**Axel** : Sa fierté : un élève de sixième qui a enfin compris les fractions.  
+**Rayan** : Ses études ? Elle ne sait pas encore. Mais la santé l'attire.  
+**Axel** : Et jamais on ne lui demande son prénom, ni son genre.  
+**Rayan** : Avant l'envoi, elle relit ce que l'IA va lire.  
+**Axel** : Elle peut tout corriger, et rien n'est enregistré.  
+**Rayan** : Résultat : cinq pistes, chacune expliquée par ce qu'elle a dit.  
+**Axel** : Analyste de données : parce qu'elle est à l'aise en maths.  
+**Rayan** : Et pour chaque piste : un premier pas, et les études possibles.  
+**Axel** : Puis elle discute : l'IA garde son profil en tête.  
+**Rayan** : Elle demande : « Un métier qui mélange les maths et la santé, ça existe ? »  
+**Axel** : Réponse : biostatisticienne, avec les études pour y arriver.  
+**Rayan** : Le Baromètre aide les élèves à comprendre nos chiffres.  
+**Axel** : Il montre les écarts de conseils entre Léa et Lucas, et entre les IA.  
+**Rayan** : Côté Pros, Inès découvre des jeunes femmes qui lui ressemblent.  
+**Axel** : Clara a fait maths et SVT, comme elle : ces métiers lui sont ouverts.  
+**Rayan** : Le lendemain, Inès montre cette page à sa professeure.  
+**Axel** : Sa professeure prend son téléphone pour demander un atelier.  
+**Rayan** : Une heure en classe avec une marraine scientifique…  
+**Axel** : … et c'est +28 % de filles en filières scientifiques sélectives.  
+**Rayan** : La demande se fait en quelques clics. Ici, en démonstration.  
+**Axel** : Un mois plus tard, une jeune ingénieure vient raconter son métier.  
+**Rayan** : Et Inès se dit : pourquoi pas moi ?  
+**Axel** : SWAP est en ligne : scannez le code, et essayez-la !  
 **Rayan** : Same Words, All Possibilities.
 
 ## Comment enregistrer
 
-- **Un fichier par réplique**, nommé exactement comme dans les tableaux, par exemple `finale-09-rayan.m4a`. Le nom `09-rayan.m4a` marche aussi.
-  Les formats .m4a (dictaphone de l'iPhone), .mp3 et .wav conviennent tous.
-- **Où** : une pièce calme et meublée (une chambre plutôt qu'une cuisine carrelée). Téléphone à environ 20 cm de la bouche, au même endroit pour vous deux.
-- **Comment** : un peu plus lentement qu'en conversation, en souriant, sur un ton vivant : vous vous répondez. La durée visée est un repère, pas une contrainte : 1 s de plus ou de moins ne pose aucun problème.
-- Si vous butez, reprenez toute la réplique et gardez la meilleure prise. Pas de musique ni de bruit de fond. Les blancs au début et à la fin sont coupés automatiquement.
-- Vous pouvez changer quelques mots. Si une réplique devient nettement plus longue, prévenez : les animations sont calées dessus.
-- **On peut enregistrer petit à petit** : une réplique pas encore enregistrée garde la voix provisoire.
+- **Un fichier par réplique**, nommé exactement comme dans les tableaux, par exemple `finale-09-rayan.m4a` (`09-rayan.m4a` marche aussi). Formats : .m4a, .mp3, .wav.
+- Une pièce calme et meublée, le téléphone à environ 20 cm de la bouche, au même endroit pour vous deux.
+- Un peu plus lentement qu'en conversation, en souriant, sur un ton vivant : vous vous répondez. La durée visée est un repère.
+- Si vous butez, reprenez toute la réplique. Les blancs au début et à la fin sont coupés automatiquement.
+- **On peut enregistrer petit à petit** : une réplique absente garde la voix provisoire.
 
 Déposez les fichiers dans `SWAP-VIDEO/voix/`, puis, depuis `SWAP-VIDEO/projet/` :
 
 ```sh
-node scripts/importer-voix.mjs        # coupe les blancs, égalise le volume, recale les deux versions
-npx remotion render SwapDemoB out/swap-demo-B.mp4 --crf=18
+node scripts/importer-voix.mjs
 npx remotion render SwapDemoA out/swap-demo-A.mp4 --crf=18
 ```
 
-## Honnêteté : ce qui est dit et montré
+## Honnêteté
 
-- Inès est une élève **fictive** : aucune donnée réelle d'élève. Ses 5 pistes et la réponse à « Et pourquoi pas ingénieure dans le numérique ? » sont de **vraies réponses** de l'IA (ChatGPT, GPT-6.1 Terra), obtenues sur l'application en ligne le 29/11/2026.
+- Inès est **fictive**. Ses 5 pistes, les études possibles et la réponse à « Un métier qui mélange les maths et la santé, ça existe ? » sont de **vraies réponses** de l'IA (ChatGPT, GPT-6.1 Terra), obtenues sur l'application en ligne le 30/11/2026.
 - Chiffres : « sur 4 IA », 40 % de métiers techniques pour Lucas contre 26 % pour Léa (campagne du 19/11/2026).
-- Les pros sont des **profils fictifs** (signalé à l'écran). Atelier d'une heure avec « une marraine, une jeune professionnelle » ; étude Breda et al. (2023) : **+28 %**.
-- Le formulaire de demande d'atelier est une **démonstration** (il n'envoie rien) : la voix le dit.
+- Pros : **profils fictifs** (dit et affiché). Atelier d'une heure avec une marraine : **+28 %** de filles en filière scientifique sélective, de 11 % à 14 % (Breda et al., 2023).
+- Le formulaire de demande d'atelier est une **démonstration** : la voix le dit.

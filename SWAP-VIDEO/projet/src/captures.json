@@ -359,7 +359,7 @@
       "type": "clic",
       "label": "",
       "x": 320,
-      "y": 760.6875,
+      "y": 696.34375,
       "w": 640,
       "h": 54.34375
      }
@@ -384,25 +384,25 @@
     "reperes": {}
    },
    {
-    "nom": "q5-personnes",
-    "fichier": "captures/profil-17-q5-personnes.jpg",
+    "nom": "q5-des-personnes",
+    "fichier": "captures/profil-17-q5-des-personnes.jpg",
     "hauteur": 1418,
     "scrollY": 520,
     "actions": [
      {
       "type": "clic",
       "label": "",
-      "x": 320,
-      "y": 934.46875,
-      "w": 138.21875,
+      "x": 661.53125,
+      "y": 876.46875,
+      "w": 162.328125,
       "h": 48
      }
     ],
     "reperes": {}
    },
    {
-    "nom": "q5-idees",
-    "fichier": "captures/profil-18-q5-idees.jpg",
+    "nom": "q5-des-donnees",
+    "fichier": "captures/profil-18-q5-des-donnees.jpg",
     "hauteur": 1418,
     "scrollY": 520,
     "actions": [
@@ -415,7 +415,16 @@
       "h": 48
      }
     ],
-    "reperes": {}
+    "reperes": {
+     "q5-lieu": [
+      {
+       "x": 320,
+       "y": 590.5625,
+       "w": 640,
+       "h": 224.46875
+      }
+     ]
+    }
    },
    {
     "nom": "q6",
@@ -561,7 +570,7 @@
     "actions": [
      {
       "type": "saisie",
-      "texte": "J'adore expliquer et rendre service. Les sciences me plaisent, mais je ne sais pas quel métier choisir.",
+      "texte": "La santé m'intéresse, mais pas forcément pour devenir médecin. J'adore expliquer.",
       "x": 320,
       "y": 405.875,
       "w": 640,
@@ -634,6 +643,14 @@
        "h": 22
       }
      ],
+     "ia-maths": [
+      {
+       "x": 547.046875,
+       "y": 390.25,
+       "w": 168.765625,
+       "h": 22
+      }
+     ],
      "ia-benevolat": [
       {
        "x": 859.921875,
@@ -662,11 +679,59 @@
        "h": 22
       }
      ],
+     "ia-travail": [
+      {
+       "x": 532.9375,
+       "y": 528.375,
+       "w": 383.609375,
+       "h": 22
+      },
+      {
+       "x": 916.546875,
+       "y": 528.375,
+       "w": 4.765625,
+       "h": 22
+      },
+      {
+       "x": 338,
+       "y": 556,
+       "w": 95.40625,
+       "h": 22
+      }
+     ],
+     "ia-inspire": [
+      {
+       "x": 556.109375,
+       "y": 583.625,
+       "w": 131.8125,
+       "h": 22
+      }
+     ],
+     "ia-fierte": [
+      {
+       "x": 756.125,
+       "y": 638.875,
+       "w": 166.328125,
+       "h": 22
+      },
+      {
+       "x": 922.453125,
+       "y": 638.875,
+       "w": 4.765625,
+       "h": 22
+      },
+      {
+       "x": 338,
+       "y": 666.5,
+       "w": 156.21875,
+       "h": 22
+      }
+     ],
      "ia-libre": [
       {
        "x": 440.0625,
        "y": 721.75,
-       "w": 128.078125,
+       "w": 474.90625,
        "h": 22
       }
      ]
@@ -683,18 +748,9 @@
    {
     "nom": "resultats",
     "fichier": "captures/profil-31-resultats.jpg",
-    "hauteur": 3153,
+    "hauteur": 3093,
     "scrollY": 0,
-    "actions": [
-     {
-      "type": "saisie",
-      "texte": "Et pourquoi pas ingénieure dans le numérique ?",
-      "x": 320,
-      "y": 2154.90625,
-      "w": 640,
-      "h": 107.03125
-     }
-    ],
+    "actions": [],
     "reperes": {
      "piste1": [
       {
@@ -708,7 +764,7 @@
       {
        "x": 364.5,
        "y": 363.6875,
-       "w": 394.59375,
+       "w": 305.5,
        "h": 33
       }
      ],
@@ -740,7 +796,7 @@
       {
        "x": 372.03125,
        "y": 634.0625,
-       "w": 222.640625,
+       "w": 281.921875,
        "h": 33
       }
      ],
@@ -797,29 +853,29 @@
        "x": 320,
        "y": 1126.46875,
        "w": 640,
-       "h": 287.375
+       "h": 228.03125
       }
      ],
      "piste4-titre": [
       {
        "x": 372.96875,
        "y": 1148.46875,
-       "w": 565.03125,
-       "h": 66
+       "w": 448.484375,
+       "h": 33
       }
      ],
      "piste4-raison": [
       {
        "x": 342,
-       "y": 1222.46875,
+       "y": 1189.46875,
        "w": 596,
-       "h": 52.6875
+       "h": 26.34375
       }
      ],
      "piste4-pas": [
       {
        "x": 342,
-       "y": 1287.15625,
+       "y": 1227.8125,
        "w": 596,
        "h": 52.6875
       }
@@ -827,7 +883,7 @@
      "piste5": [
       {
        "x": 320,
-       "y": 1429.84375,
+       "y": 1370.5,
        "w": 640,
        "h": 254.375
       }
@@ -835,7 +891,7 @@
      "piste5-titre": [
       {
        "x": 372.15625,
-       "y": 1451.84375,
+       "y": 1392.5,
        "w": 475.875,
        "h": 33
       }
@@ -843,7 +899,7 @@
      "piste5-raison": [
       {
        "x": 342,
-       "y": 1492.84375,
+       "y": 1433.5,
        "w": 596,
        "h": 52.6875
       }
@@ -851,7 +907,7 @@
      "piste5-pas": [
       {
        "x": 342,
-       "y": 1557.53125,
+       "y": 1498.1875,
        "w": 596,
        "h": 52.6875
       }
@@ -867,16 +923,67 @@
     }
    },
    {
+    "nom": "resultats-avant-etudes",
+    "fichier": "captures/profil-32-resultats-avant-etudes.jpg",
+    "hauteur": 3093,
+    "scrollY": 603,
+    "actions": [
+     {
+      "type": "clic",
+      "label": "Les études possibles",
+      "x": 342,
+      "y": 1044.46875,
+      "w": 195.765625,
+      "h": 44
+     }
+    ],
+    "reperes": {}
+   },
+   {
+    "nom": "etudes",
+    "fichier": "captures/profil-33-etudes.jpg",
+    "hauteur": 3225,
+    "scrollY": 603,
+    "actions": [
+     {
+      "type": "saisie",
+      "texte": "Et un métier qui mélange les maths et la santé, ça existe ?",
+      "x": 320,
+      "y": 2226.9375,
+      "w": 640,
+      "h": 107.03125
+     }
+    ],
+    "reperes": {
+     "etudes-carte": [
+      {
+       "x": 320,
+       "y": 856.09375,
+       "w": 640,
+       "h": 385.75
+      }
+     ],
+     "etudes-volet": [
+      {
+       "x": 342,
+       "y": 1096.46875,
+       "w": 596,
+       "h": 123.375
+      }
+     ]
+    }
+   },
+   {
     "nom": "discussion-question",
-    "fichier": "captures/profil-32-discussion-question.jpg",
-    "hauteur": 3153,
-    "scrollY": 1409,
+    "fichier": "captures/profil-34-discussion-question.jpg",
+    "hauteur": 3225,
+    "scrollY": 1505,
     "actions": [
      {
       "type": "clic",
       "label": "Envoyer",
       "x": 822.65625,
-      "y": 2269.9375,
+      "y": 2341.96875,
       "w": 137.34375,
       "h": 48
      }
@@ -885,7 +992,7 @@
      "se-souvient": [
       {
        "x": 575.71875,
-       "y": 1926.78125,
+       "y": 1998.8125,
        "w": 216.328125,
        "h": 22
       }
@@ -894,15 +1001,15 @@
    },
    {
     "nom": "discussion-reponse",
-    "fichier": "captures/profil-33-discussion-reponse.jpg",
-    "hauteur": 3489,
-    "scrollY": 1914,
+    "fichier": "captures/profil-35-discussion-reponse.jpg",
+    "hauteur": 3535,
+    "scrollY": 1986,
     "actions": [],
     "reperes": {
      "question": [
       {
        "x": 320,
-       "y": 1975.125,
+       "y": 2047.15625,
        "w": 640,
        "h": 88.1875
       }
@@ -910,9 +1017,9 @@
      "reponse": [
       {
        "x": 320,
-       "y": 2087.3125,
+       "y": 2159.34375,
        "w": 640,
-       "h": 311.96875
+       "h": 285.625
       }
      ]
     }

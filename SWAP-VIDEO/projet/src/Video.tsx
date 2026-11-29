@@ -13,7 +13,7 @@ import { Vie } from "./Vie";
 export type Props = { version: Version; voix: boolean; musique: boolean; effets: boolean; sousTitres: boolean };
 
 export const Video: React.FC<Props> = ({ version, voix, musique, effets, sousTitres }) => {
-  const tl = TIMELINES[version];
+  const tl = TIMELINES[version] ?? TIMELINES.A;
   return (
     <AbsoluteFill style={{ background: C.papier }}>
       {tl.scenes.map((s) =>

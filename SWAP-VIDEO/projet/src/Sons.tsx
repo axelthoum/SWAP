@@ -6,8 +6,8 @@ import { Timeline } from "./timeline";
 const fichiers = (() => { try { return getStaticFiles().map((f) => f.name); } catch { return [] as string[]; } })();
 export const MUSIQUE = fichiers.includes("sons/musique.mp3") ? "sons/musique.mp3" : "sons/musique-synthe.mp3";
 
-const FORT = 0.4; // musique seule (titres, transitions)
-const BAS = 0.15; // musique sous la voix : nettement plus basse
+const FORT = 0.32; // musique seule (titres, transitions)
+const BAS = 0.11; // musique sous la voix : nettement plus basse
 
 // Volume de la musique image par image : elle baisse 8 images avant chaque réplique et remonte après.
 function volumeMusique(tl: Timeline, f: number) {

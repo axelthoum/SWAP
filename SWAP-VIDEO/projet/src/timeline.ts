@@ -13,7 +13,7 @@ export type Version = "A" | "B";
 export const AVANT = 0.3; // silence avant la première réplique d'une scène (s)
 export const ENTRE = 0.22; // respiration entre deux répliques (s)
 export const APRES = 0.45; // respiration en fin de scène (s)
-export const TENUE_FIN = 3; // l'écran de fin reste affiché (s)
+export const TENUE_FIN = 2.5; // l'écran de fin reste affiché (s)
 export const AVANCE = 6; // l'image devance la voix de quelques images
 
 export const VUE = { l: 1280, h: 760 };
@@ -29,11 +29,11 @@ const TYPE: Record<IdScene, TypeScene> = {
   accueil: "app", profil: "app", apercu: "app", pistes: "app", discussion: "app", barometre: "app", pros: "app", profs: "app", donnees: "app",
 };
 export const ORDRE: Record<Version, IdScene[]> = {
-  B: ["intro", "accueil", "profil", "apercu", "pistes", "discussion", "barometre", "pros", "profs", "donnees", "fin"],
-  A: ["intro", "accueil", "vie-soir", "profil", "apercu", "pistes", "discussion", "barometre", "pros", "vie-classe", "vie-telephone", "profs", "vie-marraine", "donnees", "fin"],
+  B: ["intro", "accueil", "profil", "apercu", "pistes", "discussion", "barometre", "pros", "profs", "fin"],
+  A: ["intro", "accueil", "vie-soir", "profil", "apercu", "pistes", "discussion", "barometre", "pros", "vie-classe", "vie-telephone", "profs", "vie-marraine", "fin"],
 };
 // Durée minimale d'une scène (s), pour laisser vivre les illustrations et les titres.
-const MINI: Partial<Record<IdScene, number>> = { intro: 7.5, "vie-soir": 6.5, "vie-classe": 4.2, "vie-telephone": 4.4, "vie-marraine": 7 };
+const MINI: Partial<Record<IdScene, number>> = { intro: 6.5, "vie-soir": 6.5, "vie-classe": 4.2, "vie-telephone": 4.4, "vie-marraine": 7 };
 
 type Ligne = { id: string; qui: string; scene: IdScene; versions: string; texte: string };
 export type Replique = { id: string; qui: string; texte: string; debut: number; duree: number; fichier: string };
@@ -69,7 +69,7 @@ export type Etape = {
   attente?: boolean;
   surl?: (string | Surl)[];
   badge?: string; // pastille en bas à droite (ex. « accéléré »)
-  son?: "ting";
+  son?: "ting" | "impact";
   seulement?: Version; // étape propre à une version (ex. clic de navigation remplacé par une scène de vie)
 };
 const b = (x: number, y: number, w: number, h: number): Boite => ({ x, y, w, h });
@@ -92,136 +92,143 @@ const PARCOURS: Partial<Record<IdScene, Etape[][]>> = {
     ],
   ],
   profil: [
-    [ // « Prenons Inès… Elle ouvre Mon profil : dix questions. »
-      { img: "profil:intro", d: 34, y: { de: 110 }, url: "/mon-profil", flex: 1 },
-      { img: "profil:intro", d: 25, act: 0 },
-      { img: "profil:q1", d: 25, act: 0 },
+    [ // « Prenons Inès, en seconde. Elle remplit Mon profil : dix questions. »
+      { img: "profil:intro", d: 30, y: { de: 110 }, url: "/mon-profil", flex: 1 },
+      { img: "profil:intro", d: 22, act: 0 },
+      { img: "profil:q1", d: 24, act: 0 },
+      { img: "profil:q1-ok", d: 36, surl: [cadre(b(645, 328, 315, 54))], flex: 1 },
       { img: "profil:q1-ok", d: 22, act: 0 },
     ],
-    [ // « Ses matières : maths et SVT. Et elle précise qu'elle y est à l'aise. »
-      { img: "profil:q2", d: 22, act: 0, y: { de: 0 } },
-      { img: "profil:q2-mathematiques", d: 20, act: 0 },
-      { img: "profil:q2-svt", d: 22, act: 0, y: "auto" },
-      { img: "profil:q2-aise-mathematiques", d: 21, act: 0 },
-      { img: "profil:q2-aise-svt", d: 64, y: 300, surl: [cadre(b(320, 655, 208, 48)), cadre(b(320, 767, 208, 48))], flex: 1 },
-      { img: "profil:q2-aise-svt", d: 20, act: 0, y: "auto" },
+    [ // « Ses matières : maths et SVT, où elle est à l'aise. »
+      { img: "profil:q2", d: 24, act: 0, y: { de: 0 } },
+      { img: "profil:q2-mathematiques", d: 24, act: 0 },
+      { img: "profil:q2-svt", d: 24, act: 0, y: 300 },
+      { img: "profil:q2-aise-mathematiques", d: 24, act: 0 },
+      { img: "profil:q2-aise-svt", d: 60, surl: [cadre(b(320, 354, 183, 48)), cadre(b(852, 354, 92, 48)), cadre(b(320, 655, 208, 48)), cadre(b(320, 767, 208, 48))], flex: 1 },
+      { img: "profil:q2-aise-svt", d: 22, act: 0, y: "auto" },
     ],
-    [ // « En dehors des cours ? Le hand, et de l'aide aux devoirs, bénévole. »
-      { img: "profil:q3", d: 42, act: 0, y: { de: 0 } },
+    [ // « En dehors des cours : le hand, et l'aide aux devoirs, bénévole. »
+      { img: "profil:q3", d: 56, act: 0, y: { de: 0 } },
       { img: "profil:q3-ok", d: 56, surl: [jaune(b(640, 389, 198, 28))], flex: 1 },
-      { img: "profil:q3-ok", d: 20, act: 0 },
+      { img: "profil:q3-ok", d: 22, act: 0 },
     ],
-    [ // « Ce qui la motive : aider les autres, comprendre, résoudre des problèmes. »
-      { img: "profil:q4", d: 22, act: 0, y: { de: 0 } },
-      { img: "profil:q4-aider-les-autres", d: 21, act: 0 },
-      { img: "profil:q4-comprendre-comment-les-choses-marchent", d: 21, act: 0 },
-      { img: "profil:q4-resoudre-des-problemes", d: 50, surl: [cadre(b(320, 378, 186, 48))], flex: 1 },
-      { img: "profil:q4-resoudre-des-problemes", d: 20, act: 0 },
+    [ // « Ce qui la motive : aider, comprendre, résoudre des problèmes. »
+      { img: "profil:q4", d: 24, act: 0, y: { de: 0 } },
+      { img: "profil:q4-aider-les-autres", d: 24, act: 0 },
+      { img: "profil:q4-comprendre-comment-les-choses-marchent", d: 24, act: 0 },
+      { img: "profil:q4-resoudre-des-problemes", d: 56, surl: [cadre(b(320, 378, 186, 48)), cadre(b(320, 320, 406, 48)), cadre(b(320, 436, 257, 48))], flex: 1 },
+      { img: "profil:q4-resoudre-des-problemes", d: 22, act: 0 },
     ],
-    [ // « Elle aime travailler en équipe. Et celle qui l'inspire, c'est sa prof de maths. »
-      { img: "profil:q5", d: 22, act: 0, y: { de: 0 } },
-      { img: "profil:q5-equipe", d: 20, act: 0 },
-      { img: "profil:q5-idees", d: 20, act: 0, y: "auto" },
-      { img: "profil:q6", d: 36, act: 0, y: { de: 0 } },
-      { img: "profil:q6-qui", d: 48, act: 0 },
-      { img: "profil:q6-pourquoi", d: 40, flex: 1 },
-      { img: "profil:q6-pourquoi", d: 20, act: 0 },
+    [ // « Elle aime l'équipe, le bureau, les personnes et les données. »
+      { img: "profil:q5", d: 24, act: 0, y: { de: 0 } },
+      { img: "profil:q5-equipe", d: 24, act: 0 },
+      { img: "profil:q5-lieu", d: 24, act: 0, y: 300 },
+      { img: "profil:q5-des-personnes", d: 24, act: 0 },
+      { img: "profil:q5-des-donnees", d: 66, surl: [cadre(b(320, 380, 640, 54)), cadre(b(320, 696, 640, 54)), cadre(b(320, 876, 177, 48)), cadre(b(662, 876, 162, 48))], flex: 1 },
+      { img: "profil:q5-des-donnees", d: 22, act: 0, y: "auto" },
     ],
-    [ // « Et à aucun moment, on ne lui demande son prénom ni son genre. »
-      // (questions 7 à 9 passées en accéléré : leurs réponses se relisent dans « ce que l'IA va lire »)
-      { img: "profil:q9-ok", d: 70, y: { de: 0 }, surl: [{ boites: [b(636, 593, 236, 25), b(357, 620, 82, 25)], style: "jaune", a: 4 }], flex: 2 },
-      { img: "profil:q9-ok", d: 20, act: 0 },
+    [ // « Celle qui l'inspire ? Sa prof de maths, qui ne laisse personne de côté. »
+      { img: "profil:q6", d: 40, act: 0, y: { de: 0 } },
+      { img: "profil:q6-qui", d: 56, act: 0 },
+      { img: "profil:q6-pourquoi", d: 50, surl: [cadre(b(320, 358, 640, 54)), cadre(b(320, 494, 640, 81))], flex: 1 },
+      { img: "profil:q6-pourquoi", d: 22, act: 0 },
+    ],
+    [ // « Sa fierté : un élève de sixième qui a enfin compris les fractions. »
+      { img: "profil:q7", d: 56, act: 0, y: { de: 0 } },
+      { img: "profil:q7-ok", d: 50, surl: [cadre(b(320, 410, 640, 107))], flex: 1 },
+      { img: "profil:q7-ok", d: 22, act: 0 },
+    ],
+    [ // « Ses études ? Elle ne sait pas encore. Mais la santé l'attire. »
+      { img: "profil:q8", d: 24, act: 0, y: { de: 0 } },
+      { img: "profil:q8-duree", d: 24, act: 0 },
+      { img: "profil:q8-lieu", d: 50, surl: [cadre(b(320, 456, 640, 54)), cadre(b(320, 709, 640, 54))] },
+      { img: "profil:q8-lieu", d: 22, act: 0 },
+      { img: "profil:q9", d: 56, act: 0, y: { de: 0 } },
+      { img: "profil:q9-ok", d: 50, surl: [cadre(b(320, 406, 640, 133))], flex: 1 },
+    ],
+    [ // « Et jamais on ne lui demande son prénom, ni son genre. »
+      { img: "profil:q9-ok", d: 60, surl: [{ boites: [b(636, 593, 236, 25), b(357, 620, 82, 25)], style: "jaune", a: 4 }], flex: 1 },
+      { img: "profil:q9-ok", d: 22, act: 0 },
     ],
   ],
   apercu: [
-    [ // « Avant l'envoi, Inès voit mot pour mot ce que l'IA va lire. »
-      { img: "profil:apercu", d: 66, y: { de: 90 }, flex: 1 },
-      { img: "profil:apercu", d: 115, y: 180, pousse: true, surl: ["ia-classe", "ia-benevolat", "ia-aider", jaune(b(758, 639, 168, 25), b(336, 666, 164, 25))], flex: 2 },
+    [ // « Avant l'envoi, elle relit mot pour mot ce que l'IA va lire. »
+      { img: "profil:apercu", d: 50, y: { de: 90 }, flex: 1 },
+      { img: "profil:apercu", d: 130, y: 180, pousse: true, surl: ["ia-classe", "ia-maths", "ia-benevolat", "ia-aider", "ia-travail", "ia-inspire", "ia-fierte", "ia-libre"].map((r, i) => ({ r, a: 6 + i * 13 })), flex: 2 },
     ],
-    [ // « Elle peut tout corriger. Rien n'est caché, et rien n'est enregistré. »
+    [ // « Elle peut tout corriger, et rien n'est enregistré. »
       { img: "profil:apercu", d: 40, y: 80, surl: [jaune(b(318, 272, 246, 24))], flex: 1 },
-      { img: "profil:apercu", d: 31, act: 0, y: "auto" },
-      { img: "profil:attente", d: 44, y: { de: 0 }, attente: true, badge: "▶▶ accéléré · vraie réponse de l'IA en 19 s", flex: 1 },
+      { img: "profil:apercu", d: 26, act: 0, y: "auto" },
+      { img: "profil:attente", d: 44, y: { de: 0 }, attente: true, badge: "▶▶ accéléré · vraie réponse de l'IA en 13 s", flex: 1 },
     ],
   ],
   pistes: [
-    [ // « Quelques secondes plus tard : cinq pistes de métiers, rien que pour elle. »
-      { img: "profil:resultats", d: 30, y: { de: 0 } },
-      { img: "profil:resultats", d: 90, y: 120, yFin: 900, surl: [cadre(b(363, 362, 400, 37)), cadre(b(370, 632, 228, 37)), cadre(b(370, 876, 276, 37)), cadre(b(371, 1146, 570, 70)), cadre(b(370, 1450, 480, 37))], flex: 1 },
-    ],
-    [ // « Et chaque piste commence par : « parce que tu as dit que… ». »
-      { img: "profil:resultats", d: 50, y: 200, pousse: true, surl: [cadre(b(338, 402, 194, 28))], flex: 1 },
-    ],
-    [ // « Prof de maths : parce qu'elle a aidé un élève à comprendre les fractions. »
-      { img: "profil:resultats", d: 135, y: 200, surl: [jaune(b(364, 364, 398, 33)), jaune(b(735, 404, 205, 25), b(340, 430, 178, 25))], flex: 1 },
+    [ // « Résultat : cinq pistes, chacune expliquée par ce qu'elle a dit. »
+      { img: "profil:resultats", d: 26, y: { de: 0 }, son: "impact" },
+      { img: "profil:resultats", d: 90, y: 120, yFin: 520, surl: [...["piste1-titre", "piste2-titre", "piste3-titre"].map((r, i) => ({ r, style: "cadre" as const, a: 6 + i * 14 })), { boites: [b(338, 402, 194, 28), b(338, 672, 194, 28), b(338, 916, 194, 28)], style: "jaune" as const, a: 50 }], flex: 1 },
     ],
     [ // « Analyste de données : parce qu'elle est à l'aise en maths. »
-      { img: "profil:resultats", d: 112, y: 620, surl: [jaune(b(371, 878, 274, 33)), jaune(b(532, 918, 250, 25))], flex: 1 },
+      { img: "profil:resultats", d: 70, y: 420, pousse: true, surl: [jaune(b(370, 876, 274, 37)), jaune(b(533, 920, 400, 25), b(340, 946, 103, 25))], flex: 1 },
     ],
-    [ // « Et pour chaque piste, un premier pas à faire dès cette semaine. »
-      { img: "profil:resultats", d: 50, y: 680, surl: [cadre(b(338, 980, 604, 60))], flex: 1 },
+    [ // « Et pour chaque piste : un premier pas, et les études possibles. »
+      { img: "profil:resultats", d: 34, y: 603, surl: [cadre(b(338, 980, 604, 60))] },
+      { img: "profil:resultats-avant-etudes", d: 24, act: 0 },
+      { img: "profil:etudes", d: 60, surl: ["etudes-volet"], flex: 1 },
     ],
   ],
   discussion: [
-    [ // « Ensuite, elle peut discuter : l'IA garde son profil en tête. »
-      { img: "profil:resultats", d: 30, y: 1700 },
-      { img: "profil:resultats", d: 40, surl: [jaune(b(574, 1925, 220, 25))], flex: 1 },
+    [ // « Puis elle discute : l'IA garde son profil en tête. »
+      { img: "profil:etudes", d: 30, y: 1780 },
+      { img: "profil:etudes", d: 40, surl: [jaune(b(574, 1997, 220, 25))], flex: 1 },
     ],
-    [ // « Inès ose demander : « Et pourquoi pas ingénieure dans le numérique ? » »
-      { img: "profil:resultats", d: 40, act: 0, y: "auto", flex: 1 },
-      { img: "profil:discussion-question", d: 16, act: 0 },
+    [ // « Elle demande : « Un métier qui mélange les maths et la santé, ça existe ? » »
+      { img: "profil:etudes", d: 50, act: 0, y: "auto", flex: 1 },
+      { img: "profil:discussion-question", d: 26, act: 0 },
     ],
-    [ // « L'IA répond : « une piste à explorer », et détaille les chemins possibles. »
-      { img: "profil:discussion-reponse", d: 30, y: 1880, badge: "▶▶ accéléré · vraie réponse de l'IA" },
-      { img: "profil:discussion-reponse", d: 70, pousse: true, surl: [jaune(b(338, 2112, 462, 26)), jaune(b(338, 2190, 520, 26), b(338, 2244, 470, 26))], flex: 1 },
+    [ // « Réponse : biostatisticienne, avec les études pour y arriver. »
+      { img: "profil:discussion-reponse", d: 30, y: 1960, badge: "▶▶ accéléré · vraie réponse de l'IA", son: "ting" },
+      { img: "profil:discussion-reponse", d: 80, pousse: true, surl: [jaune(b(338, 2183, 588, 25)), jaune(b(338, 2262, 585, 25), b(338, 2314, 598, 25))], flex: 1 },
     ],
   ],
   barometre: [
-    [ // « Le Baromètre explique notre mesure aux élèves, IA par IA. »
-      { img: "profil:discussion-reponse", d: 20, y: 0, act: lien("Baromètre") },
-      { img: "barometre:page", d: 46, y: { de: 0 }, url: "/barometre", surl: [jaune(b(514, 538, 36, 25))], flex: 1 },
-      { img: "barometre:page", d: 40, y: 1150, flex: 1 },
+    [ // « Le Baromètre aide les élèves à comprendre nos chiffres. »
+      { img: "profil:discussion-reponse", d: 24, y: 0, act: lien("Baromètre") },
+      { img: "barometre:page", d: 50, y: { de: 0 }, url: "/barometre", surl: [cadre(b(66, 585, 600, 135)), jaune(b(514, 538, 36, 25))], flex: 1 },
+    ],
+    [ // « Il montre les écarts de conseils entre Léa et Lucas, et entre les IA. »
+      { img: "barometre:page", d: 30, y: 1150 },
+      { img: "barometre:page", d: 50, surl: [cadre(b(66, 1325, 850, 480))], flex: 1 },
     ],
   ],
   pros: [
-    [ // « Côté Pros : des parcours de jeunes femmes en sciences. Profils fictifs, pour l'instant. »
-      { img: "barometre:page", d: 20, y: 0, act: lien("Pros") },
-      { img: "pros:page", d: 60, y: { de: 0 }, url: "/pros", surl: [cadre(b(70, 150, 584, 45))], flex: 1 },
-      { img: "pros:page", d: 22, act: 0, y: "auto" },
+    [ // « Côté Pros, Inès découvre des jeunes femmes qui lui ressemblent. »
+      { img: "barometre:page", d: 22, y: 0, act: lien("Pros") },
+      { img: "pros:page", d: 44, y: { de: 0 }, url: "/pros", surl: [cadre(b(70, 150, 584, 45))], flex: 1 },
+      { img: "pros:page", d: 24, act: 0, y: "auto" },
     ],
-    [ // « Clara, ingénieure biomédicale : « On peut aider les autres sans être médecin. » »
-      { img: "pros:filtre", d: 50, y: 860, surl: [jaune(b(674, 1219, 446, 27), b(674, 1246, 344, 27))], flex: 1 },
-      { img: "pros:filtre", d: 20, act: 0 },
-      { img: "pros:detail", d: 50, surl: ["clara-parcours"], flex: 1 },
+    [ // « Clara a fait maths et SVT, comme elle : ces métiers lui sont ouverts. »
+      { img: "pros:filtre", d: 34, y: 860, surl: [jaune(b(674, 1219, 446, 27), b(674, 1246, 344, 27))] },
+      { img: "pros:filtre", d: 24, act: 0 },
+      { img: "pros:detail", d: 60, surl: ["clara-parcours", "clara"], flex: 1 },
     ],
   ],
   profs: [
-    [ // « Côté profs : un module de vingt minutes, ou un atelier d'une heure. »
-      { img: "pros:detail", d: 20, y: 0, act: lien("Profs"), seulement: "B" },
-      { img: "profs:page", d: 30, y: { de: 0 }, url: "/profs", flex: 1 },
-      { img: "profs:page", d: 40, y: 380, surl: [cadre(b(70, 596, 500, 60)), cadre(b(656, 596, 360, 60))], flex: 1 },
+    [ // « Une heure en classe avec une marraine scientifique… »
+      { img: "profs:page", d: 26, y: { de: 0 }, url: "/profs" },
+      { img: "profs:page", d: 50, y: 380, surl: [cadre(b(656, 596, 360, 60)), jaune(b(658, 572, 205, 20))], flex: 1 },
     ],
-    [ // « L'atelier, c'est une heure avec une marraine, une jeune professionnelle. »
-      { img: "profs:page", d: 50, surl: [jaune(b(658, 572, 205, 20)), jaune(b(745, 689, 143, 25))], flex: 1 },
-      { img: "profs:page", d: 18, act: 0, y: "auto" },
+    [ // « … et c'est +28 % de filles en filières scientifiques sélectives. »
+      { img: "profs:page", d: 70, pousse: true, surl: [jaune(b(745, 689, 143, 25)), cadre(b(656, 714, 580, 46))], flex: 1 },
+      { img: "profs:page", d: 22, act: 0, y: "auto" },
     ],
-    [ // « La prof remplit : lycée, niveau, nombre d'élèves, période souhaitée. »
-      { img: "profs:deroule", d: 28, act: 0, y: "auto" },
-      { img: "profs:form-etab", d: 22, act: 0 },
-      { img: "profs:form-ville", d: 16, act: 0 },
-      { img: "profs:form-niveau", d: 20, act: 0, y: "auto" },
-      { img: "profs:form-eleves", d: 28, act: 0 },
-      { img: "profs:form-periode", d: 10, flex: 1 },
-    ],
-    [ // « Un clic, et la demande d'atelier est faite. Ici, en démonstration. »
-      { img: "profs:form-periode", d: 20, act: 0, y: "auto" },
-      { img: "profs:envoye", d: 60, y: 1250, surl: [cadre(b(70, 1625, 836, 189))], son: "ting", flex: 1 },
-    ],
-  ],
-  donnees: [
-    [ // « Pas de compte, pas de cookies, rien n'est enregistré : ce sont des mineurs. »
-      { img: "profs:envoye", d: 20, y: 0, act: lien("tes données"), seulement: "B" },
-      { img: "donnees:page", d: 70, y: { de: 100 }, url: "/tes-donnees", flex: 1 },
+    [ // « La demande se fait en quelques clics. Ici, en démonstration. »
+      { img: "profs:deroule", d: 30, act: 0, y: "auto" },
+      { img: "profs:form-etab", d: 24, act: 0 },
+      { img: "profs:form-ville", d: 22, act: 0 },
+      { img: "profs:form-niveau", d: 24, act: 0, y: "auto" },
+      { img: "profs:form-eleves", d: 30, act: 0 },
+      { img: "profs:form-periode", d: 22, act: 0, y: "auto" },
+      { img: "profs:envoye", d: 55, y: 1250, surl: [cadre(b(70, 1625, 836, 189))], son: "ting", flex: 1 },
     ],
   ],
 };
@@ -276,7 +283,7 @@ export type Scene = {
   id: IdScene; type: TypeScene; debut: number; duree: number; repliques: Replique[];
   appDebut: number; // début dans le temps « application » (scènes app)
 };
-export type Son = { f: number; son: "whoosh" | "clic" | "pop" | "frappe" | "surligne" | "ting"; v: number };
+export type Son = { f: number; son: "whoosh" | "clic" | "pop" | "frappe" | "surligne" | "ting" | "impact"; v: number };
 export type Timeline = {
   version: Version; scenes: Scene[]; repliques: Replique[]; etapes: EtapeResolue[]; duree: number; sons: Son[];
   appDuree: number;
@@ -406,20 +413,20 @@ function construire(version: Version): Timeline {
   scenes.forEach((s, i) => {
     if (i === 0) return;
     const precT = scenes[i - 1].type;
-    if (s.type === "vie" || precT === "vie" || s.type === "fin" || precT === "titre") sons.push({ f: s.debut - 4, son: "whoosh", v: 0.32 });
-    else if (s.type === "app") sons.push({ f: s.debut - 2, son: "whoosh", v: 0.16 });
+    if (s.type === "vie" || precT === "vie" || s.type === "fin" || precT === "titre") sons.push({ f: s.debut - 6, son: "whoosh", v: 0.5 });
+    else if (s.type === "app") sons.push({ f: s.debut - 4, son: "whoosh", v: 0.32 });
   });
   for (const e of etapes) {
     const f0 = versVideo(e.debut);
     if (f0 < 0) continue;
-    if (e.action?.type === "clic") sons.push({ f: f0 + e.tClic, son: "clic", v: 0.5 });
+    if (e.action?.type === "clic") sons.push({ f: f0 + e.tClic, son: "clic", v: 0.6 });
     if (e.action?.type === "saisie") for (let k = 0; k < e.tFrappe; k += 3) sons.push({ f: f0 + e.tClic + 2 + k, son: "frappe", v: 0.18 + 0.08 * ((k * 7) % 3) / 2 });
-    for (const s of e.surlignages) if (!s.deja) sons.push({ f: f0 + s.a, son: s.style === "jaune" ? "surligne" : "pop", v: s.style === "jaune" ? 0.3 : 0.22 });
-    if (e.son === "ting") sons.push({ f: f0 + 4, son: "ting", v: 0.35 });
+    for (const s of e.surlignages) if (!s.deja) sons.push({ f: f0 + s.a, son: s.style === "jaune" ? "surligne" : "pop", v: s.style === "jaune" ? 0.38 : 0.34 });
+    if (e.son) sons.push({ f: f0 + 2, son: e.son, v: e.son === "impact" ? 0.55 : 0.4 });
   }
   const repliques = scenes.flatMap((s) => s.repliques);
   return { version, scenes, repliques, etapes, duree: t, sons, appDuree: tApp };
 }
 
-export const TIMELINES: Record<Version, Timeline> = { A: construire("A"), B: construire("B") };
+export const TIMELINES: Partial<Record<Version, Timeline>> & { A: Timeline } = { A: construire("A") };
 export const sceneDe = (tl: Timeline, id: IdScene) => tl.scenes.find((s) => s.id === id);

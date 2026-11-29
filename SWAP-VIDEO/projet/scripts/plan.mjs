@@ -7,7 +7,7 @@ fs.mkdirSync("out", { recursive: true });
 await build({ entryPoints: ["src/timeline.ts"], bundle: true, platform: "node", format: "esm", outfile: out, logLevel: "error" });
 const { TIMELINES } = await import(`../${out}?${Date.now()}`);
 const t = (f) => { const x = f / 30; return `${Math.floor(x / 60)}:${(x % 60).toFixed(1).padStart(4, "0")}`; };
-for (const v of process.argv[2] ? [process.argv[2]] : ["B", "A"]) {
+for (const v of process.argv[2] ? [process.argv[2]] : ["A"]) {
   const tl = TIMELINES[v];
   console.log(`\n=== Version ${v} : ${t(tl.duree)} (${tl.duree} images) ===`);
   for (const s of tl.scenes) {

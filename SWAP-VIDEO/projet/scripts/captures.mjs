@@ -19,9 +19,14 @@ const INES = {
   qui: "Ma prof de maths",
   pourquoi: "Elle explique avec patience et ne laisse personne de côté.",
   reussite: "À l'aide aux devoirs, un élève de 6e a enfin compris les fractions.",
-  libre: "J'adore expliquer et rendre service. Les sciences me plaisent, mais je ne sais pas quel métier choisir.",
-  question: "Et pourquoi pas ingénieure dans le numérique ?",
+  lieu: "Dans un bureau",
+  avec: ["Des personnes", "Des données"],
+  libre: "La santé m'intéresse, mais pas forcément pour devenir médecin. J'adore expliquer.",
 };
+// La question de suivi est choisie APRÈS avoir lu les 5 pistes (pour qu'elle découle du profil) :
+// le script écrit les pistes dans public/captures/pistes.txt, puis attend public/captures/choix.json
+// { "carte": <n° de la piste dont on ouvre « Les études possibles », 1 à 5>, "question": "…" } (10 min au plus).
+const CHOIX = "public/captures/choix.json";
 
 const SEULES = process.argv.slice(2);
 const ancien = fs.existsSync("src/captures.json") ? JSON.parse(fs.readFileSync("src/captures.json", "utf8")).scenes : {};
@@ -139,9 +144,9 @@ await repere("aider", chip("Aider les autres"));
 await cliquer(suivant(), "Suivant");
 await photo("q5");
 await cliquer(chip("En équipe")); await photo("q5-equipe", 400);
-await cliquer(page.locator("label", { has: page.locator('input[name="lieu"]') }).filter({ hasText: "Les deux" })); await photo("q5-lieu", 400);
-await cliquer(chip("Des personnes")); await photo("q5-personnes", 400);
-await cliquer(chip("Des idées")); await photo("q5-idees", 400);
+await cliquer(chip(INES.lieu)); await photo("q5-lieu", 400);
+for (const a of INES.avec) { await cliquer(chip(a)); await photo("q5-" + a, 400); }
+await repere("q5-lieu", page.getByRole("group").filter({ hasText: "Dehors" }).first());
 await cliquer(suivant(), "Suivant");
 await photo("q6");
 await saisir(page.getByLabel("Qui ?"), INES.qui);
@@ -164,7 +169,7 @@ await repereTexte("sans-genre", "fille ou garçon");
 await cliquer(suivant(), "Voir le texte");
 await photo("apercu", 1200);
 await repere("ia-texte", page.locator("#texte-ia"));
-for (const [nom, t] of [["ia-classe", "seconde"], ["ia-maths", "Mathématiques et SVT"], ["ia-benevolat", "aide aux devoirs"], ["ia-aider", "aider les autres"], ["ia-libre", "J'adore expliquer"]])
+for (const [nom, t] of [["ia-classe", "seconde"], ["ia-maths", "Mathématiques et SVT"], ["ia-benevolat", "aide aux devoirs"], ["ia-aider", "aider les autres"], ["ia-travail", "en équipe ; dans un bureau ; avec des personnes et des données"], ["ia-inspire", "Ma prof de maths"], ["ia-fierte", "un élève de 6e a enfin compris les fractions"], ["ia-libre", "La santé m'intéresse, mais pas forcément pour devenir médecin"]])
   await repereTexte(nom, t, "#texte-ia");
 fs.writeFileSync("public/captures/apercu.txt", await page.locator("#texte-ia").inputValue());
 await cliquer(page.getByRole("button", { name: /Envoyer à l'IA/ }), "Envoyer à l'IA");
@@ -183,9 +188,24 @@ for (let i = 0; i < 5; i++) {
 }
 await repereTexte("modele", "Réponse de");
 fs.writeFileSync("public/captures/resultats.txt", await page.evaluate(() => document.querySelector("main").innerText));
+fs.writeFileSync("public/captures/pistes.txt", (await cartes.allInnerTexts()).map((t, i) => `--- piste ${i + 1}\n${t}`).join("\n\n"));
+if (fs.existsSync(CHOIX)) fs.unlinkSync(CHOIX);
+console.log("  pistes écrites dans public/captures/pistes.txt ; en attente de " + CHOIX);
+const t1 = Date.now();
+while (!fs.existsSync(CHOIX) && Date.now() - t1 < 600_000) await pause(2000);
+const choix = JSON.parse(fs.readFileSync(CHOIX, "utf8"));
+
+// Les études possibles de la piste choisie
+const carte = cartes.nth(choix.carte - 1);
+await carte.scrollIntoViewIfNeeded();
+await photo("resultats-avant-etudes", 600);
+await cliquer(carte.getByText("Les études possibles"), "Les études possibles");
+await photo("etudes", 800);
+await repere("etudes-carte", carte);
+await repere("etudes-volet", carte.locator("dl"));
 
 // Continuer la discussion
-await saisir(page.locator("main textarea").last(), INES.question);
+await saisir(page.locator("main textarea").last(), choix.question);
 await photo("discussion-question", 500);
 await repereTexte("se-souvient", "L'IA se souvient de ton profil.");
 await cliquer(page.locator("main button").filter({ hasText: /Envoyer/ }).last(), "Envoyer");

@@ -1,12 +1,12 @@
 import React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
-import { C, POLICE_MONO, POLICE_TEXTE, SOUS_TITRES } from "./theme";
+import { POLICE_TEXTE, SOUS_TITRES } from "./theme";
 import { Timeline } from "./timeline";
 
 export const insecables = (t: string) => t.replace(/ ([?!:;»%])/g, "\u00a0$1").replace(/« /g, "«\u00a0");
 
 
-// Sous-titres incrustés : la réplique en cours, avec le prénom de qui parle (Rayan / Axel).
+// Sous-titres incrustés : la réplique en cours.
 // Le bandeau reste en place entre deux répliques rapprochées : seul le texte change.
 export const SousTitres: React.FC<{ tl: Timeline }> = ({ tl }) => {
   const f = useCurrentFrame();
@@ -30,12 +30,9 @@ export const SousTitres: React.FC<{ tl: Timeline }> = ({ tl }) => {
         <div
           style={{
             maxWidth: SOUS_TITRES.largeur, background: "rgba(20,20,20,0.94)", borderRadius: 14, padding: "14px 30px 16px",
-            display: "flex", alignItems: "baseline", gap: 20, boxShadow: "0 6px 18px rgba(0,0,0,0.18)",
+            textAlign: "center", boxShadow: "0 6px 18px rgba(0,0,0,0.18)",
           }}
         >
-          <span style={{ fontFamily: POLICE_MONO, fontSize: 24, fontWeight: 700, color: C.jaune, letterSpacing: "0.12em", textTransform: "uppercase", flexShrink: 0, opacity: oTexte }}>
-            {r.qui}
-          </span>
           <span style={{ fontFamily: POLICE_TEXTE, fontWeight: 700, fontSize: 40, lineHeight: 1.28, color: "#FFFDF8", opacity: oTexte }}>{insecables(r.texte)}</span>
         </div>
       </div>
