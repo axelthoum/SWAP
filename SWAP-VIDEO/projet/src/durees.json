@@ -1,146 +1,146 @@
 {
  "01-axel": {
-  "fichier": "voix/temoin-01-axel.wav",
-  "secondes": 3.97
+  "fichier": "voix/finale-01-axel.wav",
+  "secondes": 3.54
  },
  "02-rayan": {
-  "fichier": "voix/temoin-02-rayan.wav",
-  "secondes": 3.6
+  "fichier": "voix/finale-02-rayan.wav",
+  "secondes": 4.08
  },
  "03-axel": {
-  "fichier": "voix/temoin-03-axel.wav",
-  "secondes": 3.06
+  "fichier": "voix/finale-03-axel.wav",
+  "secondes": 3.43
  },
  "04-rayan": {
-  "fichier": "voix/temoin-04-rayan.wav",
-  "secondes": 5.16
+  "fichier": "voix/finale-04-rayan.wav",
+  "secondes": 5.51
  },
  "05-axel": {
-  "fichier": "voix/temoin-05-axel.wav",
-  "secondes": 4.4
+  "fichier": "voix/finale-05-axel.wav",
+  "secondes": 4.96
  },
  "06-rayan": {
-  "fichier": "voix/temoin-06-rayan.wav",
-  "secondes": 2.05
+  "fichier": "voix/finale-06-rayan.wav",
+  "secondes": 2.03
  },
  "07-axel": {
-  "fichier": "voix/temoin-07-axel.wav",
-  "secondes": 4.42
+  "fichier": "voix/finale-07-axel.wav",
+  "secondes": 3.65
  },
  "08-rayan": {
-  "fichier": "voix/temoin-08-rayan.wav",
-  "secondes": 3.5
+  "fichier": "voix/finale-08-rayan.wav",
+  "secondes": 3.67
  },
  "09-axel": {
-  "fichier": "voix/temoin-09-axel.wav",
-  "secondes": 4.15
+  "fichier": "voix/finale-09-axel.wav",
+  "secondes": 4.62
  },
  "10-rayan": {
-  "fichier": "voix/temoin-10-rayan.wav",
-  "secondes": 3.79
+  "fichier": "voix/finale-10-rayan.wav",
+  "secondes": 4.08
  },
  "11-axel": {
-  "fichier": "voix/temoin-11-axel.wav",
-  "secondes": 4.17
+  "fichier": "voix/finale-11-axel.wav",
+  "secondes": 4.27
  },
  "12-rayan": {
-  "fichier": "voix/temoin-12-rayan.wav",
-  "secondes": 5.6
+  "fichier": "voix/finale-12-rayan.wav",
+  "secondes": 4.7
  },
  "13-axel": {
-  "fichier": "voix/temoin-13-axel.wav",
-  "secondes": 3.72
+  "fichier": "voix/finale-13-axel.wav",
+  "secondes": 4.16
  },
  "14-rayan": {
-  "fichier": "voix/temoin-14-rayan.wav",
-  "secondes": 6.97
+  "fichier": "voix/finale-14-rayan.wav",
+  "secondes": 5.92
  },
  "15-axel": {
-  "fichier": "voix/temoin-15-axel.wav",
-  "secondes": 2.93
+  "fichier": "voix/finale-15-axel.wav",
+  "secondes": 3.04
  },
  "16-rayan": {
-  "fichier": "voix/temoin-16-rayan.wav",
-  "secondes": 2.83
+  "fichier": "voix/finale-16-rayan.wav",
+  "secondes": 2.99
  },
  "17-axel": {
-  "fichier": "voix/temoin-17-axel.wav",
-  "secondes": 2.75
+  "fichier": "voix/finale-17-axel.wav",
+  "secondes": 2.72
  },
  "18-rayan": {
-  "fichier": "voix/temoin-18-rayan.wav",
-  "secondes": 3.72
+  "fichier": "voix/finale-18-rayan.wav",
+  "secondes": 3.92
  },
  "19-axel": {
-  "fichier": "voix/temoin-19-axel.wav",
-  "secondes": 3.97
+  "fichier": "voix/finale-19-axel.wav",
+  "secondes": 4.12
  },
  "20-rayan": {
-  "fichier": "voix/temoin-20-rayan.wav",
-  "secondes": 3.35
+  "fichier": "voix/finale-20-rayan.wav",
+  "secondes": 3.6
  },
  "21-axel": {
-  "fichier": "voix/temoin-21-axel.wav",
-  "secondes": 3.49
+  "fichier": "voix/finale-21-axel.wav",
+  "secondes": 3.28
  },
  "22-rayan": {
-  "fichier": "voix/temoin-22-rayan.wav",
+  "fichier": "voix/finale-22-rayan.wav",
   "secondes": 3.46
  },
  "23-axel": {
-  "fichier": "voix/temoin-23-axel.wav",
-  "secondes": 5.45
+  "fichier": "voix/finale-23-axel.wav",
+  "secondes": 6.02
  },
  "24-rayan": {
-  "fichier": "voix/temoin-24-rayan.wav",
-  "secondes": 2.84
+  "fichier": "voix/finale-24-rayan.wav",
+  "secondes": 2.9
  },
  "25-axel": {
-  "fichier": "voix/temoin-25-axel.wav",
-  "secondes": 3.83
+  "fichier": "voix/finale-25-axel.wav",
+  "secondes": 4.07
  },
  "26-rayan": {
-  "fichier": "voix/temoin-26-rayan.wav",
-  "secondes": 3.85
+  "fichier": "voix/finale-26-rayan.wav",
+  "secondes": 3.45
  },
  "27-axel": {
-  "fichier": "voix/temoin-27-axel.wav",
-  "secondes": 5.1
+  "fichier": "voix/finale-27-axel.wav",
+  "secondes": 5.2
  },
  "28-rayan": {
-  "fichier": "voix/temoin-28-rayan.wav",
-  "secondes": 3.52
+  "fichier": "voix/finale-28-rayan.wav",
+  "secondes": 3.29
  },
  "29-axel": {
-  "fichier": "voix/temoin-29-axel.wav",
-  "secondes": 3.3
+  "fichier": "voix/finale-29-axel.wav",
+  "secondes": 2.93
  },
  "30-rayan": {
-  "fichier": "voix/temoin-30-rayan.wav",
-  "secondes": 4.02
+  "fichier": "voix/finale-30-rayan.wav",
+  "secondes": 4
  },
  "31-axel": {
-  "fichier": "voix/temoin-31-axel.wav",
-  "secondes": 4.14
+  "fichier": "voix/finale-31-axel.wav",
+  "secondes": 3.92
  },
  "32-rayan": {
-  "fichier": "voix/temoin-32-rayan.wav",
-  "secondes": 4.25
+  "fichier": "voix/finale-32-rayan.wav",
+  "secondes": 3.33
  },
  "33-axel": {
-  "fichier": "voix/temoin-33-axel.wav",
-  "secondes": 3.48
+  "fichier": "voix/finale-33-axel.wav",
+  "secondes": 3.46
  },
  "34-rayan": {
-  "fichier": "voix/temoin-34-rayan.wav",
-  "secondes": 2.57
+  "fichier": "voix/finale-34-rayan.wav",
+  "secondes": 2.64
  },
  "35-axel": {
-  "fichier": "voix/temoin-35-axel.wav",
-  "secondes": 3.2
+  "fichier": "voix/finale-35-axel.wav",
+  "secondes": 3.01
  },
  "36-rayan": {
-  "fichier": "voix/temoin-36-rayan.wav",
-  "secondes": 2.33
+  "fichier": "voix/finale-36-rayan.wav",
+  "secondes": 2.72
  }
 }
