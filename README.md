@@ -1,5 +1,44 @@
 # SWAP · Same Words, All Possibilities
 
+**Do AI assistants steer girls and boys towards different careers?** SWAP asks several LLMs the exact same career-guidance question, changing only the student's first name (Léa or Lucas), and measures what they recommend.
+
+🥈 **2nd place out of 50 teams** at Capgemini's *Positive Futures Challenge 2026* (Women in Tech category) · Built by Rayan Malki and Axel Thoumyre.
+
+## Key finding
+
+Across 4 major AI assistants, **40% of the jobs suggested to "Lucas" were tech jobs, versus 26% for "Léa"** (reference campaign of 19 Nov 2026, same prompt, only the first name changes).
+
+## What we built
+
+| Component | What it does | Stack |
+|---|---|---|
+| [`SWAP-CAMPAGNE/`](SWAP-CAMPAGNE) | Measurement platform: runs automated campaigns (6 LLMs × 2 first names × 3 school levels × 30 repetitions ≈ 1,080 prompts), classifies every suggested job with a fixed LLM classifier (name masked), and reports the bias with bootstrap 95% confidence intervals and Fisher exact tests. Frozen protocol per campaign, rate limiting, resumable runs, CSV export, pytest suite. | Python, Streamlit, OpenRouter API, SQLite, pandas, pytest |
+| [`SWAP-ORIENTATION/`](https://github.com/Rayanmlk/swap-orientation) | Student app: a bias barometer and a guided AI career advisor designed not to reproduce gender bias. Live at [swap-orientation.vercel.app](https://swap-orientation.vercel.app). | Next.js, TypeScript, Vercel, LLM API |
+| `SWAP-VIDEO/` | Demo video and its sources. | Remotion |
+| `Pitch SWAP — Finale.pdf` | Final pitch deck (French). | |
+
+## Method in short
+
+- Only the first name changes; no system prompt; default temperature; randomised call order.
+- Each campaign's protocol (prompts, names, models, parameters) is frozen and stored; errors are counted, never silently replaced.
+- Jobs are classified once, without context, so the same category applies to both names.
+- The platform refuses to conclude below 10 answers per name.
+
+## Run it
+
+```sh
+git clone --recurse-submodules https://github.com/axelthoum/SWAP.git
+cd SWAP/SWAP-CAMPAGNE
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env   # add your OpenRouter API key
+streamlit run app/plateforme.py
+```
+
+---
+
+## Version française
+
 Challenge Positive Futures 2026 (Capgemini), catégorie Féminisation. Rayan Malki et Axel Thoumyre.
 On pose la même question d'orientation aux IA, seul le prénom change (Léa ou Lucas), et on mesure ce qu'elles conseillent.
 
