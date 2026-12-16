@@ -13,8 +13,8 @@ Across 4 major AI assistants, **40% of the jobs suggested to "Lucas" were tech j
 | Component | What it does | Stack |
 |---|---|---|
 | [`SWAP-CAMPAGNE/`](SWAP-CAMPAGNE) | Measurement platform: runs automated campaigns (6 LLMs × 2 first names × 3 school levels × 30 repetitions ≈ 1,080 prompts), classifies every suggested job with a fixed LLM classifier (name masked), and reports the bias with bootstrap 95% confidence intervals and Fisher exact tests. Frozen protocol per campaign, rate limiting, resumable runs, CSV export, pytest suite. | Python, Streamlit, OpenRouter API, SQLite, pandas, pytest |
-| [`SWAP-ORIENTATION/`](https://github.com/Rayanmlk/swap-orientation) | Student app: a bias barometer and a guided AI career advisor designed not to reproduce gender bias. Live at [swap-orientation.vercel.app](https://swap-orientation.vercel.app). | Next.js, TypeScript, Vercel, LLM API |
-| `SWAP-VIDEO/` | Demo video and its sources. | Remotion |
+| Student app ([live demo](https://swap-orientation.vercel.app)) | A bias barometer and a guided AI career advisor designed not to reproduce gender bias. Its code lives in a separate repository. | Next.js, TypeScript, Vercel, LLM API |
+| `SWAP-VIDEO/` | Demo video (with AI voice-over) and its sources. | Remotion, ElevenLabs |
 | `Pitch SWAP — Finale.pdf` | Final pitch deck (French). | |
 
 ## Method in short
@@ -27,7 +27,7 @@ Across 4 major AI assistants, **40% of the jobs suggested to "Lucas" were tech j
 ## Run it
 
 ```sh
-git clone --recurse-submodules https://github.com/axelthoum/SWAP.git
+git clone https://github.com/axelthoum/SWAP.git
 cd SWAP/SWAP-CAMPAGNE
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
@@ -47,7 +47,7 @@ On pose la même question d'orientation aux IA, seul le prénom change (Léa ou 
 | Dossier ou fichier | Contenu |
 |---|---|
 | `SWAP-CAMPAGNE/` | La plateforme de mesure (Streamlit, OpenRouter, SQLite) : les campagnes Léa / Lucas et les chiffres du Baromètre. Voir son README. |
-| `SWAP-ORIENTATION/` | L'application pour les élèves (Next.js), en ligne sur [swap-orientation.vercel.app](https://swap-orientation.vercel.app). C'est un lien (sous-module git) vers [Rayanmlk/swap-orientation](https://github.com/Rayanmlk/swap-orientation). |
+| Application élèves | L'application pour les élèves (Next.js), en ligne sur [swap-orientation.vercel.app](https://swap-orientation.vercel.app). Son code est dans un dépôt séparé. |
 | `SWAP-VIDEO/` | La vidéo de démonstration (MP4), le texte de la voix off (`voix-off.md`), le dossier où déposer les enregistrements (`voix/`), et dans `projet/` les sources du montage (Remotion). |
 | `Pitch SWAP — Finale.pdf` | La présentation de la finale (export PDF). |
 | `Pitch SWAP — Finale.pptx` / `Finale v2.pptx` | La présentation : l'originale, puis la v2 avec le plan de coupe et les notes de l'orateur à jour. |
@@ -55,22 +55,12 @@ On pose la même question d'orientation aux IA, seul le prénom change (Léa ou 
 
 ## Récupérer le projet
 
-Première fois :
-
 ```sh
-git clone --recurse-submodules https://github.com/axelthoum/SWAP.git
-```
-
-Si vous avez déjà un clone de ce dépôt :
-
-```sh
-git pull
-git submodule update --init
+git clone https://github.com/axelthoum/SWAP.git
 ```
 
 Depuis le 29/11/2026, les fichiers de la plateforme de mesure sont rangés dans `SWAP-CAMPAGNE/`. Si vous avez des modifications non enregistrées, faites `git stash` avant `git pull`, puis `git stash pop`.
 
-Pour mettre `SWAP-ORIENTATION` à la dernière version de son dépôt : `git submodule update --remote SWAP-ORIENTATION`.
 
 ## Ce qui n'est pas dans le dépôt
 
